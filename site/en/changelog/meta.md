@@ -9,6 +9,24 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.0 · 2026-11-26 {#v1-3-0}
+
+- **New**: In **Connections**, view connections by app and see recent DNS queries. **Rules** shows routing rules and how often they matched.
+- **New**: Open a floating monitor to keep an eye on connection stats while using other apps. See [Home monitoring](../guide/meta#home).
+- **New**: Home shows the current proxy's latency. In **Network**, you can see a policy group's **Entry IP** and **Exit IP**.
+- **New**: Preview rule sets and rule override results in full screen. See [Proxies](../guide/meta#proxies) and [Rule overrides](../guide/meta#rule-override).
+- **New**: With bundled Mihomo or Meow, routing rules can match the app process in every run mode supported by that core. See [Rule overrides](../guide/meta#rule-override).
+- **Improved**: Updated the app icon and improved layouts for tablets and foldables.
+- **Improved**: Appearance options are now under **Settings → Personalization**. Added a **Compact** navigation bar.
+- **Improved**: The Quick Settings tile updates when you start or stop the proxy. On Android 10 and later, it also shows the current proxy while the service is running.
+- **Improved**: Home shows separate counts for proxied and direct connections. The traffic view drops the five-minute trend chart.
+- **Improved**: Screenshots and screen recording are enabled by default.
+- **Fixed**: Manual delay tests use the **Test URL** from **Connection test**. Tests also work correctly with duplicate proxy names and nested groups. See [Proxies](../guide/meta#proxies).
+- **Fixed**: Meow failed to identify the app that opened an HTTP proxy connection in VPN Service mode.
+- **Fixed**: Improved reliability when starting and stopping HevTUN and BPF2SOCKS.
+- **Fixed**: Large Mihomo YAML profiles can be imported. If system Private DNS conflicts with **Application list enhancement**, the app prompts you to turn off Private DNS.
+- **Core**: Updated Mihomo to v1.19.34 and Meow to v0.30.0.
+
 ## 1.2.27 · 2026-11-11 {#v1-2-27}
 
 - **New**: rule overrides. On the profile editing page, add prepended rules and rules before the fallback, change the fallback policy, or modify and block the subscription's own rules one by one — no script needed. See [AsteriskMETA · Rule overrides](../guide/meta#rule-override).

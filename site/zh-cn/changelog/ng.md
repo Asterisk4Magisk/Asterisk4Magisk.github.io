@@ -9,6 +9,21 @@ description: AsteriskNG 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.5.0 · 2026-11-26 {#v1-5-0}
+
+- **新增**：可以导入和分享与 v2rayNG 兼容的 MASQUE 节点链接。见 [添加节点](../guide/ng#adding-servers)。
+- **新增**：编辑路由规则时，可以从菜单选择 **出站代理标签**，也可以直接输入。见 [路由规则](../guide/ng#routing-rules)。
+- **新增**：**进程规则** 的支持范围从 Xray 内置 TUN 扩展到所有运行模式，可以按发起连接的应用进程分流。见 [路由规则](../guide/ng#routing-rules)。
+- **改进**：更换了应用图标。
+- **改进**：优化了平板和折叠屏上的节点列表、路由页面和编辑器。
+- **改进**：默认允许截屏与录屏，可在 [隐私设置](../guide/common#privacy) 中关闭。
+- **修复**：打开快捷设置或启停代理后，磁贴会刷新服务状态。
+- **修复**：系统私人 DNS 与 **应用名单增强** 冲突时，应用会提示关闭私人 DNS。见 [增强模块](../guide/run-modes#enhance)。
+- **修复**：域名嗅探与 FakeDNS 在 VPN Service（启用 HevTUN 时）、TUN2SOCKS 和 BPF2SOCKS 模式下不生效的问题。
+- **修复**：提高 HevTUN 和 BPF2SOCKS 启停时的稳定性。
+- **修复**：可导入较大的 Mihomo YAML 订阅。
+- **核心**：AndroidLibXrayLite 更新至 v26.11.15。
+
 ## 1.4.26 · 2026-11-11 {#v1-4-26}
 
 - **新增**：Android 17 上启动时申请本地网络权限，保证局域网节点与网络共享可用。见 [快速开始](../guide/getting-started#首次连接)。
@@ -19,7 +34,7 @@ description: AsteriskNG 各正式版本的主要变化。
 - **修复**：后台自动更新资源时会先检测代理状态，代理运行中时经由代理下载。
 - **修复**：资源更新完成或取消后不再残留通知。
 - **改进**：紧凑节点卡片与 AsteriskMETA、AsteriskBOX 保持一致；快捷设置磁贴使用新的图标；优化界面文案。
-- **核心**：Xray 更新到 v26.11.9。
+- **核心**：AndroidLibXrayLite 更新至 v26.11.9。
 
 ## 1.4.25 · 2026-11-03 {#v1-4-25}
 

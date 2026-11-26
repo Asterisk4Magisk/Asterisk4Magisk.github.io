@@ -9,6 +9,21 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.0 · 2026-11-26 {#v1-5-0}
+
+- **New**: Import and share v2rayNG-compatible MASQUE links. See [Adding servers](../guide/ng#adding-servers).
+- **New**: Choose an **Outbound proxy tag** from the menu when editing a routing rule, or type it directly. See [Routing rules](../guide/ng#routing-rules).
+- **New**: **Process rules** now work in all run modes, extending support beyond Xray's built-in TUN. Use them to route traffic based on the app process that opened the connection. See [Routing rules](../guide/ng#routing-rules).
+- **Improved**: Updated the app icon.
+- **Improved**: Server lists, routing, and editors work better on tablets and foldables.
+- **Improved**: Screenshots and screen recording are enabled by default and can be turned off in [Privacy](../guide/common#privacy).
+- **Fixed**: The tile refreshes when you open Quick Settings or start or stop the proxy.
+- **Fixed**: If system Private DNS conflicts with **Application list enhancement**, the app prompts you to turn off Private DNS. See [Enhancement module](../guide/run-modes#enhance).
+- **Fixed**: A bug prevented domain sniffing and FakeDNS from working in VPN Service with HevTUN enabled, as well as in TUN2SOCKS and BPF2SOCKS modes.
+- **Fixed**: Improved reliability when starting and stopping HevTUN and BPF2SOCKS.
+- **Fixed**: Large Mihomo YAML subscriptions can be imported.
+- **Core**: Updated AndroidLibXrayLite to v26.11.15.
+
 ## 1.4.26 · 2026-11-11 {#v1-4-26}
 
 - **New**: on Android 17 the app requests the local network permission at startup, so LAN servers and tethering sharing keep working. See [Getting started](../guide/getting-started#first-connection).
@@ -19,7 +34,7 @@ Dates are GitHub Releases publication dates (UTC).
 - **Fixed**: automatic resource updates in the background check the proxy state first and download through the proxy while it is running.
 - **Fixed**: notifications no longer linger after a resource update finishes or is cancelled.
 - **Improved**: compact server cards match AsteriskMETA and AsteriskBOX; a new Quick Settings tile icon; refined UI text.
-- **Core**: Xray updated to v26.11.9.
+- **Core**: Updated AndroidLibXrayLite to v26.11.9.
 
 ## 1.4.25 · 2026-11-03 {#v1-4-25}
 

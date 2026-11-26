@@ -9,6 +9,25 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.0 · 2026-11-26 {#v1-2-0}
+
+- **New**: Added Sudoku and VLESS (Xray) plugins. The VLESS plugin adds XHTTP, mKCP, and VLESS Encryption. See [Protocol plugins](../guide/box#plugins).
+- **New**: Custom selectors can automatically include nodes whose names match a rule, limited to the groups you choose. See [Selector management](../guide/box#outbound-management-selector-management).
+- **New**: In **Connections**, view connections by app and see recent DNS queries.
+- **New**: Open a floating monitor to keep an eye on connection stats while using other apps. See [Home monitoring](../guide/box#home).
+- **New**: Home shows the current outbound's latency. In **Network**, you can see a proxy group's **Entry IP** and **Exit IP**.
+- **New**: Preview `.srs` rule sets and drag to reorder custom resources. See [Resource management](../guide/box#resource-management).
+- **New**: With the bundled core, routing rules can match the app's package name or process in every run mode. See [Routing management](../guide/box#routing-management).
+- **Improved**: Updated the app icon and improved layouts for tablets and foldables.
+- **Improved**: Appearance options are now under **Settings → Personalization**. Added a **Compact** navigation bar.
+- **Improved**: The Quick Settings tile updates when you start or stop the proxy. On Android 10 and later, it also shows the current outbound while the service is running.
+- **Improved**: Home shows separate counts for proxied and direct connections. The traffic view drops the five-minute trend chart.
+- **Improved**: Screenshots and screen recording are enabled by default. You can run several individual server delay tests at once.
+- **Fixed**: Improved reliability when starting and stopping HevTUN and BPF2SOCKS.
+- **Fixed**: In ROOT modes, transparent proxying now skips traffic from AsteriskBOX itself.
+- **Fixed**: Large Mihomo YAML subscriptions can be imported. If system Private DNS conflicts with **Application list enhancement**, the app prompts you to turn off Private DNS.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-alpha.13-reF1nd-android.7.
+
 ## 1.1.27 · 2026-11-11 {#v1-1-27}
 
 - **Improved**: a subscription update that changes the outbounds, or a successful resource update, is applied to the running service automatically (an in-place reload in VPN Service mode, a service restart in ROOT modes); manual edits to groups or outbounds still go through the **Changes not applied** prompt. See [AsteriskBOX · Groups and outbounds](../guide/box#groups-and-outbounds).
