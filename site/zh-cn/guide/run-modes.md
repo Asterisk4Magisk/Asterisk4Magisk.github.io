@@ -44,12 +44,11 @@ Android 同一时间只允许一个 VPN 应用处于连接状态。启动本应�
 
 ## ROOT 模式
 
-ROOT 模式下，应用通过 libsu 获取 ROOT 权限，由守护进程 **asteriskd** 以 ROOT 身份运行核心并维护网络规则：
-
-- 监听本地 IPv4 / IPv6 地址和热点接口变化，自动刷新 iptables 规则或 BPF map；
-- 服务停止时清理当前模式负责的网络规则。
-
 首次切换到 ROOT 模式时，ROOT 管理器会弹出授权请求，请允许。若提示 **获取 ROOT 权限失败**，请在 ROOT 管理器中检查授权记录。
+
+::: details ROOT 模式的实现
+应用通过 libsu 获取 ROOT 权限，由 `asteriskd` 运行核心并维护网络规则。它会在本地 IPv4 / IPv6 地址或热点接口变化时更新 iptables 规则或 BPF map，并在服务停止时清理当前模式的规则。
+:::
 
 ### ROOT 通用设置
 

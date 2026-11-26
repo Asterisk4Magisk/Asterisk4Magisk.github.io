@@ -44,8 +44,9 @@ AsteriskBOX 把界面中的分组、出站、选择器、端点、DNS 与路由*
 | 标签 | 含义 |
 | --- | --- |
 | `inbound_tun` | VPN Service（未启用 Hev TUN）与 TUN（ROOT）模式的 TUN 入站 |
-| `inbound_root` | TPROXY、eBPF、TUN2SOCKS、BPF2SOCKS 模式的流量入站 |
-| `inbound_local` | 本地代理入站（启用 Hev TUN 时 VPN 流量也经由它进入） |
+| `inbound_root` | TPROXY 与 eBPF 的流量入站。在 TUN2SOCKS 与 BPF2SOCKS 中也会生成这个 SOCKS 入站 |
+| `inbound_local` | 本地代理入站 |
+| `asterisk-bridge` | VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，接收带有应用归属信息的流量 |
 | `outbound_direct` | 直连出站 |
 | `selector_global` | 首页「全局」模式下所有流量使用的选择器 |
 | `outbound_<编号>_<别名>` | 出站（节点） |

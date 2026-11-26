@@ -36,14 +36,15 @@ These tags are reserved by the app and can be referenced from routing rules or C
 
 | Inbound tag | When present |
 | --- | --- |
-| `vpn-tun-in` | VPN Service mode without **Use Hev TUN** (an Xray `tun` inbound); with Hev TUN, traffic reaches `socks-in` through `hev-socks5-tunnel` instead |
+| `vpn-tun-in` | Xray's `tun` inbound in VPN Service mode with **Use Hev TUN** off |
+| `asterisk-bridge` | Receives traffic with app ownership information in VPN Service with **Use Hev TUN** on, and in TUN2SOCKS and BPF2SOCKS modes |
 | `socks-in` | The local proxy from **Local proxy settings** |
 | `vpn-http-in` | VPN Service with **Append HTTP proxy** |
 | `tproxy-in` | TPROXY mode |
-| `tun2socks-in` | TUN2SOCKS mode |
-| `bpf2socks-in` | BPF2SOCKS mode |
+| `tun2socks-in` | Additional SOCKS inbound generated in TUN2SOCKS mode |
+| `bpf2socks-in` | Additional SOCKS inbound generated in BPF2SOCKS mode |
 
-With DNS hijacking on, the app inserts a rule before the rules from the **Routing** page that sends TCP / UDP traffic to port 53 from the traffic-entry inbound (e.g. `vpn-tun-in`, or `socks-in` with Hev TUN) to `dns-out`.
+With DNS hijacking on, the app inserts a rule before the rules from the **Routing** page to send TCP and UDP traffic to port 53 from the relevant inbounds to `dns-out`. In VPN Service with **Use Hev TUN** on, this rule matches both `asterisk-bridge` and `socks-in`.
 
 ## How servers become outbounds {#outbounds}
 
@@ -92,9 +93,9 @@ Use this when you want your own outbounds and routing but let the app handle the
 
 ### With the override off
 
-The config is passed to the core almost **as-is**; only when **Show traffic statistics** is on are the `stats` / `api` / `policy` needed for traffic statistics added. In this case:
+The app keeps your custom inbounds, DNS, and routing. It adds `asterisk-bridge` in run modes that use that inbound. When **Show traffic statistics** is on, it also adds `stats`, `api`, and `policy`.
 
-- you must write the inbounds, DNS, and routing yourself, and they must match the current run mode — for example, TPROXY mode needs a transparent `dokodemo-door` inbound listening on the **Transparent proxy port**;
+- Your config must provide the other inbounds, DNS, and routing required by the current run mode. For example, TPROXY needs a `dokodemo-door` inbound listening on the **Transparent proxy port**.
 - the app's DNS settings and the rules on the **Routing** page do not apply to this server; per-app proxy is enforced by the VPN / ROOT layer and still applies.
 
 ::: warning

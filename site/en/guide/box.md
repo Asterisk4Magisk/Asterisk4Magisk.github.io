@@ -24,11 +24,13 @@ The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Se
 - Routing and DNS rules can reference outbounds, selectors, or endpoints.
 - See the full generated configuration in **Settings → Tools → Configuration preview**.
 
-## Home
+## Home {#home}
 
-- **Start service** / **Stop service**, service status and uptime, plus today's traffic and live speed.
-- **Proxy mode**: **Rule** / **Global** / **Direct**, implemented with `clash_mode` conditions in the routing rules; see [sing-box configuration · Routing rule order](./core-singbox#route-order).
-- The same **Traffic**, **Connections**, **Resource**, and **Network** monitor cards as AsteriskMETA; see [AsteriskMETA · Home](./meta#home).
+- **Start service** / **Stop service**, service status and uptime, the current outbound and its latency, plus today's traffic and live speed.
+- **Proxy mode**: Choose **Rule** to route by rules, **Global** to use the global selector, or **Direct** to connect directly.
+- Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, you can view connections by app and filter for proxied or direct traffic.
+- While the bundled core is running, open **Connections → DNS** to view and filter recent queries. In **Network → Measurement target**, select a proxy group to see its **Entry IP** and **Exit IP**.
+- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use.
 
 ## Groups and outbounds
 
@@ -59,7 +61,7 @@ On the **Groups** page tap **Add group**:
 
 Inside a group you can **Import outbound** (**Scan QR code**, **Import file**, clipboard) or **Add outbound** manually. Supported protocols:
 
-SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS, ShadowTLS, TUIC, AnyTLS, Snell, SSH, plus Mieru, ShadowQUIC, and Juicity through [protocol plugins](#plugins).
+SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS, ShadowTLS, TUIC, AnyTLS, Snell, SSH, plus Mieru, ShadowQUIC, Juicity, Sudoku, and VLESS (Xray) through [protocol plugins](#plugins).
 
 The outbound editor follows sing-box's structure: **Server**, **Protocol**, **TLS** (including uTLS and Reality), **V2Ray transport** (HTTP, WebSocket, QUIC, gRPC, HTTPUpgrade), **Multiplex**, **QUIC**, and **Dial** (bind interface, domain resolver, timeouts, and network strategy).
 
@@ -73,10 +75,12 @@ The **Proxies** page lists all selectors; tap a server to switch. The service mu
 
 ## Settings · General
 
-### Outbound management / Selector management
+### Outbound management / Selector management {#outbound-management-selector-management}
 
 - **Outbound management**: import, add, and edit the outbounds of every group in one place.
 - **Selector management**: create and edit **Selector** (manual) and **URLTest** (automatic) groups.
+
+To include matching nodes in a custom selector automatically, enable **Dynamic members** and enter a **Node name regex**. Use **Matching groups** to choose which groups to search, or choose **All groups**. The member list updates when your subscriptions change.
 
 URLTest options:
 
@@ -124,11 +128,12 @@ DNS rules are matched in order, and the first match decides what happens, via th
 The proxy servers' own domains are resolved by the **Outbound domain resolver** (`route.default_domain_resolver`), so connecting to a proxy never depends on DNS through that same proxy.
 :::
 
-### Routing management
+### Routing management {#routing-management}
 
 **Routing management** maps to sing-box's `route` section:
 
 - **Routing rules**: actions are **Route to outbound** or **Reject connection**; the default outbound is used when no rule matches.
+- With the bundled core, routing rules can match traffic by **Android package names** or **Process name**.
 - **Route settings**: auto-detect the default interface, default network strategy and fallback network, find the process owning a connection, and more.
 - Rule sets come from the `.srs` / `.json` files in **Resource management**.
 
@@ -140,13 +145,14 @@ Inserts a sing-box sniff action before the routing rules. Available sniffers: HT
 Recent sing-box versions no longer configure sniffing on inbounds; they use the `sniff` route rule action instead. The app places it at the very top of `route.rules`, and the sniffed domain and protocol are then available to later rules' `domain`, `protocol`, and similar conditions.
 :::
 
-### Resource management
+### Resource management {#resource-management}
 
 In addition to what's described in [Common features](./common#resources), AsteriskBOX can:
 
-- search the sing-geoip / sing-geosite catalogs and add rule sets in bulk;
-- add custom `.srs` or `.json` rule sets and `.hosts` files (URL optional — local files work too);
-- edit files with the built-in **JSON rule set** editor (validated on save) and **Hosts** editor.
+- Search the sing-geoip and sing-geosite catalogs and add rule sets in bulk.
+- Add custom `.srs` or `.json` rule sets and `.hosts` files from a URL or a local file.
+- Drag custom resources to reorder them. Open **Preview** to view a downloaded `.srs` rule set.
+- Edit files with the built-in **JSON rule set** and **Hosts** editors. The app validates JSON rule sets on save.
 
 ### Connection test
 
@@ -172,13 +178,15 @@ Some protocols ship as separate plugin APKs that the sing-box core runs as child
 | Mieru | Mieru outbounds, with `mierus://` share links |
 | ShadowQUIC | ShadowQUIC outbounds, with `sq://` share links |
 | Juicity | Juicity outbounds, with `juicity://` share links |
+| Sudoku | Sudoku outbounds, with `sudoku://` share links |
+| VLESS (Xray) (optional) | Adds XHTTP, mKCP, and VLESS Encryption to VLESS outbounds |
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
-Under **Protocol implementations**, turn on **Use the Hysteria2 plugin** / **Use the NaiveProxy plugin** to run those outbounds through the plugin; leave them off to use the built-in implementation.
+Under **Protocol implementations**, turn on **Use the VLESS (Xray) plugin**, **Use the Hysteria2 plugin**, or **Use the NaiveProxy plugin**. Turn the corresponding switch off to use the built-in implementation.
 
 ::: warning
-- Only plugins signed by husi, SagerNet, Exclave, or Matsuri are recognized.
+- The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.
 - If the configuration uses an outbound whose plugin is not installed, the service does not start and names the plugin to install.
 - Options a plugin does not support (such as Hysteria2 port hopping or NaiveProxy QUIC) fail with an error instead of being silently dropped.
 :::

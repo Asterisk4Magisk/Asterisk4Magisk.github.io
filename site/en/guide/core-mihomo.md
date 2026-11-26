@@ -21,7 +21,7 @@ Subscription / file YAML
    └─ ④ Run by the core
 ```
 
-With **Disable all overrides** (raw profile) on, steps ①, ②, and ③ are skipped and the YAML is passed to the core as-is.
+With **Disable all overrides** (raw profile) on, steps ①, ②, and ③ are skipped. See [Raw profiles](#raw) for the listener added at runtime.
 
 ::: tip Rule override first, then the script, then managed fields
 The [rule override](./meta#rule-override) runs first, so the script sees the overridden rules. The override script runs **before** the app-managed fields are applied. Changes the script makes to the managed fields below are overwritten by the app; for every other field (`proxies`, `proxy-groups`, `rules`, `proxy-providers`, `rule-providers`, and so on) the script's output wins.
@@ -48,7 +48,7 @@ The [rule override](./meta#rule-override) runs first, so the script sees the ove
 
 ### Fields the app always handles {#forced}
 
-After the override script runs, the app writes these fields again, so values from the subscription or the script never apply. Only **Disable all overrides** (raw profile) keeps the YAML as written.
+After the override script runs, the app rewrites the fields below. **Disable all overrides** (raw profile) skips these rewrites.
 
 **Fixed, with no setting:**
 
@@ -69,7 +69,7 @@ After the override script runs, the app writes these fields again, so values fro
 | Field | Actual behavior |
 | --- | --- |
 | `socks-port` | **TUN2SOCKS SOCKS5 port** in TUN2SOCKS mode, **SOCKS5 port** in BPF2SOCKS mode, `0` in other modes |
-| `listeners` | The profile's listeners are always dropped. TPROXY mode has only `asterisk-tproxy` (type `tproxy`, port from **Transparent proxy port**, UDP on); TUN (ROOT) mode has only `asterisk-tun` (device `asterisk0`, `auto-route`, `auto-redirect`, and `auto-detect-interface` on, stack, MTU, and addresses from **TUN settings**, with the match scope built from the per-app list, tethering interfaces, and bypass rule sets); other modes have none |
+| `listeners` | The app rebuilds the listener list. TPROXY uses `asterisk-tproxy` (type `tproxy`, port from **Transparent proxy port**, UDP enabled). TUN (ROOT) uses `asterisk-tun` (device `asterisk0`, `auto-route`, `auto-redirect`, and `auto-detect-interface` enabled, stack, MTU, and addresses from **TUN settings**, with the match scope built from the per-app list, tethering interfaces, and bypass rule sets). VPN Service with **Use Hev TUN** on, TUN2SOCKS, and BPF2SOCKS use `asterisk-bridge` to receive traffic with app ownership information. Its type is `socks` in Mihomo and `socks5` in Meow. The list is empty in other modes |
 | `skip-auth-prefixes` | `127.0.0.1/8` and `::1/128` when a **Local proxy username** is set and **Append HTTP proxy** is on in VPN Service mode; removed otherwise |
 | `proxies`, `rules` | In ROOT modes, or in VPN Service mode with **Use Hev TUN**, when **Enable DNS hijacking** is on: a `dns`-type proxy named `dns-out` is appended to `proxies` (unless one with that name exists), and two rules are inserted at the top of `rules` that send TCP / UDP to port 53 from the traffic inbound to `dns-out`; empty `rules` first get a `MATCH,DIRECT` |
 
@@ -125,7 +125,9 @@ A new group only carries traffic once a rule or another `select` group reference
 
 ## Raw profiles {#raw}
 
-With **Disable all overrides** on, the app no longer rewrites the YAML, so the YAML itself must provide the inbounds needed by the current run mode. The edit page shows a configuration check result:
+With **Disable all overrides** on, the app keeps the inbounds, DNS, and routing from the YAML. In VPN Service with **Use Hev TUN** on, TUN2SOCKS, and BPF2SOCKS, it still adds `asterisk-bridge` to the runtime configuration.
+
+**Profile check** on the edit page still checks the original YAML against the requirements below.
 
 | Run mode | Required | If missing |
 | --- | --- | --- |

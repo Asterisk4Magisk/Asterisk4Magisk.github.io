@@ -7,7 +7,7 @@ description: Download and install an Asterisk app, import a subscription, and ma
 
 ## Requirements
 
-- Android 8.0 (API 26) or later.
+- Android 8.0 or later.
 - The default VPN Service mode **does not require root**. ROOT modes require a root solution such as Magisk, KernelSU, or APatch.
 
 ## Download {#download}
@@ -59,8 +59,10 @@ On Android 17 and later, the app asks for the **local network** permission toget
 2. After the group syncs, tap **Start service** on **Home** and grant the VPN permission.
 3. Switch servers in the selectors on the **Proxies** page.
 
-::: tip One-tap import
-Opening a link in one of these formats from a browser or another app launches the app and imports the subscription (`url` is the subscription URL; `name` is optional):
+If your provider offers a one-tap import link, open it in a browser or another app to import the subscription.
+
+::: details Subscription import link formats
+`url` is the subscription URL. `name` is optional.
 
 - `clash://install-config?url=…`, `clashmeta://install-config?url=…` (all three apps)
 - `v2rayng://install-sub?url=…` (AsteriskNG, AsteriskBOX)

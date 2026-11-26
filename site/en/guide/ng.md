@@ -45,7 +45,7 @@ The page's overflow menu offers:
 
 Use the buttons / menu on a server card to edit, share, or delete it. Sharing options are **Share URL**, **QR code**, and **Full JSON**.
 
-## Adding servers
+## Adding servers {#adding-servers}
 
 Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Import from file**, or **Manual input** for one of these types:
 
@@ -82,7 +82,7 @@ A proxy chain sends traffic through several servers in order (**Proxy chain memb
 Each member becomes an outbound, and each later hop's `streamSettings.sockopt.dialerProxy` points to the previous hop, so the later hop's connection is made through the previous one.
 :::
 
-## Routing rules
+## Routing rules {#routing-rules}
 
 The **Routing** page manages Xray routing rules, deciding whether each connection goes to **Proxy**, **Direct**, or **Block**.
 
@@ -95,9 +95,9 @@ Each rule can combine these conditions:
 | **Port** | `443`, `1000-2000` |
 | **Network type** | `tcp`, `udp` |
 | **Protocol type** | e.g. `http`, `tls`, `bittorrent` (requires sniffing) |
-| **Process rules** | Match by app process |
+| **Process rules** | Match the app process that opened the connection |
 
-Besides proxy / direct / block, the **Outbound proxy tag** can point to a specific server or strategy group.
+When editing a rule, use the menu next to **Outbound proxy tag** to choose **Proxy**, **Direct**, **Block**, a server, or a strategy group. If you know the tag, you can enter it directly, for example `direct`.
 
 - The menu in the top-right of the title bar sets the **Default outbound proxy tag** (used when no rule matches); the current value is shown under the title.
 - **Domain policy** at the top of the list selects the **Domain strategy**.

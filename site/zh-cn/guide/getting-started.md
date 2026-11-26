@@ -7,7 +7,7 @@ description: 下载与安装 Asterisk 应用、导入订阅并完成首次连接
 
 ## 系统要求
 
-- Android 8.0（API 26）及以上。
+- Android 8.0 及以上。
 - 默认的 VPN Service 模式**不需要 ROOT**。ROOT 运行模式需要 Magisk、KernelSU 或 APatch 等 ROOT 方案。
 
 ## 下载安装包 {#download}
@@ -59,8 +59,10 @@ description: 下载与安装 Asterisk 应用、导入订阅并完成首次连接
 2. 分组同步完成后，在 **首页** 点击 **启动服务** 并授予 VPN 权限。
 3. 在 **代理** 页的选择器中切换节点。
 
-::: tip 一键导入
-在浏览器或其他应用中点击以下格式的链接，可直接唤起应用导入订阅（`url` 参数为订阅地址，`name` 可选）：
+如果服务商提供一键导入链接，可在浏览器或其他应用中打开链接，将订阅导入对应应用。
+
+::: details 订阅导入链接格式
+`url` 参数为订阅地址，`name` 可选。
 
 - `clash://install-config?url=…`、`clashmeta://install-config?url=…`（三款均支持）
 - `v2rayng://install-sub?url=…`（AsteriskNG、AsteriskBOX）

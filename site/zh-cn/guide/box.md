@@ -24,11 +24,13 @@ AsteriskBOX 是基于 **sing-box** 核心的客户端。它把 sing-box 配置�
 - 路由规则和 DNS 规则可以引用出站、选择器或端点。
 - 生成的完整配置可在 **设置 → 工具 → 配置预览** 中查看。
 
-## 首页
+## 首页 {#home}
 
-- **启动服务** / **停止服务**、服务状态与本次运行时长，以及今日流量与实时网速。
-- **代理模式**：**规则** / **全局** / **直连**，通过路由规则中的 `clash_mode` 条件实现，见 [sing-box 配置 · 路由规则的顺序](./core-singbox#route-order)。
-- 与 AsteriskMETA 相同的 **流量**、**连接**、**资源**、**网络** 监控卡片，详见 [AsteriskMETA · 首页](./meta#home)。
+- **启动服务** / **停止服务**、服务状态与本次运行时长、当前出站和延迟，以及今日流量与实时网速。
+- **代理模式**：选择 **规则** 按规则分流，选择 **全局** 使用全局选择器，或选择 **直连**。
+- 点击 **流量**、**连接**、**资源** 或 **网络** 卡片查看详情。**连接** 可按应用查看连接，并筛选代理或直连流量。
+- 使用内置核心运行代理时，可在 **连接 → DNS** 中查看和筛选查询记录。在 **网络 → 测量目标** 中选择代理组，可查看该组的 **入口 IP** 和 **出口 IP**。
+- 点击 **连接** 详情页顶部的悬浮窗按钮，即可在应用外查看监控信息。首次使用需授予悬浮窗权限。
 
 ## 分组与出站
 
@@ -59,7 +61,7 @@ AsteriskBOX 是基于 **sing-box** 核心的客户端。它把 sing-box 配置�
 
 在分组中可以 **导入出站**（**扫描二维码**、**从文件导入**、剪贴板）或 **手动添加**。支持的出站协议：
 
-SOCKS、HTTP、NaiveProxy、Shadowsocks、VMess、Trojan、Hysteria、Hysteria 2、VLESS、ShadowTLS、TUIC、AnyTLS、Snell、SSH；以及通过 [协议插件](#plugins) 支持的 Mieru、ShadowQUIC、Juicity。
+SOCKS、HTTP、NaiveProxy、Shadowsocks、VMess、Trojan、Hysteria、Hysteria 2、VLESS、ShadowTLS、TUIC、AnyTLS、Snell、SSH，以及通过 [协议插件](#plugins) 支持的 Mieru、ShadowQUIC、Juicity、Sudoku 和 VLESS（Xray）。
 
 出站编辑器按 sing-box 的结构分为若干区块：**服务器**、**协议**、**TLS**（含 uTLS 与 Reality）、**V2Ray 传输层**（HTTP、WebSocket、QUIC、gRPC、HTTPUpgrade）、**多路复用**、**QUIC** 和 **拨号**（绑定接口、域名解析器、超时与网络策略）。
 
@@ -73,10 +75,12 @@ SOCKS、HTTP、NaiveProxy、Shadowsocks、VMess、Trojan、Hysteria、Hysteria 2
 
 ## 设置 · 常规
 
-### 出站管理 / 选择器管理
+### 出站管理 / 选择器管理 {#outbound-management-selector-management}
 
 - **出站管理**：集中导入、添加、编辑各分组中的出站。
 - **选择器管理**：创建与编辑 **Selector**（手动选择）和 **URLTest**（自动选择）。
+
+如果希望选择器自动纳入名称符合条件的节点，开启 **动态成员** 并填写 **节点名称正则表达式**。在 **匹配分组** 中选择要搜索的分组，也可以选择 **全部分组**。订阅更新后，成员列表会重新匹配。
 
 URLTest 的选项：
 
@@ -124,11 +128,12 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 代理服务器自身的域名由 **出站域名解析器** 解析（对应 `route.default_domain_resolver`），这样连接代理前不会依赖代理本身的 DNS。
 :::
 
-### 路由管理
+### 路由管理 {#routing-management}
 
 **路由管理** 对应 sing-box 的 `route` 配置：
 
 - **路由规则**：动作为 **路由到出站** 或 **拒绝连接**；没有规则匹配时使用默认出站。
+- 使用内置核心时，可在路由规则中按 **Android 应用包名** 或 **进程名称** 匹配流量。
 - **路由设置**：自动检测默认出站接口、默认网络策略与回退网络、查找连接所属进程等。
 - 规则集来自 **资源管理** 中的 `.srs` / `.json` 文件。
 
@@ -140,12 +145,13 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 新版 sing-box 不再在入站上配置嗅探，而是使用路由规则动作 `sniff`。应用把它放在 `route.rules` 的最前面，嗅探出的域名与协议会用于后续规则的 `domain`、`protocol` 等条件匹配。
 :::
 
-### 资源管理
+### 资源管理 {#resource-management}
 
 除 [通用功能](./common#resources) 中的功能外，AsteriskBOX 还支持：
 
-- 从 sing-geoip / sing-geosite 的目录中搜索并批量添加规则集；
-- 添加自定义 `.srs`、`.json` 规则集或 `.hosts` 文件（URL 可选，也可只用本地文件）；
+- 从 sing-geoip / sing-geosite 的目录中搜索并批量添加规则集。
+- 可从网址或本地文件添加自定义 `.srs`、`.json` 规则集或 `.hosts` 文件。
+- 拖动自定义资源可调整顺序。点击已下载的 `.srs` 规则集可打开 **预览**。
 - 内置 **JSON 规则集** 编辑器（保存时会校验）与 **Hosts** 编辑器。
 
 ### 连接测试
@@ -172,13 +178,15 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 | Mieru | 提供 Mieru 出站，支持 `mierus://` 分享链接 |
 | ShadowQUIC | 提供 ShadowQUIC 出站，支持 `sq://` 分享链接 |
 | Juicity | 提供 Juicity 出站，支持 `juicity://` 分享链接 |
+| Sudoku | 提供 Sudoku 出站，支持 `sudoku://` 分享链接 |
+| VLESS (Xray)（可选） | 为 VLESS 出站提供 XHTTP、mKCP 和 VLESS Encryption |
 | Hysteria2（可选） | 替代内置实现，不支持端口跳跃 |
 | NaiveProxy（可选） | 替代内置实现，不支持 QUIC |
 
-在 **协议实现** 中开启 **使用 Hysteria2 插件** / **使用 NaiveProxy 插件** 后，对应出站改由插件运行；关闭时使用内置实现。
+在 **协议实现** 中，可选用 **使用 VLESS (Xray) 插件**、**使用 Hysteria2 插件** 或 **使用 NaiveProxy 插件**。关闭相应开关时使用内置实现。
 
 ::: warning
-- 应用只识别由 husi、SagerNet、Exclave 或 Matsuri 签名的插件。
+- 应用识别 AsteriskBOX 发布的 Sudoku 和 VLESS (Xray) 插件，也支持来自 husi、SagerNet、Exclave、Matsuri 和 klzgrad 的相应插件。
 - 配置中使用了未安装插件的出站时，服务不会启动，并提示需要安装的插件。
 - 插件不支持的选项（如 Hysteria2 的端口跳跃、NaiveProxy 的 QUIC）会直接报错，而不是被静默忽略。
 :::

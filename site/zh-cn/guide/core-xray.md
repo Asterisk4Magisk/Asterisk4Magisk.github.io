@@ -36,14 +36,15 @@ AsteriskNG 不直接让你编辑完整的 Xray 配置文件，而是根据界面
 
 | 入站标签 | 出现条件 |
 | --- | --- |
-| `vpn-tun-in` | VPN Service 模式且未启用 **使用 Hev TUN**（Xray `tun` 入站）；启用 Hev TUN 时，流量经 `hev-socks5-tunnel` 进入 `socks-in` |
+| `vpn-tun-in` | VPN Service 模式且未开启 **使用 Hev TUN**，使用 Xray 的 `tun` 入站 |
+| `asterisk-bridge` | VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，接收带有应用归属信息的流量 |
 | `socks-in` | **本地代理设置** 中的本地代理 |
 | `vpn-http-in` | VPN Service 开启 **追加 HTTP 代理** |
 | `tproxy-in` | TPROXY 模式 |
-| `tun2socks-in` | TUN2SOCKS 模式 |
-| `bpf2socks-in` | BPF2SOCKS 模式 |
+| `tun2socks-in` | TUN2SOCKS 模式另外生成的 SOCKS 入站 |
+| `bpf2socks-in` | BPF2SOCKS 模式另外生成的 SOCKS 入站 |
 
-DNS 劫持开启时，应用会在 **路由** 页的规则之前插入一条规则：把流量入口入站（如 `vpn-tun-in`，启用 Hev TUN 时为 `socks-in`）中目标端口 53 的 TCP / UDP 流量交给 `dns-out`。
+开启 DNS 劫持后，应用在 **路由** 页的规则前插入一条规则，把相关入站发往 53 端口的 TCP / UDP 流量交给 `dns-out`。VPN Service 开启 **使用 Hev TUN** 时，这条规则匹配 `asterisk-bridge` 和 `socks-in`。
 
 ## 节点如何变成出站 {#outbounds}
 
@@ -92,9 +93,9 @@ DNS 劫持开启时，应用会在 **路由** 页的规则之前插入一条规�
 
 ### 关闭覆写
 
-配置几乎**原样**交给核心，只在开启 **显示统计数据** 时追加流量统计所需的 `stats` / `api` / `policy`。此时：
+应用保留自定义的入站、DNS 和路由。在使用桥接入站的运行模式下，应用仍会加入 `asterisk-bridge`。开启 **显示统计数据** 时，也会补充 `stats`、`api` 和 `policy`。
 
-- 入站、DNS 与路由都需要你自己写，并且必须与当前运行模式匹配，例如 TPROXY 模式需要监听 **透明代理端口** 的 `dokodemo-door` 透明代理入站；
+- 配置需提供当前运行模式所需的其他入站、DNS 和路由。例如，TPROXY 模式需要一个监听 **透明代理端口** 的 `dokodemo-door` 入站。
 - 应用的 DNS 设置与 **路由** 页规则对该节点不生效；分应用代理由 VPN / ROOT 层实现，仍然生效。
 
 ::: warning

@@ -44,12 +44,11 @@ Android allows only one VPN app to be connected at a time. Starting this app dis
 
 ## ROOT modes
 
-In ROOT modes the app gains root through libsu, and the **asteriskd** daemon runs the core as root and maintains the network rules:
+The first time you switch to a ROOT mode, grant permission in your root manager. If you see **No ROOT access detected!**, check the grant log in your root manager.
 
-- it watches local IPv4 / IPv6 addresses and tethering interfaces and refreshes iptables rules or BPF maps accordingly;
-- when the service stops, it cleans up the rules owned by the current mode.
-
-The first time you switch to a ROOT mode, your root manager asks for permission — allow it. If you see **No ROOT access detected!**, check the grant log in your root manager.
+::: details How ROOT modes work
+The app gets root through libsu. The `asteriskd` daemon runs the core and updates iptables rules or BPF maps when local IPv4 or IPv6 addresses or tethering interfaces change. It removes the current mode's rules when the service stops.
+:::
 
 ### Shared root settings
 

@@ -75,8 +75,11 @@ Some vendor ROMs also require you to allow **auto-start / background activity** 
 
 ## Appearance and language
 
+In AsteriskMETA and AsteriskBOX, **Settings → Personalization** contains the theme, accent color, navigation bar, and network activity chart options.
+
 - **Theme**: follow system, light, or dark. **Accent color** can follow the system default (dynamic color) or use a preset.
 - **Language**: AsteriskNG supports Simplified Chinese, English, Русский, and Tiếng Việt; AsteriskMETA and AsteriskBOX support Simplified Chinese and English.
+- **Navigation bar style** (AsteriskMETA / AsteriskBOX): choose **Classic** or **Compact**.
 - **Auto-hide navigation bar** (AsteriskMETA / AsteriskBOX): hides the bottom navigation bar while you scroll up.
 - **Network activity chart** (AsteriskMETA / AsteriskBOX): the style of the network activity card on Home, either **Dots** (default) or **Two lines**.
 - AsteriskMETA / AsteriskBOX can search settings from the top of the settings page.
@@ -86,7 +89,7 @@ Some vendor ROMs also require you to allow **auto-start / background activity** 
 | Setting | What it does |
 | --- | --- |
 | **Hide from recent tasks** | The app does not appear in the recent tasks list |
-| **Allow screenshots** | Turn off to block screenshots and screen recording of the app |
+| **Allow screenshots** | Enabled by default. Turn it off to block screenshots and screen recording of the app |
 | **Hide launcher icon** | Removes the home-screen icon; open the app with a dialer code or by long-pressing the Quick Settings tile |
 
 With the launcher icon hidden, dial the following code in the phone app to open the app:
@@ -109,14 +112,14 @@ AsteriskNG also has **Deletion confirmation**, which asks before deleting server
 - **Access logs** (AsteriskNG): with **Record access logs** on, records where each connection went.
 - **Logcat**: the app's own system log — the most useful one for startup problems.
 
-Log pages support live refresh, pause, copy, and **Export logs**. Before sharing logs, remove subscription URLs, server addresses, and other sensitive data.
+Use **Export logs** to save a file to attach when reporting a problem. Before sharing it, remove subscription URLs, server addresses, and other sensitive data.
 
 ## Backup and restore {#backup}
 
 **Settings → Backup and restore**:
 
 - **Back up user data**: exports settings, servers / profiles, subscription groups, routing rules, the per-app list, and so on to a backup file.
-- **Restore user data**: restores from a backup file. Before restoring, the app shows the backup's creation time, version, and item counts.
+- **Restore user data** restores data from a backup file. You can review the backup before confirming.
 
 ::: warning Restoring overwrites current data
 Restoring overwrites all current user data. In addition, the running proxy is stopped, the ROOT boot script is disabled, and the run mode is switched back to VPN Service. Re-check the run mode and start-on-boot settings after restoring.

@@ -21,7 +21,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
    └─ ④ 交给核心运行
 ```
 
-开启 **完全关闭覆写**（原始配置）时，跳过 ①、② 和 ③，YAML 原样交给核心。
+开启 **完全关闭覆写**（原始配置）时，跳过 ①、② 和 ③。运行时添加的监听器见 [原始配置](#raw)。
 
 ::: tip 先规则覆写，再脚本，最后托管
 [规则覆写](./meta#rule-override) 最先执行，脚本看到的是覆写后的规则。覆写脚本在应用托管字段**之前**执行。脚本对下表中托管字段的修改会被应用覆盖；其他字段（`proxies`、`proxy-groups`、`rules`、`proxy-providers`、`rule-providers` 等）则以脚本的输出为准。
@@ -48,7 +48,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 
 ### 强制处理的字段 {#forced}
 
-覆写脚本执行之后，应用会重新写入下列字段，订阅或脚本中的值都不会生效。只有开启 **完全关闭覆写**（原始配置）时才保留 YAML 原样。
+覆写脚本执行之后，应用会重新写入下列字段。开启 **完全关闭覆写**（原始配置）时，跳过这些改写。
 
 **固定写入，没有设置项：**
 
@@ -69,7 +69,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 | 字段 | 实际行为 |
 | --- | --- |
 | `socks-port` | TUN2SOCKS 模式为 **TUN2SOCKS SOCKS5 端口**，BPF2SOCKS 模式为 **SOCKS5 端口**，其他模式为 `0` |
-| `listeners` | 配置自带的监听器总会被丢弃。TPROXY 模式只有 `asterisk-tproxy`（`tproxy` 类型，端口为 **透明代理端口**，开启 UDP）；TUN（ROOT）模式只有 `asterisk-tun`（设备 `asterisk0`，开启 `auto-route`、`auto-redirect`、`auto-detect-interface`，栈、MTU 与地址取自 **TUN 设置**，并按分应用名单、网络共享接口与绕过规则集生成匹配范围）；其他模式为空 |
+| `listeners` | 应用重建监听器列表。TPROXY 使用 `asterisk-tproxy`（`tproxy` 类型，端口为 **透明代理端口**，开启 UDP）。TUN（ROOT）使用 `asterisk-tun`（设备 `asterisk0`，开启 `auto-route`、`auto-redirect`、`auto-detect-interface`，栈、MTU 与地址取自 **TUN 设置**，并按分应用名单、网络共享接口与绕过规则集生成匹配范围）。VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，使用 `asterisk-bridge` 接收带有应用归属信息的流量。该监听器在 Mihomo 中为 `socks` 类型，在 Meow 中为 `socks5`。其他模式下列表为空 |
 | `skip-auth-prefixes` | 设置了 **本地代理用户名** 且 VPN Service 开启 **追加 HTTP 代理** 时为 `127.0.0.1/8`、`::1/128`，否则移除 |
 | `proxies`、`rules` | ROOT 模式或 VPN Service 开启 **使用 Hev TUN** 时，若 **启用 DNS 劫持**：`proxies` 末尾追加名为 `dns-out` 的 `dns` 类型代理（已有同名代理时不追加），`rules` 最前面插入两条规则，把流量入口入站目标端口 53 的 TCP / UDP 交给 `dns-out`；`rules` 为空时先补一条 `MATCH,DIRECT` |
 
@@ -125,7 +125,9 @@ function main(config) {
 
 ## 原始配置 {#raw}
 
-开启 **完全关闭覆写** 后，应用不再改写 YAML，因此 YAML 本身必须提供当前运行模式所需的入站。应用会在编辑页给出 **配置检查** 结果：
+开启 **完全关闭覆写** 后，应用保留 YAML 中的入站、DNS 和路由设置。VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，应用仍会在运行配置中加入 `asterisk-bridge`。
+
+编辑页中的 **配置检查** 仍按下表检查原始 YAML。
 
 | 运行模式 | 必须提供 | 缺失时 |
 | --- | --- | --- |

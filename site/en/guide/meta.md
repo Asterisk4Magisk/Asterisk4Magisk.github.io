@@ -20,17 +20,22 @@ Both editions share a package name: install one over the other to switch; your d
 
 ## Home {#home}
 
-- **Start service** / **Stop service**, plus uptime, the current profile, and the current proxy.
+- **Start service** / **Stop service**, plus uptime, the current profile, the current proxy, and its latency.
 - **Proxy mode**: **Rule** (route by the profile's rules), **Global** (everything through the proxy selected in the `GLOBAL` group), **Direct**. This maps to Mihomo's `mode` field and is written by the app when you switch, so the subscription does not change.
 - **Subscription**: when the subscription reports usage, shows used, remaining, total, and expiry.
 - Four monitor cards — tap one for details:
 
 | Card | Shows |
 | --- | --- |
-| **Traffic** | Today's total, this session's total, a 5-minute trend, and 7- / 30-day statistics. Traffic history is stored only in the app's private storage |
-| **Connections** | Active and closed connections; search and sort by rate / start time / target. Details show the matched rule, proxy chain, and source process. Close one or all connections |
+| **Traffic** | Today's total, this session's total, and 7- / 30-day statistics. Traffic history is stored only in the app's private storage |
+| **Connections** | Separate counts for proxied and direct connections. View active and disconnected connections by app. Open a connection to see its matched rule, proxy chain, and owning app |
 | **Resource** | Separate CPU and memory cards with live values and trends; details include averages, uptime, today's traffic, and active connections |
 | **Network** | Local IPv4 / IPv6, default gateway, DNS servers, plus the public egress address and Cloudflare colo location |
+
+- Open **Connections → Rules** to see routing rules and their match counts when available.
+- While the bundled core is running, open **Connections → DNS** to view and filter recent queries.
+- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use.
+- While the bundled core is running, select a policy group under **Network → Measurement target** to see its **Entry IP** and **Exit IP**.
 
 ::: info Privacy of the network status page
 When you open or refresh the network status page, the app sends one address lookup to each probe service. The requests contain no subscription, profile, device identifier, or account data, and results are kept in memory only.
@@ -63,7 +68,7 @@ When saving, the app downloads, decrypts, and verifies the profile in turn. If a
 
 Each profile's menu offers **Sync**, **Preview** (the final YAML that will be used), edit, and delete. **Update all subscriptions** in the page menu updates every remote profile in turn.
 
-- **Edit profile file**: edit a synced URL profile directly in the YAML editor; it is validated like a local profile when saved. The profile stays a URL profile, and the next subscription update replaces your edits.
+- **Edit profile file** lets you edit a synced URL profile in the YAML editor. The next subscription update replaces your edits.
 - **Sync providers**: updates the profile's remote `proxy-providers`.
 - **Provider usage**: when a profile has providers, expand it to see each provider's usage and expiry (requires the proxy to be running).
 
@@ -75,7 +80,7 @@ When editing a profile, you can set up a **Rule override**, pick an **Override s
 
 - **Rule override**: adjust the profile's rules in a graphical editor; see [Rule overrides](#rule-override) below.
 - **Override script**: transforms the profile with JavaScript before the service starts.
-- **Disable all overrides** (**Raw profile**): loads the YAML exactly as-is; neither app settings nor override scripts apply. The corresponding settings are shown read-only as **From YAML**. If required fields such as ports are missing the service may fail to start; the app shows a configuration check result.
+- **Disable all overrides** (**Raw profile**) uses the settings from the YAML and skips rule overrides and override scripts. Related settings are read-only and marked **From YAML**. If required settings such as ports are missing, review the **Profile check** result.
 
 For which fields the app manages, the script API with examples, and what a raw profile must contain, see [Mihomo configuration](./core-mihomo).
 
@@ -91,7 +96,8 @@ On the profile editing page, tap **Rule override** and turn on **Enable rule ove
 | **Profile rule edits** | Search the subscription's own rules in **Profile rules** and **Modify** or **Block** them one by one, or **Restore** them |
 
 - New rules can be edited as a **Form** or as **Raw text**; **Import rules** takes one rule per line and ignores blank lines and lines starting with `#`.
-- **Preview** shows the rules after the override and the final configuration, and flags missing policies or rule providers and rules placed after the fallback that can never match.
+- With bundled Mihomo or Meow, use rules such as `PROCESS-NAME` to route traffic based on which app opened the connection.
+- **Preview** shows the overridden rules and final configuration in full screen. It flags missing policies or rule providers and rules placed after the fallback that can never match.
 - Rule overrides run before the override script, which can still change these rules; with **Disable all overrides** on they are not applied.
 - After a subscription update, edits whose original rule is gone are marked **Rule no longer exists**.
 
@@ -107,19 +113,19 @@ Tap **Debug** and choose a **Temporary test profile** to run a script and see:
 
 Use **Copy report** to share the result when troubleshooting. Scripts must define a synchronous `main(config)` function; see [Mihomo configuration · Override scripts](./core-mihomo#script) for the API and examples.
 
-## Proxies
+## Proxies {#proxies}
 
 The **Proxies** page shows the profile's policy groups; tap a proxy to switch (only manually selectable groups can be switched).
 
-- **Test group**: test the latency of every proxy in a group.
+- **Test group** measures the latency of every proxy in a group. Manual tests use the **Test URL** under **Settings → General → Connection test**.
 - **Locate current proxy**, **Search proxies**.
 - **Proxy display options**: group layout (**Expandable list** / **Top tabs**), proxy layout (auto / single / double / multiple columns), sort (default / delay / name), and **Interrupt connections** when switching. With top tabs and many groups, tap **Show all proxy groups** to list every group in a sheet and jump to one.
-- Open **Providers** from the top-right to see **Proxy Providers** and **Rule Providers**, refresh one or all, and preview rule set contents.
+- Open **Providers** in the top-right corner to view and refresh **Proxy Providers** or **Rule Providers**, and to preview rule sets.
 
 ::: details Core implementation
 Policy groups come from the profile's `proxy-groups`. Common types: `select` (manual, switchable on this page), `url-test` (automatically picks the lowest latency), `fallback` (picks the first available in order), and `load-balance`. Automatic groups are probed by the core using the group's `url` and `interval`, and the core decides the current proxy itself, so they cannot be switched manually here.
 
-**Test group** uses the group's own test URL, or the test URL from **Connection test** if the group has none. With **Unified delay** (`unified-delay`) on, the core measures a second request on the established connection to exclude handshake time, which makes latencies across protocols more comparable.
+With **Unified delay** (`unified-delay`) on, the core measures a second request on the established connection to exclude handshake time, which makes latencies across protocols more comparable.
 :::
 
 ## Settings
@@ -129,10 +135,10 @@ Policy groups come from the profile's `proxy-groups`. Common types: `select` (ma
 | Setting | Notes |
 | --- | --- |
 | **Resource management** | See [Common features · Resource management](./common#resources) |
-| **DNS settings** | With **Override DNS** on, replaces the profile's `dns` block with the app's settings: enhanced mode, Fake IP range and filter, default nameserver, nameserver, fallback and fallback filter, nameserver policy, proxy server nameserver, prefer HTTP/3, respect rules, hosts, and more |
+| **DNS settings** | Turn on **Override DNS** to use the app's DNS settings. With it off, the app prefers the profile's DNS settings if they are enabled |
 | **Sniffer** | Detects HTTP / TLS / QUIC target domains; set per-protocol ports, whether to override the destination, and domains / addresses to force or skip. With **Override sniffer** off, the profile's own `sniffer` block is kept |
 | **Proxy app list** | See [Common features · Per-app proxy](./common#per-app-proxy) |
-| **Connection test** | Test URL (used when a group does not specify one), test timeout, test concurrency, **Unified delay** |
+| **Connection test** | **Test URL** for manual tests, test timeout, test concurrency, **Unified delay** |
 | **Automatic switching** | See below |
 | **Other** | See below |
 | **Log level** | Verbosity of the core log |
@@ -140,7 +146,7 @@ Policy groups come from the profile's `proxy-groups`. Common types: `select` (ma
 **Other** contains:
 
 - **Geodata**: **Geodata mode** uses geodata files for GeoIP rules; `memconservative` in **Geodata loader** uses less memory but loads more slowly.
-- **Process matching**: **Find process mode**, how rules look up the app behind a connection; **Follow profile** by default.
+- **Process matching** contains **Find process mode**, which controls how rules look up the app behind a connection. The default is `strict`. Choose **Follow profile** to use the profile's setting.
 - **External control** (ROOT modes only): lets external panels reach the controller. Turn on **Fixed controller port** (a conflict fails the start instead of switching ports), set or **Regenerate secret**, **Listen on all interfaces**, set **Allowed origins (CORS)** and **Allow private network access**, and **Override external UI**. In VPN Service mode the core only serves the app's internal controller, so this section is hidden.
 
 ::: details Core implementation: DNS enhanced mode
