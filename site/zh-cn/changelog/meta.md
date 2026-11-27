@@ -9,6 +9,15 @@ description: AsteriskMETA 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.3.1 · 2026-11-27 {#v1-3-1}
+
+- **新增**：可在 **自定义请求头（JSON）** 中设置下载订阅时发送的 HTTP 请求头。原先填写的 HWID 会自动保留为 `x-hwid` 请求头。见 [添加配置](../guide/meta#添加配置)。
+- **改进**：编辑请求头时，可以横向滚动查看长行。
+- **改进**：优化了 Mihomo 和 Meow 处理 DNS 监控记录的性能。
+- **修复**：VPN Service 开启 HevTUN 时，或在 TUN2SOCKS 和 BPF2SOCKS 模式下，DNS 劫持规则按名称匹配专用桥接入站，避免拦截其他 SOCKS 入站的 DNS 请求。见 [DNS 合并规则](../guide/core-mihomo#dns)。
+- **修复**：Meow 的内部桥接现在使用独立的认证信息。
+- **核心**：AndroidLibClashLite 更新至 v1.19.34-android.10。
+
 ## 1.3.0 · 2026-11-26 {#v1-3-0}
 
 - **新增**：**连接** 支持按应用分组和查看 DNS 查询。**规则** 标签显示分流规则及命中次数。

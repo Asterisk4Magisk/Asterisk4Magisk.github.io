@@ -9,6 +9,13 @@ description: AsteriskBOX 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.2.1 · 2026-11-27 {#v1-2-1}
+
+- **新增**：VLESS (Xray) 插件支持 XDRIVE 传输。见 [协议插件](../guide/box#plugins)。
+- **新增**：可在 **自定义请求头（JSON）** 中设置下载订阅时发送的 HTTP 请求头。原先填写的 HWID 会自动保留为 `x-hwid` 请求头。见 [添加分组](../guide/box#添加分组)。
+- **改进**：编辑请求头时，可以横向滚动查看长行。
+- **核心**：AndroidLibBoxLite 更新至 v1.15.0-alpha.14-reF1nd。
+
 ## 1.2.0 · 2026-11-26 {#v1-2-0}
 
 - **新增**：支持 Sudoku 和 VLESS (Xray) 插件。VLESS 插件提供 XHTTP、mKCP 和 VLESS Encryption。见 [协议插件](../guide/box#plugins)。

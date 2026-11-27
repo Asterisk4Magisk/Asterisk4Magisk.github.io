@@ -9,6 +9,13 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.1 · 2026-11-27 {#v1-2-1}
+
+- **New**: The VLESS (Xray) plugin supports XDRIVE transport. See [Protocol plugins](../guide/box#plugins).
+- **New**: Set **Custom request headers (JSON)** for subscription downloads. An existing HWID is carried over as the `x-hwid` header. See [Adding a group](../guide/box#adding-a-group).
+- **Improved**: Scroll horizontally to view long lines when editing request headers.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-alpha.14-reF1nd.
+
 ## 1.2.0 · 2026-11-26 {#v1-2-0}
 
 - **New**: Added Sudoku and VLESS (Xray) plugins. The VLESS plugin adds XHTTP, mKCP, and VLESS Encryption. See [Protocol plugins](../guide/box#plugins).

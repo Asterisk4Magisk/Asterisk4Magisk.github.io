@@ -9,6 +9,13 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.1 · 2026-11-27 {#v1-5-1}
+
+- **New**: Strategy groups support **Failover (node order)**. When a health check marks a server unavailable, the group switches to the next available server in order. See [Strategy groups](../guide/ng#strategy-groups).
+- **New**: VLESS servers support XDRIVE transport. See [Adding servers](../guide/ng#adding-servers).
+- **New**: Set **Custom request headers (JSON)** for subscription downloads. An existing HWID is carried over as the `x-hwid` header. See [Subscription groups](../guide/ng#subscription-groups).
+- **Improved**: Scroll horizontally to view long lines in multiline configuration fields.
+
 ## 1.5.0 · 2026-11-26 {#v1-5-0}
 
 - **New**: Import and share v2rayNG-compatible MASQUE links. See [Adding servers](../guide/ng#adding-servers).

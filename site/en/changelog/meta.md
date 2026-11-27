@@ -9,6 +9,15 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.1 · 2026-11-27 {#v1-3-1}
+
+- **New**: Set **Custom request headers (JSON)** for subscription downloads. An existing HWID is carried over as the `x-hwid` header. See [Adding a profile](../guide/meta#adding-a-profile).
+- **Improved**: Scroll horizontally to view long lines when editing request headers.
+- **Improved**: Mihomo and Meow handle DNS monitoring records more efficiently.
+- **Fixed**: In VPN Service with HevTUN enabled, TUN2SOCKS, and BPF2SOCKS, DNS hijacking rules match the dedicated bridge inbound by name, so DNS queries from other SOCKS inbounds are unaffected. See [DNS merge rules](../guide/core-mihomo#dns).
+- **Fixed**: Meow's internal bridge now uses separate credentials.
+- **Core**: Updated AndroidLibClashLite to v1.19.34-android.10.
+
 ## 1.3.0 · 2026-11-26 {#v1-3-0}
 
 - **New**: In **Connections**, view connections by app and see recent DNS queries. **Rules** shows routing rules and how often they matched.
