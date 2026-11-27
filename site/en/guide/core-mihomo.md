@@ -79,6 +79,7 @@ After the override script runs, the app rewrites the fields below. **Disable all
 - Otherwise the profile's own `dns` block is kept; if **Enable DNS hijacking** is off, its `enable` is set to `false`.
 - Entries from the app's **DNS hosts** are merged with the profile's `hosts`.
 - When the run mode needs DNS hijacking, the app adds the corresponding `dns-hijack` settings.
+- In VPN Service with **Use Hev TUN** enabled, TUN2SOCKS, and BPF2SOCKS, the app-generated DNS hijacking rules match the `asterisk-bridge` inbound by name.
 
 ## Override scripts {#script}
 
@@ -140,7 +141,7 @@ With **Disable all overrides** on, the app keeps the inbounds, DNS, and routing 
 Also:
 
 - Without `external-controller`, features that rely on the API — Home monitors, switching proxies, and so on — are unavailable.
-- If DNS hijacking is needed, the YAML must contain DNS rules that apply to both TCP and UDP port 53; otherwise DNS hijacking is not installed.
+- To enable DNS hijacking, the YAML must contain DNS rules that cover both TCP and UDP port 53. In modes that use the bridge inbound, use `IN-NAME,asterisk-bridge` if the rules filter by inbound.
 
 ## asterisk-auto-switch {#auto-switch-field}
 

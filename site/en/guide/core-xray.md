@@ -16,7 +16,7 @@ AsteriskNG does not ask you to edit a full Xray config file. Instead, it **gener
 | `outbounds` | The selected server / strategy group / proxy chain, plus the fixed `direct`, `block`, and similar outbounds |
 | `routing` | Rules on the **Routing** page, the **Default outbound proxy tag**, and the **Domain strategy** |
 | `dns`, `fakeDns` | **Core settings → DNS settings** |
-| `observatory`, `burstObservatory` | Generated automatically for "Least ping" and "Least Load" strategy groups |
+| `observatory`, `burstObservatory` | Probe configuration for **Least ping** and **Least Load** groups, and for **Failover (node order)** groups with multiple servers |
 | `stats`, `api`, `policy` | Added when **Show traffic statistics** is on, for traffic statistics |
 
 ## Reserved tags {#tags}
@@ -52,6 +52,7 @@ With DNS hijacking on, the app inserts a rule before the rules from the **Routin
 | --- | --- |
 | Regular server (VLESS, VMess, Trojan, …) | One `outbound` of that protocol; `streamSettings` comes from the transport and security settings |
 | **Strategy group** | A balancer in `routing.balancers`. `strategy.type` maps **Least ping** → `leastPing`, **Least Load** → `leastLoad`, **Random** → `random`, **Round robin** → `roundRobin`. `leastPing` adds an `observatory` and `leastLoad` adds a `burstObservatory` for probing |
+| **Failover (node order)** | A single server is used directly. With multiple servers, the app chains single-server balancers in order and uses `observatory` to check availability. If a **Least Load** group is also used, both share `burstObservatory` |
 | **Proxy chain** | One outbound per member; each later hop dials through the previous one via `streamSettings.sockopt.dialerProxy` |
 | **Fragment** | The server's `sockopt.dialerProxy` points to the `fragment` outbound, whose `freedom` `fragment` option splits early TCP data by **Fragment mode**, length, and interval |
 | **Mux** | The outbound's `mux` field (`concurrency`, `xudpConcurrency`, `xudpProxyUDP443`) |

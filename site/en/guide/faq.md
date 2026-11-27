@@ -37,7 +37,8 @@ Starting with Android 17, LAN access requires the **local network** permission. 
 
 - If the subscription URL itself is blocked, turn on **Update via proxy** / **Update through the running proxy** and update while the proxy is running.
 - Some providers return different formats depending on the User-Agent; try the Clash Meta, v2rayNG, or sing-box presets, or a custom value.
-- If the HWID is rejected or the device limit is reached, unbind old devices with your provider.
+- If your provider requires extra HTTP headers, enter them in **Custom request headers (JSON)** as a JSON object with unique names and quoted string values. Save `{}` to clear custom headers and omit the default `x-hwid`.
+- If the HWID is rejected, check `x-hwid` in **Custom request headers (JSON)**. If you've reached the device limit, remove an old device with your provider.
 - Age-encrypted subscriptions need the matching Age secret key.
 
 ## ROOT modes

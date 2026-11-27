@@ -9,7 +9,7 @@ AsteriskNG is a client built on the **Xray** core and centered on a server list:
 
 The bottom navigation has four tabs: **Proxy**, **Routing**, **Apps** (per-app proxy, see [Common features](./common#per-app-proxy)), and **Settings**.
 
-## Subscription groups
+## Subscription groups {#subscription-groups}
 
 Subscriptions are managed in **Settings → General → Group management**. A group can be:
 
@@ -22,11 +22,11 @@ Subscriptions are managed in **Settings → General → Group management**. A gr
 | **Subscription URL** | May be empty for manual groups. A warning is shown for plain-HTTP URLs |
 | **Auto update interval (hours)** | At least 0.25 hours |
 | **User-Agent** | v2rayNG, Clash Meta, or custom; some providers return different formats depending on it |
-| **HWID** | Reports a device identifier to providers that limit the number of devices |
+| **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
 | **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
 | **Update via proxy** | Requests the subscription URL through the local proxy — useful when the URL itself is blocked |
 
-The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every server in the group, or **Export links to file**. Only the subscription URL itself is shared; the User-Agent, HWID, and Age secret key are not exported.
+The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every server in the group, or **Export links to file**. The subscription link and QR code contain only the subscription URL.
 
 Tap **Update subscriptions** in the overflow menu of the **Proxy** page to update all subscription groups. With multiple groups, enable **Enable "All" group** in settings to show a combined group at the top of the server list.
 
@@ -62,16 +62,20 @@ Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Imp
 
 The editor validates each field. If some items fail full validation, you can **Return to edit** or **Continue saving** (the configuration may not work).
 
-### Strategy groups
+VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption, and the app enables Mux.Cool automatically.
+
+### Strategy groups {#strategy-groups}
 
 A strategy group picks an outbound automatically from a set of servers:
 
-- **Strategy group type**: **Least ping**, **Least Load**, **Random**, **Round robin**.
+- **Strategy group type**: **Least ping**, **Least Load**, **Random**, **Round robin**, **Failover (node order)**.
 - **Subscription group**: where the servers come from — one group or **All groups**.
 - **Remarks regex filter**: filter servers by name with a regular expression, e.g. `Hong Kong|HK`.
 
+With **Failover (node order)**, the group prefers servers earlier in the list. When a health check marks a server unavailable, the group moves to the next available server in order. If every server fails its check, the group tries the first server again.
+
 ::: details Core implementation
-A strategy group becomes a balancer in Xray's `routing.balancers`, with type `leastPing`, `leastLoad`, `random`, or `roundRobin`. "Least ping" relies on `observatory` for periodic probing; "Least Load" relies on `burstObservatory`, which weighs both latency and stability. See [Xray configuration · How servers become outbounds](./core-xray#outbounds).
+Strategy groups use Xray balancers to select outbounds. For details on how probing and failover are configured, see [Xray configuration · How servers become outbounds](./core-xray#outbounds).
 :::
 
 ### Proxy chains

@@ -34,7 +34,7 @@ The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Se
 
 ## Groups and outbounds
 
-### Adding a group
+### Adding a group {#adding-a-group}
 
 On the **Groups** page tap **Add group**:
 
@@ -49,7 +49,8 @@ On the **Groups** page tap **Add group**:
 | **Update interval (hours, optional)** | Automatic update period |
 | **Update through the running proxy** | Download the subscription through the proxy |
 | **User-Agent** | sing-box, Clash Meta, v2rayNG, or custom |
-| **HWID**, **Mihomo Age secret key** | Device identifier reporting and Age decryption |
+| **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
+| **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
 | **Strict import** | If any entry in the subscription is invalid, keep the existing servers instead of updating |
 | **Pre-proxy** | A detour (relay) outbound for all outbounds in the group |
 
@@ -179,11 +180,13 @@ Some protocols ship as separate plugin APKs that the sing-box core runs as child
 | ShadowQUIC | ShadowQUIC outbounds, with `sq://` share links |
 | Juicity | Juicity outbounds, with `juicity://` share links |
 | Sudoku | Sudoku outbounds, with `sudoku://` share links |
-| VLESS (Xray) (optional) | Adds XHTTP, mKCP, and VLESS Encryption to VLESS outbounds |
+| VLESS (Xray) (optional) | Adds XHTTP, XDRIVE, mKCP, and VLESS Encryption to VLESS outbounds |
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
 Under **Protocol implementations**, turn on **Use the VLESS (Xray) plugin**, **Use the Hysteria2 plugin**, or **Use the NaiveProxy plugin**. Turn the corresponding switch off to use the built-in implementation.
+
+To use XDRIVE, enable a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically.
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.

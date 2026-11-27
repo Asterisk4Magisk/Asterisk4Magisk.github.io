@@ -79,6 +79,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 - 否则保留配置自带的 `dns` 块；若未 **启用 DNS 劫持**，其中的 `enable` 会被置为 `false`。
 - 应用 **DNS hosts** 中的条目会与配置中的 `hosts` 合并。
 - 运行模式需要 DNS 劫持时，应用会补充相应的 `dns-hijack` 设置。
+- VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，应用生成的 DNS 劫持规则按入站名称匹配 `asterisk-bridge`。
 
 ## 覆写脚本 {#script}
 
@@ -140,7 +141,7 @@ function main(config) {
 此外：
 
 - 没有配置 `external-controller` 时，首页监控、代理切换等依赖 API 的功能不可用。
-- 需要 DNS 劫持时，YAML 中必须有对 TCP 与 UDP 53 端口生效的 DNS 规则，否则不会安装 DNS 劫持。
+- 需要 DNS 劫持时，YAML 中必须有对 TCP 与 UDP 53 端口生效的 DNS 规则，否则不会安装 DNS 劫持。使用桥接入站的模式下，如果规则按入站筛选，请用 `IN-NAME,asterisk-bridge` 匹配。
 
 ## asterisk-auto-switch {#auto-switch-field}
 

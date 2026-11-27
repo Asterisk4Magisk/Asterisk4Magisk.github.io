@@ -43,7 +43,7 @@ When you open or refresh the network status page, the app sends one address look
 
 ## Profiles
 
-### Adding a profile
+### Adding a profile {#adding-a-profile}
 
 On the **Profiles** page tap **Add profile**:
 
@@ -59,7 +59,7 @@ Options for URL profiles:
 | **Update interval (hours)** | Automatic update period |
 | **Update via proxy** | Download the subscription through the current proxy |
 | **User-Agent** | The User-Agent sent when fetching the subscription; can be customized |
-| **HWID** | Reports a device identifier to providers that limit devices; you'll be told if it is rejected or the limit is reached |
+| **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
 | **Age secret key** | Decrypts Age-encrypted subscriptions |
 
 When saving, the app downloads, decrypts, and verifies the profile in turn. If any stage fails you can **Retry**, **Save anyway** (keep the temporarily unusable profile), or cancel and keep editing.

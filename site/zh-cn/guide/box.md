@@ -34,7 +34,7 @@ AsteriskBOX 是基于 **sing-box** 核心的客户端。它把 sing-box 配置�
 
 ## 分组与出站
 
-### 添加分组
+### 添加分组 {#添加分组}
 
 在 **分组** 页点击 **添加分组**：
 
@@ -49,7 +49,8 @@ AsteriskBOX 是基于 **sing-box** 核心的客户端。它把 sing-box 配置�
 | **更新间隔（小时，可选）** | 自动更新周期 |
 | **通过当前运行的代理更新** | 经由代理下载订阅 |
 | **User-Agent** | sing-box、Clash Meta、v2rayNG 或自定义 |
-| **HWID**、**Mihomo Age 私钥** | 设备标识上报与 Age 解密 |
+| **自定义请求头（JSON）** | 可按服务商要求填写订阅请求头。默认发送设备标识（`x-hwid`） |
+| **Mihomo Age 私钥** | 用于解密使用 Age 加密的订阅 |
 | **严格导入** | 订阅中任一条目无效时，保留现有节点不更新 |
 | **前置代理** | 为整个分组的出站指定前置（中转）出站 |
 
@@ -179,11 +180,13 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 | ShadowQUIC | 提供 ShadowQUIC 出站，支持 `sq://` 分享链接 |
 | Juicity | 提供 Juicity 出站，支持 `juicity://` 分享链接 |
 | Sudoku | 提供 Sudoku 出站，支持 `sudoku://` 分享链接 |
-| VLESS (Xray)（可选） | 为 VLESS 出站提供 XHTTP、mKCP 和 VLESS Encryption |
+| VLESS (Xray)（可选） | 为 VLESS 出站提供 XHTTP、XDRIVE、mKCP 和 VLESS Encryption |
 | Hysteria2（可选） | 替代内置实现，不支持端口跳跃 |
 | NaiveProxy（可选） | 替代内置实现，不支持 QUIC |
 
 在 **协议实现** 中，可选用 **使用 VLESS (Xray) 插件**、**使用 Hysteria2 插件** 或 **使用 NaiveProxy 插件**。关闭相应开关时使用内置实现。
+
+使用 XDRIVE 时，需要启用支持该传输的 VLESS (Xray) 插件，并配置 VLESS Encryption。应用会自动启用 Mux.Cool。
 
 ::: warning
 - 应用识别 AsteriskBOX 发布的 Sudoku 和 VLESS (Xray) 插件，也支持来自 husi、SagerNet、Exclave、Matsuri 和 klzgrad 的相应插件。
