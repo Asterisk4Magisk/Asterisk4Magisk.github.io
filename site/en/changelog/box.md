@@ -9,6 +9,16 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.2 · 2026-11-29 {#v1-2-2}
+
+- **New**: Set an **Exit proxy** for a group and exclude outbounds by name using a regex when subscriptions update. See [Adding a group](../guide/box#adding-a-group).
+- **New**: Let sing-box refresh remote rule sets periodically while the proxy service is running. See [Resource management](../guide/box#resource-management).
+- **New**: Choose the **HTTP version** and control version fallback when editing HTTP outbounds. See [Outbounds](../guide/box#outbounds).
+- **Improved**: Close individual connections from the floating monitor. See [Home monitoring](../guide/box#home).
+- **Fixed**: Imports handle `none` as a packet encoding value, and importing or sharing VLESS links preserves an explicit choice to disable packet encoding. See [Outbounds](../guide/box#outbounds).
+- **Fixed**: AsteriskBOX is now excluded from the list of apps you can select for routing rules.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-alpha.15-reF1nd.
+
 ## 1.2.1 · 2026-11-27 {#v1-2-1}
 
 - **New**: The VLESS (Xray) plugin supports XDRIVE transport. See [Protocol plugins](../guide/box#plugins).

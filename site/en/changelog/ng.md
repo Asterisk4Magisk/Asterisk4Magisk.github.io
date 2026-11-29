@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.2 · 2026-11-29 {#v1-5-2}
+
+- **New**: Set a **Pre-proxy** and an **Exit proxy** for a group, and exclude servers by name using a regex when subscriptions update. See [Subscription groups](../guide/ng#subscription-groups).
+- **New**: DNS can query servers in parallel, return stale cached answers while refreshing them, and use proxy DNS if a direct DNS answer falls outside the expected region. See [DNS settings](../guide/ng#dns-settings).
+- **New**: Use **Connection probing** to set the real connection test URL and concurrency, as well as the interval and sampling options for automatic strategy group probes. See [Connection probing](../guide/ng#connection-probing).
+- **Improved**: Choose a routing rule's **Network type** from a menu. See [Routing rules](../guide/ng#routing-rules).
+- **Fixed**: AsteriskNG is now excluded from the list of apps you can select for routing rules.
+
 ## 1.5.1 · 2026-11-27 {#v1-5-1}
 
 - **New**: Strategy groups support **Failover (node order)**. When a health check marks a server unavailable, the group switches to the next available server in order. See [Strategy groups](../guide/ng#strategy-groups).

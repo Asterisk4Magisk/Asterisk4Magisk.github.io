@@ -9,6 +9,16 @@ description: AsteriskBOX 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.2.2 · 2026-11-29 {#v1-2-2}
+
+- **新增**：分组可设置 **落地代理**，也可在订阅更新时用正则表达式按别名排除出站。见 [添加分组](../guide/box#添加分组)。
+- **新增**：可由 sing-box 在代理服务运行期间定期更新远程规则集。见 [资源管理](../guide/box#resource-management)。
+- **新增**：编辑 HTTP 出站时可选择 **HTTP 版本**，并设置版本回退。见 [出站](../guide/box#出站)。
+- **改进**：可在监控悬浮窗中直接关闭单条连接。见 [首页监控](../guide/box#home)。
+- **修复**：导入时正确处理包编码值 `none`，并在导入和分享 VLESS 链接时保留明确禁用包编码的设置。见 [出站](../guide/box#出站)。
+- **修复**：选择路由规则要匹配的应用时，列表会排除 AsteriskBOX 自身。
+- **核心**：AndroidLibBoxLite 更新至 v1.15.0-alpha.15-reF1nd。
+
 ## 1.2.1 · 2026-11-27 {#v1-2-1}
 
 - **新增**：VLESS (Xray) 插件支持 XDRIVE 传输。见 [协议插件](../guide/box#plugins)。
