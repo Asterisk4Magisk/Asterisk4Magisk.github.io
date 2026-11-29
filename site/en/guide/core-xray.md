@@ -51,8 +51,8 @@ With DNS hijacking on, the app inserts a rule before the rules from the **Routin
 | In the UI | Generated Xray config |
 | --- | --- |
 | Regular server (VLESS, VMess, Trojan, …) | One `outbound` of that protocol; `streamSettings` comes from the transport and security settings |
-| **Strategy group** | A balancer in `routing.balancers`. `strategy.type` maps **Least ping** → `leastPing`, **Least Load** → `leastLoad`, **Random** → `random`, **Round robin** → `roundRobin`. `leastPing` adds an `observatory` and `leastLoad` adds a `burstObservatory` for probing |
-| **Failover (node order)** | A single server is used directly. With multiple servers, the app chains single-server balancers in order and uses `observatory` to check availability. If a **Least Load** group is also used, both share `burstObservatory` |
+| **Strategy group** | A balancer in `routing.balancers`. `strategy.type` maps **Least ping** → `leastPing`, **Least Load** → `leastLoad`, **Random** → `random`, **Round robin** → `roundRobin`. `leastPing` uses `observatory`. When the configuration uses `leastLoad`, all groups that need probes share `burstObservatory` |
+| **Failover (node order)** | A single member needs no balancer. With multiple members, the app chains single-server balancers in order and checks availability as described in [Connection probing](./ng#connection-probing) |
 | **Proxy chain** | One outbound per member; each later hop dials through the previous one via `streamSettings.sockopt.dialerProxy` |
 | **Fragment** | The server's `sockopt.dialerProxy` points to the `fragment` outbound, whose `freedom` `fragment` option splits early TCP data by **Fragment mode**, length, and interval |
 | **Mux** | The outbound's `mux` field (`concurrency`, `xudpConcurrency`, `xudpProxyUDP443`) |

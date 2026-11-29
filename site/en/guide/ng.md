@@ -25,6 +25,10 @@ Subscriptions are managed in **Settings → General → Group management**. A gr
 | **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
 | **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
 | **Update via proxy** | Requests the subscription URL through the local proxy — useful when the URL itself is blocked |
+| **Alias regex filter** | Skip servers with matching names when the subscription updates |
+| **Pre-proxy** / **Exit proxy** | Set an optional hop before or after the group's servers |
+
+With both set, traffic through a regular server in the group goes through the pre-proxy, the selected server, and then the exit proxy. If the service is running, restart it to apply changes to the group's proxy settings.
 
 The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every server in the group, or **Export links to file**. The subscription link and QR code contain only the subscription URL.
 
@@ -97,7 +101,7 @@ Each rule can combine these conditions:
 | **Domain rules** | `domain:example.com`, `geosite:cn` |
 | **IP rules** | `1.1.1.1`, `10.0.0.0/8`, `geoip:cn` |
 | **Port** | `443`, `1000-2000` |
-| **Network type** | `tcp`, `udp` |
+| **Network type** | Choose **Any network**, **TCP**, **UDP**, or **TCP + UDP** |
 | **Protocol type** | e.g. `http`, `tls`, `bittorrent` (requires sniffing) |
 | **Process rules** | Match the app process that opened the connection |
 
@@ -117,7 +121,7 @@ To see how rules are written into the Xray config and which domain forms are sup
 
 ## Core settings
 
-### DNS settings
+### DNS settings {#dns-settings}
 
 | Setting | Notes |
 | --- | --- |
@@ -126,10 +130,27 @@ To see how rules are written into the Xray config and which domain forms are sup
 | **Direct DNS** and **Direct DNS domains** | Which domains are resolved by the direct DNS |
 | **Use direct DNS to resolve proxy servers** | Resolve the proxy servers' own domains with direct DNS |
 | **Proxy DNS** | DNS servers queried through the proxy |
+| **DNS parallel queries** | Query multiple DNS servers at once |
+| **DNS serve stale** | Return expired cached answers while refreshing them in the background |
+| **Validate region** | Check the region of direct DNS answers against the direct routing rules. Use proxy DNS if the answer falls outside the expected region |
 | **DNS hosts** | Static entries, format: `domain:address1,address2` |
 | **Resolve proxy server domains** | Write proxy server IPs into DNS hosts |
 
+::: details Region validation
+Configure both direct and proxy DNS. For example, add `geosite:cn` to **Direct DNS domains** and enable a direct routing rule that matches `geoip:cn`. If the direct DNS answer falls outside that region, the app queries proxy DNS.
+:::
+
+### Connection probing {#connection-probing}
+
+Use **Core settings → Connection probing** to set the URL and concurrency for manual **Real connection test** runs. Automatic strategy group probes use the same URL. In **Connection observatory**, set the probe interval for **Least ping** and the interval, HTTP method, sample count, and timeout for **Least Load**.
+
+::: details Probe intervals
+If the running configuration uses **Least Load**, all groups that need probes share its settings. Otherwise, when **Failover (node order)** has multiple servers, groups are probed every 10 seconds. When only **Least ping** needs probes, it uses its own configured interval.
+:::
+
 ### Sniffing, Mux, and Fragment
+
+Find **Mux** and **Fragment** under **Core settings → Transport settings**.
 
 - **Sniffing**: detects HTTP / TLS target domains to assist routing; with **routeOnly** on, sniffed domains are used for routing only and do not rewrite the destination.
 - **Mux**: connection multiplexing. Can lower latency but may cause stalls — use with care. Set **TCP concurrency**, **XUDP concurrency**, and **QUIC handling** (multiplex / native / reject) separately.

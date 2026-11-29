@@ -51,8 +51,8 @@ AsteriskNG 不直接让你编辑完整的 Xray 配置文件，而是根据界面
 | 界面中的类型 | 生成的 Xray 配置 |
 | --- | --- |
 | 普通节点（VLESS、VMess、Trojan 等） | 一个对应协议的 `outbound`，`streamSettings` 由传输与安全设置生成 |
-| **策略组** | `routing.balancers` 中的一个负载均衡器。`strategy.type` 对应 **最低延迟** `leastPing`、**最低负载** `leastLoad`、**随机选择** `random`、**轮询** `roundRobin`；`leastPing` 会生成 `observatory`，`leastLoad` 会生成 `burstObservatory` 用于测速 |
-| **故障转移（按节点顺序）** | 只有一个节点时直接使用该节点。多个节点时，应用按顺序串联单节点负载均衡器，用 `observatory` 检测节点是否可用。与 **最低负载** 策略组一同使用时，共用 `burstObservatory` |
+| **策略组** | `routing.balancers` 中的一个负载均衡器。`strategy.type` 对应 **最低延迟** `leastPing`、**最低负载** `leastLoad`、**随机选择** `random`、**轮询** `roundRobin`。`leastPing` 使用 `observatory`。同一运行配置含 `leastLoad` 时，需要探测的策略组共用 `burstObservatory` |
+| **故障转移（按节点顺序）** | 只有一个成员时省略负载均衡器。多个成员时，应用按顺序串联单成员负载均衡器，按 [连接探测](./ng#connection-probing) 中的规则检测可用性 |
 | **链式代理** | 每个成员一个出站，后一跳通过 `streamSettings.sockopt.dialerProxy` 经由前一跳拨号 |
 | **Fragment** | 节点通过 `sockopt.dialerProxy` 指向 `fragment` 出站，由 `freedom` 的 `fragment` 选项按 **分片方式**、包长与间隔拆分早期 TCP 数据 |
 | **Mux** | 节点出站的 `mux` 字段（`concurrency`、`xudpConcurrency`、`xudpProxyUDP443`） |

@@ -30,7 +30,7 @@ The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Se
 - **Proxy mode**: Choose **Rule** to route by rules, **Global** to use the global selector, or **Direct** to connect directly.
 - Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, you can view connections by app and filter for proxied or direct traffic.
 - While the bundled core is running, open **Connections → DNS** to view and filter recent queries. In **Network → Measurement target**, select a proxy group to see its **Entry IP** and **Exit IP**.
-- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use.
+- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use. To disconnect an active connection from the window, expand it and tap **Close this connection**.
 
 ## Groups and outbounds
 
@@ -52,13 +52,17 @@ On the **Groups** page tap **Add group**:
 | **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
 | **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
 | **Strict import** | If any entry in the subscription is invalid, keep the existing servers instead of updating |
-| **Pre-proxy** | A detour (relay) outbound for all outbounds in the group |
+| **Alias regex filter** | Skip outbounds with matching names when the subscription updates |
+| **Pre-proxy** | Set the default hop before the group's outbounds |
+| **Exit proxy** | Set a hop after the group's outbounds. The exit proxy connects to the destination |
+
+With both set, traffic goes through the pre-proxy, the selected outbound, and then the exit proxy.
 
 **Update all group subscriptions** downloads, decrypts, parses, validates, and saves each subscription in turn, then shows how many entries were imported / skipped / duplicated, and why any failed. Group cards show the subscription's used traffic, total, and expiry.
 
 **Share** in a group card's menu can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every outbound in the group, or **Export links to file**. Outbounds without a standard share link are skipped; copying and exporting are unavailable while the group syncs.
 
-### Outbounds
+### Outbounds {#outbounds}
 
 Inside a group you can **Import outbound** (**Scan QR code**, **Import file**, clipboard) or **Add outbound** manually. Supported protocols:
 
@@ -66,7 +70,7 @@ SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS
 
 The outbound editor follows sing-box's structure: **Server**, **Protocol**, **TLS** (including uTLS and Reality), **V2Ray transport** (HTTP, WebSocket, QUIC, gRPC, HTTPUpgrade), **Multiplex**, **QUIC**, and **Dial** (bind interface, domain resolver, timeouts, and network strategy).
 
-The outbound list menu offers **PING this group**, layout and sort (manual order / remarks / protocol / PING latency), search, copy all server URLs, delete duplicates, and more. An outbound can be shared with **Copy URL**, **Generate QR code**, or **Copy JSON**.
+The outbound list menu offers **PING this group**, layout and sort (manual order / remarks / protocol / PING latency), search, copy all server URLs, delete duplicates, and more. An outbound can be shared with **Copy URL**, **Generate QR code**, or **Copy JSON**. When importing or sharing VLESS links, `packetEncoding=none` disables packet encoding.
 
 If you edit groups or outbounds by hand while the service is running, the app shows **Changes not applied**; tap **Apply now**. A subscription update that changes the outbounds, or a successful resource update, is applied to the running service automatically: an in-place reload in VPN Service mode, a service restart in ROOT modes.
 
@@ -154,6 +158,8 @@ In addition to what's described in [Common features](./common#resources), Asteri
 - Add custom `.srs` or `.json` rule sets and `.hosts` files from a URL or a local file.
 - Drag custom resources to reorder them. Open **Preview** to view a downloaded `.srs` rule set.
 - Edit files with the built-in **JSON rule set** and **Hosts** editors. The app validates JSON rule sets on save.
+
+Turn on **Core-managed rule-set updates** in the **Resource management** update settings. While the proxy service is running, sing-box refreshes downloaded remote `.srs` and `.json` rule sets at the configured interval, even when the app is closed. Reapply the configuration after changing this setting or the interval while the service is running.
 
 ### Connection test
 
