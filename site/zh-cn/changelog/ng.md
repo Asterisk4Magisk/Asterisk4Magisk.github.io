@@ -9,6 +9,14 @@ description: AsteriskNG 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.5.3 · 2026-12-03 {#v1-5-3}
+
+- **新增**：可用 Android 桌面小组件启动或停止代理。见 [桌面小组件](../guide/ng#launcher-widget)。
+- **新增**：VPN Service 支持 **绕过私有地址**，发往局域网等私有地址的流量可直接由系统处理。见 [VPN Service](../guide/run-modes#vpn-service-无需-root)。
+- **改进**：优化了 UDP 桥接转发，减少了识别连接所属应用的开销。
+- **修复**：ROOT 模式下可在应用内查看 Xray 访问日志。见 [日志](../guide/common#logs)。
+- **核心**：AndroidLibXrayLite 更新至 v26.12.1。
+
 ## 1.5.2 · 2026-11-29 {#v1-5-2}
 
 - **新增**：可为分组设置 **前置代理** 和 **落地代理**，也可在订阅更新时用正则表达式按别名排除节点。见 [订阅分组](../guide/ng#订阅分组)。

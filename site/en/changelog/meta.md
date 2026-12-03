@@ -9,6 +9,16 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.2 · 2026-12-03 {#v1-3-2}
+
+- **New**: Import override scripts from local `.js` files or URLs. Update URL scripts individually or all at once. See [Override scripts](../guide/meta#override-scripts).
+- **New**: Move the service switch between the navigation bar and the Home card in **Personalization**. See [Home](../guide/meta#home).
+- **New**: Turn on **Bypass private addresses** in VPN Service to let Android handle traffic to private addresses, such as devices on your local network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
+- **Improved**: Close individual connections from the floating monitor. See [Home monitoring](../guide/meta#home).
+- **Improved**: Optimized UDP bridge forwarding and reduced the overhead of looking up which app owns a connection.
+- **Fixed**: The generated Mihomo DNS configuration now uses the configured **Nameserver** list. See [DNS merge rules](../guide/core-mihomo#dns).
+- **Core**: Updated AndroidLibClashLite to v1.19.34-android.11.
+
 ## 1.3.1 · 2026-11-27 {#v1-3-1}
 
 - **New**: Set **Custom request headers (JSON)** for subscription downloads. An existing HWID is carried over as the `x-hwid` header. See [Adding a profile](../guide/meta#adding-a-profile).

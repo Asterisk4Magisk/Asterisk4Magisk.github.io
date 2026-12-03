@@ -9,6 +9,16 @@ description: AsteriskMETA 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.3.2 · 2026-12-03 {#v1-3-2}
+
+- **新增**：可从本地 `.js` 文件或 URL 导入覆写脚本。远程脚本可以单独更新，也可以批量更新。见 [覆写脚本](../guide/meta#覆写脚本)。
+- **新增**：可在 **个性化** 中把启停服务的开关放在导航栏或首页卡片。见 [首页](../guide/meta#home)。
+- **新增**：VPN Service 支持 **绕过私有地址**，发往局域网等私有地址的流量可直接由系统处理。见 [VPN Service](../guide/run-modes#vpn-service-无需-root)。
+- **改进**：可在监控悬浮窗中直接关闭单条连接。见 [首页监控](../guide/meta#home)。
+- **改进**：优化了 UDP 桥接转发，减少了识别连接所属应用的开销。
+- **修复**：生成 Mihomo DNS 配置时，服务器列表现在遵循 **域名服务器** 的设置。见 [DNS 合并规则](../guide/core-mihomo#dns)。
+- **核心**：AndroidLibClashLite 更新至 v1.19.34-android.11。
+
 ## 1.3.1 · 2026-11-27 {#v1-3-1}
 
 - **新增**：可在 **自定义请求头（JSON）** 中设置下载订阅时发送的 HTTP 请求头。原先填写的 HWID 会自动保留为 `x-hwid` 请求头。见 [添加配置](../guide/meta#添加配置)。

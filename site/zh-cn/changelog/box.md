@@ -9,6 +9,13 @@ description: AsteriskBOX 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.2.3 · 2026-12-03 {#v1-2-3}
+
+- **新增**：可在 **个性化** 中把启停服务的开关放在导航栏或首页卡片。见 [首页](../guide/box#home)。
+- **新增**：VPN Service 支持 **绕过私有地址**，发往局域网等私有地址的流量可直接由系统处理。见 [VPN Service](../guide/run-modes#vpn-service-无需-root)。
+- **改进**：优化了 UDP 桥接转发，减少了识别连接所属应用的开销。
+- **核心**：AndroidLibBoxLite 更新至 v1.15.0-alpha.16-reF1nd。
+
 ## 1.2.2 · 2026-11-29 {#v1-2-2}
 
 - **新增**：分组可设置 **落地代理**，也可在订阅更新时用正则表达式按别名排除出站。见 [添加分组](../guide/box#添加分组)。

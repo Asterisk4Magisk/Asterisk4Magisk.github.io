@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.3 · 2026-12-03 {#v1-5-3}
+
+- **New**: Start or stop the proxy with an Android home screen widget. See [Home screen widget](../guide/ng#launcher-widget).
+- **New**: Turn on **Bypass private addresses** in VPN Service to let Android handle traffic to private addresses, such as devices on your local network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
+- **Improved**: Optimized UDP bridge forwarding and reduced the overhead of looking up which app owns a connection.
+- **Fixed**: The app can now read Xray access logs in ROOT modes. See [Logs](../guide/common#logs).
+- **Core**: Updated AndroidLibXrayLite to v26.12.1.
+
 ## 1.5.2 · 2026-11-29 {#v1-5-2}
 
 - **New**: Set a **Pre-proxy** and an **Exit proxy** for a group, and exclude servers by name using a regex when subscriptions update. See [Subscription groups](../guide/ng#subscription-groups).
