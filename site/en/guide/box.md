@@ -26,7 +26,8 @@ The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Se
 
 ## Home {#home}
 
-- **Start service** / **Stop service**, service status and uptime, the current outbound and its latency, plus today's traffic and live speed.
+- Home shows service status and uptime, the current outbound and its latency, and today's traffic and live speed.
+- The service switch is on the navigation bar by default. Under **Settings → Personalization → Main switch location**, choose **Navigation bar** or **Home card**.
 - **Proxy mode**: Choose **Rule** to route by rules, **Global** to use the global selector, or **Direct** to connect directly.
 - Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, you can view connections by app and filter for proxied or direct traffic.
 - While the bundled core is running, open **Connections → DNS** to view and filter recent queries. In **Network → Measurement target**, select a proxy group to see its **Entry IP** and **Exit IP**.
@@ -76,7 +77,7 @@ If you edit groups or outbounds by hand while the service is running, the app sh
 
 ## Proxies
 
-The **Proxies** page lists all selectors; tap a server to switch. The service must be started from Home first. With the top-tab layout and many selectors, tap **Show all proxy groups** to list every selector in a sheet and jump to one.
+The **Proxies** page lists all selectors. Once the service is running, tap a server to switch. With the top-tab layout and many selectors, tap **Show all proxy groups** to list every selector in a sheet and jump to one.
 
 ## Settings · General
 

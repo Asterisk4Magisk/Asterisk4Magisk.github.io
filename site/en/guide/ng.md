@@ -49,6 +49,10 @@ The page's overflow menu offers:
 
 Use the buttons / menu on a server card to edit, share, or delete it. Sharing options are **Share URL**, **QR code**, and **Full JSON**.
 
+## Home screen widget {#launcher-widget}
+
+Add the AsteriskNG widget from your Android home screen’s widget picker. Tap it to start or stop the proxy. On startup, it uses the server and run mode selected in the app. If an operation fails, tap the exclamation mark on the widget to see the error.
+
 ## Adding servers {#adding-servers}
 
 Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Import from file**, or **Manual input** for one of these types:

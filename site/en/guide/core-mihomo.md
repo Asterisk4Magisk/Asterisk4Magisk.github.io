@@ -75,7 +75,7 @@ After the override script runs, the app rewrites the fields below. **Disable all
 
 ## DNS merge rules {#dns}
 
-- If **Override DNS** is on, or the profile's `dns.enable` is not `true`: the `dns` block generated from the app's **DNS settings** is used.
+- If **Override DNS** is on, or the profile's `dns.enable` is not `true`, the app generates the `dns` block from **DNS settings**. It uses the **Nameserver** list for `nameserver`, or the app default if the list is empty.
 - Otherwise the profile's own `dns` block is kept; if **Enable DNS hijacking** is off, its `enable` is set to `false`.
 - Entries from the app's **DNS hosts** are merged with the profile's `hosts`.
 - When the run mode needs DNS hijacking, the app adds the corresponding `dns-hijack` settings.

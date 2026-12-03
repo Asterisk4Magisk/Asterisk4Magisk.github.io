@@ -20,7 +20,8 @@ Both editions share a package name: install one over the other to switch; your d
 
 ## Home {#home}
 
-- **Start service** / **Stop service**, plus uptime, the current profile, the current proxy, and its latency.
+- Home shows the session uptime, current profile, and current proxy with its latency.
+- The service switch is on the navigation bar by default. Under **Settings → Personalization → Main switch location**, choose **Navigation bar** or **Home card**.
 - **Proxy mode**: **Rule** (route by the profile's rules), **Global** (everything through the proxy selected in the `GLOBAL` group), **Direct**. This maps to Mihomo's `mode` field and is written by the app when you switch, so the subscription does not change.
 - **Subscription**: when the subscription reports usage, shows used, remaining, total, and expiry.
 - Four monitor cards — tap one for details:
@@ -34,7 +35,7 @@ Both editions share a package name: install one over the other to switch; your d
 
 - Open **Connections → Rules** to see routing rules and their match counts when available.
 - While the bundled core is running, open **Connections → DNS** to view and filter recent queries.
-- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use.
+- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use. To disconnect an active connection from the window, expand it and tap **Close this connection**.
 - While the bundled core is running, select a policy group under **Network → Measurement target** to see its **Entry IP** and **Exit IP**.
 
 ::: info Privacy of the network status page
@@ -101,9 +102,11 @@ On the profile editing page, tap **Rule override** and turn on **Enable rule ove
 - Rule overrides run before the override script, which can still change these rules; with **Disable all overrides** on they are not applied.
 - After a subscription update, edits whose original rule is gone are marked **Rule no longer exists**.
 
-## Override scripts
+## Override scripts {#override-scripts}
 
-**Settings → Advanced settings → Override script** manages all scripts: create, edit, duplicate, and delete. The editor can **Format JavaScript**.
+Tap the add button in **Settings → Advanced settings → Override script**. Choose **New** to write a script, or import one from a local `.js` file or a URL.
+
+For a script imported from a URL, choose **Update** in its menu. Use the update button at the top of the page to refresh all URL scripts together. A script’s menu also lets you **Replace** its contents with a local file, and the editor can **Format JavaScript**.
 
 Tap **Debug** and choose a **Temporary test profile** to run a script and see:
 

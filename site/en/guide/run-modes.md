@@ -24,7 +24,7 @@ The run mode decides **how device traffic reaches the proxy core**. Switch it in
 - **eBPF / BPF2SOCKS** depend on the kernel's eBPF support and are generally suited to devices with a **GKI 5.10 or newer** kernel. Older kernels may not work; if they fail to start, use another mode.
 :::
 
-## VPN Service (no root)
+## VPN Service (no root) {#vpn-service-no-root}
 
 The app creates a virtual network interface through Android's `VpnService`, and the system routes traffic through it. The VPN permission is requested on first start.
 
@@ -32,6 +32,7 @@ Common options under **Proxy settings (VPN Service)**:
 
 - **Append HTTP proxy** (Android 10 and later): attach a system HTTP proxy to the VPN so apps that support it can use the HTTP proxy directly.
 - **Use Hev TUN**: handle the TUN device with `hev-socks5-tunnel`.
+- **Bypass private addresses**: lets Android handle traffic to private addresses, such as devices on your local network, outside the VPN. Off by default.
 - **TUN settings**: MTU, VPN DNS, and IPv4 / IPv6 ranges.
 
 The **Enable DNS hijacking** switch, which lets the core handle DNS requests, is not here but in the DNS settings: **Core settings → DNS settings** in AsteriskNG, and the DNS settings / **DNS management** under **General** in AsteriskMETA / AsteriskBOX.

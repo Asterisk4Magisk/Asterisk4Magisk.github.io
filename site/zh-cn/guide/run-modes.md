@@ -24,7 +24,7 @@ description: VPN Service、TPROXY、TUN、eBPF、TUN2SOCKS、BPF2SOCKS 运行模
 - **eBPF / BPF2SOCKS** 依赖设备内核的 eBPF 支持，通常适配 **GKI 5.10 及以上** 内核的设备；较旧内核可能无法使用，启动失败时请换用其他模式。
 :::
 
-## VPN Service（无需 ROOT）
+## VPN Service（无需 ROOT） {#vpn-service-无需-root}
 
 应用通过 Android 的 `VpnService` 建立一个虚拟网卡，系统把流量交给它处理。首次启动需授予 VPN 权限。
 
@@ -32,6 +32,7 @@ description: VPN Service、TPROXY、TUN、eBPF、TUN2SOCKS、BPF2SOCKS 运行模
 
 - **追加 HTTP 代理**（Android 10 及以上）：在 VPN 上附带系统 HTTP 代理，让支持的应用直接使用 HTTP 代理。
 - **使用 Hev TUN**：改用 `hev-socks5-tunnel` 处理 TUN 设备。
+- **绕过私有地址**：开启后，发往局域网等私有地址的流量会绕过 VPN，由系统直接处理。默认关闭。
 - **TUN 设置**：MTU、VPN DNS、IPv4 / IPv6 地址段。
 
 由核心处理 DNS 请求的 **启用 DNS 劫持** 开关不在这里，而在 DNS 设置中：AsteriskNG 为 **核心设置 → DNS 设置**，AsteriskMETA / AsteriskBOX 为 **常规** 中的 DNS 设置 / **DNS 管理**。

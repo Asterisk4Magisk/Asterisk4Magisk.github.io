@@ -50,13 +50,13 @@ On Android 17 and later, the app asks for the **local network** permission toget
 
 1. On the **Profiles** page tap **Add profile** and choose **URL** (remote subscription), **File** (local YAML), or **QR code**.
 2. Enter the subscription URL and save. The app downloads, decrypts (if needed), and verifies the profile immediately.
-3. Select the profile, go to **Home**, tap **Start service**, and grant the VPN permission.
+3. Select the profile, tap the power button on the navigation bar, and grant the VPN permission.
 4. Switch servers per policy group on the **Proxies** page. On Home you can switch the proxy mode between **Rule**, **Global**, and **Direct**.
 
 ### AsteriskBOX
 
 1. On the **Groups** page tap **Add group** and choose **Enter manually** (subscription URL or a new local group), **File**, or **QR code**.
-2. After the group syncs, tap **Start service** on **Home** and grant the VPN permission.
+2. After the group syncs, tap the power button on the navigation bar and grant the VPN permission.
 3. Switch servers in the selectors on the **Proxies** page.
 
 If your provider offers a one-tap import link, open it in a browser or another app to import the subscription.

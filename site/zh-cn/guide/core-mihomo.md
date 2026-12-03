@@ -75,7 +75,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 
 ## DNS 合并规则 {#dns}
 
-- 开启 **覆写 DNS**，或配置中的 `dns.enable` 不为 `true` 时：使用应用 **DNS 设置** 生成的 `dns` 块。
+- 开启 **覆写 DNS**，或配置中的 `dns.enable` 不为 `true` 时，使用应用 **DNS 设置** 生成的 `dns` 块。`nameserver` 取自 **域名服务器**，留空时使用应用的默认值。
 - 否则保留配置自带的 `dns` 块；若未 **启用 DNS 劫持**，其中的 `enable` 会被置为 `false`。
 - 应用 **DNS hosts** 中的条目会与配置中的 `hosts` 合并。
 - 运行模式需要 DNS 劫持时，应用会补充相应的 `dns-hijack` 设置。
