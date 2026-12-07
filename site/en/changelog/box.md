@@ -9,6 +9,17 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.4 · 2026-12-07 {#v1-2-4}
+
+- **New**: Tap **Stop service** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **New**: Custom resource cards show how many times each file is referenced. See [Resource management](../guide/box#resource-management).
+- **Improved**: Supported plugins can handle multiple outbounds in one process. See [Protocol plugins](../guide/box#plugins).
+- **Fixed**: Standard VLESS outbounds use the built-in sing-box core, while outbounds with Xray-specific features use the VLESS (Xray) plugin automatically. See [Protocol plugins](../guide/box#plugins).
+- **Fixed**: AsteriskBOX is excluded from the DNS rule app picker. See [DNS management](../guide/box#dns-management).
+- **Fixed**: UDP bridging now preserves source ports for direct traffic, retires stale sessions, and handles large replies correctly.
+- **Fixed**: Stopping a ROOT service cleans up the app’s traffic control rules while preserving rules installed by other software.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-alpha.17-reF1nd.
+
 ## 1.2.3 · 2026-12-03 {#v1-2-3}
 
 - **New**: Move the service switch between the navigation bar and the Home card in **Personalization**. See [Home](../guide/box#home).

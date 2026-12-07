@@ -9,6 +9,16 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.4 · 2026-12-07 {#v1-5-4}
+
+- **New**: Tap **Stop proxy** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **Improved**: The home screen widget refreshes its proxy status after an app update. See [Home screen widget](../guide/ng#launcher-widget).
+- **Fixed**: The **Domain rules** field starts empty for new routing rules, preventing the example from being saved by accident. See [Routing rules](../guide/ng#routing-rules).
+- **Fixed**: Restricted access to the Xray traffic statistics API from other apps. See [Xray configuration](../guide/core-xray#structure-of-the-generated-config).
+- **Fixed**: UDP bridging now preserves source ports for direct traffic, retires stale sessions, and handles large replies correctly.
+- **Fixed**: Stopping a ROOT service cleans up the app’s traffic control rules while preserving rules installed by other software.
+- **Core**: Updated AndroidLibXrayLite to v26.12.5.
+
 ## 1.5.3 · 2026-12-03 {#v1-5-3}
 
 - **New**: Start or stop the proxy with an Android home screen widget. See [Home screen widget](../guide/ng#launcher-widget).

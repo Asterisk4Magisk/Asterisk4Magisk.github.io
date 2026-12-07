@@ -70,7 +70,7 @@ Some vendor ROMs also require you to allow **auto-start / background activity** 
 
 ## Notifications and the Quick Settings tile {#notifications-and-the-quick-settings-tile}
 
-- **Show traffic statistics** (AsteriskNG) or **Show statistics** (AsteriskMETA / AsteriskBOX): enable this in the proxy settings for your current run mode to see the current speed and total traffic in the notification and status bar. To stop the proxy, expand the notification and tap **Stop proxy** (AsteriskNG) or **Stop service** (AsteriskMETA / AsteriskBOX). This works in VPN Service and ROOT modes.
+- **Show traffic statistics** (AsteriskNG) or **Show statistics** (AsteriskMETA / AsteriskBOX): enable this in the proxy settings for your current run mode to see the current speed and total traffic in the notification and status bar. To stop the proxy, expand the notification and tap **Stop proxy** (AsteriskNG) or **Stop service** (AsteriskMETA / AsteriskBOX).
 - **Quick Settings tile**: add the app's tile from the Quick Settings editor; tap it to start or stop the proxy, long-press to open the app. If the VPN permission has not been granted yet, grant it when prompted and tap the tile again. The tile follows the run mode, running state, and language in real time, including starts and stops triggered by service control in ROOT mode.
 
 ## Appearance and language

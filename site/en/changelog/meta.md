@@ -9,6 +9,13 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.3 · 2026-12-07 {#v1-3-3}
+
+- **New**: Tap **Stop service** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **Fixed**: UDP bridging now preserves source ports for direct traffic, retires stale sessions, and handles large replies correctly.
+- **Fixed**: Stopping a ROOT service cleans up the app’s traffic control rules while preserving rules installed by other software.
+- **Core**: Updated AndroidLibClashLite to v1.19.34-android.13.
+
 ## 1.3.2 · 2026-12-03 {#v1-3-2}
 
 - **New**: Import override scripts from local `.js` files or URLs. Update URL scripts individually or all at once. See [Override scripts](../guide/meta#override-scripts).
