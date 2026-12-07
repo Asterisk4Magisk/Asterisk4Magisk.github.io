@@ -118,7 +118,7 @@ Selector 与 URLTest 分别对应 sing-box 的 `selector` 与 `urltest` 出站�
 
 可以直接导入 sing-box 端点 JSON，或 WireGuard、OpenVPN、OpenConnect 的配置文件。出于安全考虑，配置中不安全或引用外部文件的指令会被拒绝。
 
-### DNS 管理
+### DNS 管理 {#dns-管理}
 
 **DNS 管理** 对应 sing-box 的 `dns` 配置：
 
@@ -157,6 +157,7 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 
 - 从 sing-geoip / sing-geosite 的目录中搜索并批量添加规则集。
 - 可从网址或本地文件添加自定义 `.srs`、`.json` 规则集或 `.hosts` 文件。
+- 自定义资源卡片会显示文件大小和引用次数。
 - 拖动自定义资源可调整顺序。点击已下载的 `.srs` 规则集可打开 **预览**。
 - 内置 **JSON 规则集** 编辑器（保存时会校验）与 **Hosts** 编辑器。
 
@@ -191,9 +192,11 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 | Hysteria2（可选） | 替代内置实现，不支持端口跳跃 |
 | NaiveProxy（可选） | 替代内置实现，不支持 QUIC |
 
-在 **协议实现** 中，可选用 **使用 VLESS (Xray) 插件**、**使用 Hysteria2 插件** 或 **使用 NaiveProxy 插件**。关闭相应开关时使用内置实现。
+应用会按节点选择 VLESS 的实现。普通 VLESS 节点使用内置 sing-box，使用 Xray 专属特性的节点会自动调用 VLESS (Xray) 插件。
 
-使用 XDRIVE 时，需要启用支持该传输的 VLESS (Xray) 插件，并配置 VLESS Encryption。应用会自动启用 Mux.Cool。
+在 **协议实现** 中，可通过 **使用 Hysteria2 插件** 和 **使用 NaiveProxy 插件** 选择这两种协议的实现。
+
+使用 XDRIVE 时，需要安装支持该传输的 VLESS (Xray) 插件，并配置 VLESS Encryption。应用会自动启用 Mux.Cool。
 
 ::: warning
 - 应用识别 AsteriskBOX 发布的 Sudoku 和 VLESS (Xray) 插件，也支持来自 husi、SagerNet、Exclave、Matsuri 和 klzgrad 的相应插件。
@@ -202,5 +205,5 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 :::
 
 ::: details 核心实现
-插件出站在覆写脚本**之后**、核心校验之前被编译成一个本地回环的 SOCKS 出站，由插件进程负责实际连接，因此配置预览、脚本调试与校验看到的都是实际运行的配置。VPN 模式下插件自行保护其套接字以免流量回环；ROOT 模式下插件经由一个直连映射入站发起连接。
+插件出站在覆写脚本**之后**、核心校验之前被编译成一个本地回环的 SOCKS 出站，由插件进程负责实际连接，因此配置预览、脚本调试与校验看到的都是实际运行的配置。支持共享进程的插件可以用同一个进程处理多个出站。VPN 模式下插件自行保护其套接字以免流量回环；ROOT 模式下插件经由一个直连映射入站发起连接。
 :::

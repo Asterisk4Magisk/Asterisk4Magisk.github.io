@@ -98,7 +98,7 @@ Each member becomes an outbound, and each later hop's `streamSettings.sockopt.di
 
 The **Routing** page manages Xray routing rules, deciding whether each connection goes to **Proxy**, **Direct**, or **Block**.
 
-Each rule can combine these conditions:
+The **Domain rules** field starts empty when you create a rule. Each rule can combine these conditions:
 
 | Condition | Examples |
 | --- | --- |

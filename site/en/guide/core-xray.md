@@ -7,7 +7,7 @@ description: How AsteriskNG generates its Xray configuration — reserved tags, 
 
 AsteriskNG does not ask you to edit a full Xray config file. Instead, it **generates an Xray JSON configuration on every start** from the servers, routing rules, and settings in the UI. Knowing how that works helps you write correct routing rules, or use your own Xray config in a **Custom** server.
 
-## Structure of the generated config
+## Structure of the generated config {#structure-of-the-generated-config}
 
 | Xray field | Source |
 | --- | --- |
@@ -18,6 +18,10 @@ AsteriskNG does not ask you to edit a full Xray config file. Instead, it **gener
 | `dns`, `fakeDns` | **Core settings → DNS settings** |
 | `observatory`, `burstObservatory` | Probe configuration for **Least ping** and **Least Load** groups, and for **Failover (node order)** groups with multiple servers |
 | `stats`, `api`, `policy` | Added when **Show traffic statistics** is on, for traffic statistics |
+
+::: details How the app reads traffic statistics
+VPN Service mode reads statistics through an app-private Unix socket. ROOT modes use a local port with access restricted by `asteriskd`.
+:::
 
 ## Reserved tags {#tags}
 

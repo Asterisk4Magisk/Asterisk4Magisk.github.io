@@ -118,7 +118,7 @@ Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTe
 
 Import sing-box endpoint JSON directly, or WireGuard, OpenVPN, and OpenConnect configuration files. For safety, unsafe directives and directives that reference external files are rejected.
 
-### DNS management
+### DNS management {#dns-management}
 
 **DNS management** maps to sing-box's `dns` section:
 
@@ -157,6 +157,7 @@ In addition to what's described in [Common features](./common#resources), Asteri
 
 - Search the sing-geoip and sing-geosite catalogs and add rule sets in bulk.
 - Add custom `.srs` or `.json` rule sets and `.hosts` files from a URL or a local file.
+- Custom resource cards show the file size and how many times the resource is referenced.
 - Drag custom resources to reorder them. Open **Preview** to view a downloaded `.srs` rule set.
 - Edit files with the built-in **JSON rule set** and **Hosts** editors. The app validates JSON rule sets on save.
 
@@ -191,9 +192,11 @@ Some protocols ship as separate plugin APKs that the sing-box core runs as child
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
-Under **Protocol implementations**, turn on **Use the VLESS (Xray) plugin**, **Use the Hysteria2 plugin**, or **Use the NaiveProxy plugin**. Turn the corresponding switch off to use the built-in implementation.
+The app picks the VLESS implementation for each outbound. Standard VLESS outbounds use the built-in sing-box core, and outbounds that use Xray-specific features automatically use the VLESS (Xray) plugin.
 
-To use XDRIVE, enable a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically.
+Under **Protocol implementations**, the **Use the Hysteria2 plugin** and **Use the NaiveProxy plugin** switches control which implementation those protocols use.
+
+To use XDRIVE, install a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically.
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.
@@ -202,5 +205,5 @@ To use XDRIVE, enable a version of the VLESS (Xray) plugin that supports it and 
 :::
 
 ::: details Implementation notes
-Plugin outbounds are compiled **after** the override script and before the core check into a loopback SOCKS outbound, and the plugin process makes the real connection. The configuration preview, script debugging, and validation therefore all see what actually runs. In VPN mode the plugins protect their own sockets so traffic does not loop back; in ROOT mode they dial through a direct mapping inbound.
+Plugin outbounds are compiled **after** the override script and before the core check into a loopback SOCKS outbound, and the plugin process makes the real connection. The configuration preview, script debugging, and validation therefore all see what actually runs. Supported plugins can handle multiple outbounds in one process. In VPN mode the plugins protect their own sockets so traffic does not loop back; in ROOT mode they dial through a direct mapping inbound.
 :::

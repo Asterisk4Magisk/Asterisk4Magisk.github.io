@@ -7,7 +7,7 @@ description: AsteriskNG 如何生成 Xray 配置：固定标签、入站与运�
 
 AsteriskNG 不直接让你编辑完整的 Xray 配置文件，而是根据界面中的节点、路由与设置**在每次启动时生成**一份 Xray JSON 配置。理解生成规则，有助于你写出正确的路由规则，或在 **Custom** 节点中直接使用自己的 Xray 配置。
 
-## 生成的配置结构
+## 生成的配置结构 {#生成的配置结构}
 
 | Xray 字段 | 来源 |
 | --- | --- |
@@ -18,6 +18,10 @@ AsteriskNG 不直接让你编辑完整的 Xray 配置文件，而是根据界面
 | `dns`、`fakeDns` | **核心设置 → DNS 设置** |
 | `observatory`、`burstObservatory` | 为 **最低延迟**、**最低负载** 和包含多个节点的 **故障转移（按节点顺序）** 策略组生成测速配置 |
 | `stats`、`api`、`policy` | 开启 **显示统计数据** 时追加，供流量统计使用 |
+
+::: details 应用如何读取流量统计
+VPN Service 模式通过应用私有的 Unix 套接字读取数据。ROOT 模式使用本地端口，由 `asteriskd` 限制访问。
+:::
 
 ## 固定标签 {#tags}
 
