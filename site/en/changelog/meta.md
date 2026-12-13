@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.4 · 2026-12-13 {#v1-3-4}
+
+- **Improved**: The Mihomo edition defaults to the lower-memory `memconservative` geodata loader. App updates keep your existing selection. See [Settings](../guide/meta#settings).
+- **Improved**: Reduced memory use for service logs and grouped ROOT DNS updates when the network changes in quick succession.
+- **Fixed**: Corrected missing update times for **Proxy Providers** and **Rule Providers**. See [Proxies](../guide/meta#proxies).
+- **Fixed**: Resolved a hang while broadcasting ROOT service status that could prevent some devices from suspending.
+- **Core**: Updated Mihomo to v1.19.35 and Meow to v0.31.1.
+
 ## 1.3.3 · 2026-12-07 {#v1-3-3}
 
 - **New**: Tap **Stop service** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).

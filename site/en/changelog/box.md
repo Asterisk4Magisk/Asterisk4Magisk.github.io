@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.5 · 2026-12-13 {#v1-2-5}
+
+- **Improved**: Reduced memory use for traffic notifications and service logs. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **Improved**: Grouped DNS updates in ROOT modes to reduce redundant work when the network changes in quick succession.
+- **Fixed**: The traffic notification calculates speeds from fresh samples when a configuration reload resets the traffic counters.
+- **Fixed**: Resolved a hang while broadcasting ROOT service status that could prevent some devices from suspending.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-beta.1-reF1nd.
+
 ## 1.2.4 · 2026-12-07 {#v1-2-4}
 
 - **New**: Tap **Stop service** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).

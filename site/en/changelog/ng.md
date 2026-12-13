@@ -9,6 +9,13 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.5 · 2026-12-13 {#v1-5-5}
+
+- **Improved**: Reduced memory use when generating the Xray runtime configuration and writing service logs.
+- **Improved**: Grouped DNS updates in ROOT modes to reduce redundant work when the network changes in quick succession.
+- **Fixed**: Resolved a hang while broadcasting ROOT service status that could prevent some devices from suspending.
+- **Core**: Updated AndroidLibXrayLite to v26.12.9.
+
 ## 1.5.4 · 2026-12-07 {#v1-5-4}
 
 - **New**: Tap **Stop proxy** in the traffic notification to stop the proxy. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
