@@ -30,7 +30,9 @@ AsteriskNG 是基于 **Xray** 核心的客户端，以「节点列表」为中�
 
 两项都设置时，使用组内普通节点的流量依次经过前置代理、所选节点和落地代理。服务运行中修改分组代理设置后，重启服务即可生效。
 
-分组卡片上的 **分享订阅分组** 菜单可以显示 **订阅二维码**、**复制订阅链接**、复制组内全部节点的分享链接，或 **导出链接到文件**。订阅链接和二维码仅包含订阅地址。
+导入 Mihomo YAML 订阅时，应用会先按 `proxy-providers` 中的规则筛选节点，再根据 `override` 中的设置重命名节点、覆写支持的参数。
+
+分组卡片上的 **分享订阅分组** 菜单可以显示 **订阅二维码**、**复制订阅链接**、复制组内节点的分享链接，或 **导出链接到文件**。订阅链接和二维码仅包含订阅地址。批量复制或导出节点链接后，应用会显示生成的链接数和跳过的节点数。
 
 在 **代理** 页的更多菜单中点击 **更新订阅**，会更新全部订阅分组。多分组时，可在设置中开启 **启用「全部」分组**，在节点列表顶部显示一个汇总分组。
 
@@ -61,8 +63,8 @@ AsteriskNG 是基于 **Xray** 核心的客户端，以「节点列表」为中�
 | --- | --- |
 | VLESS / VMess / Trojan / Shadowsocks | 常见代理协议，支持 RAW、XHTTP、WebSocket、gRPC、HTTPUpgrade、mKCP 等传输方式与 TLS / REALITY |
 | Socks / HTTP | 上游 SOCKS5 / HTTP 代理 |
-| Hysteria2 | 支持带宽设置、端口跳跃与 salamander 混淆 |
-| WireGuard | 填写密钥、本地地址、MTU、Reserved 等 |
+| Hysteria2 | 支持带宽设置、端口跳跃以及 Salamander 和 Gecko 混淆 |
+| WireGuard | 填写密钥、本地地址、MTU 等，也可导入 `wg://`、`wireguard://` 链接或只含一个 `[Peer]` 的配置文件 |
 | MASQUE | 基于 HTTP 的 IP 代理，可选 WARP 设置 |
 | Custom | 直接粘贴 Xray JSON（完整配置或仅出站）；可选 **覆写入站设置和 DNS 设置**，改用 AsteriskNG 提供的入站与 DNS。覆写规则见 [Xray 配置 · Custom 节点](./core-xray#custom) |
 | 策略组 | 见下文 |
@@ -70,7 +72,9 @@ AsteriskNG 是基于 **Xray** 核心的客户端，以「节点列表」为中�
 
 编辑器会逐项校验字段。若部分项目未通过完整校验，可选择 **返回修改** 或 **继续保存**（配置可能无法正常使用）。
 
-VLESS 节点可以使用 XDRIVE 传输。XDRIVE 需要配置 VLESS Encryption，应用会自动启用 Mux.Cool。
+编辑 Hysteria2 节点时，在 **混淆类型** 中选择 `gecko` 可设置数据包大小范围。填写 **跳跃端口** 后，将 **端口跳跃间隔** 设为 `10s`，即每 10 秒切换一次端口。设为 `5s-24s`，则每次间隔在 5 到 24 秒之间随机选取。
+
+VLESS 节点可以使用 XDRIVE 传输。XDRIVE 需要配置 VLESS Encryption，应用会自动启用 Mux.Cool。分享链接不包含 XDRIVE 的存储设置和密钥，导入后需手动补全。
 
 ### 策略组 {#策略组}
 

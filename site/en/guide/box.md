@@ -61,7 +61,9 @@ With both set, traffic goes through the pre-proxy, the selected outbound, and th
 
 **Update all group subscriptions** downloads, decrypts, parses, validates, and saves each subscription in turn, then shows how many entries were imported / skipped / duplicated, and why any failed. Group cards show the subscription's used traffic, total, and expiry.
 
-**Share** in a group card's menu can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every outbound in the group, or **Export links to file**. Outbounds without a standard share link are skipped; copying and exporting are unavailable while the group syncs.
+When importing a Mihomo YAML subscription, the app filters servers according to the rules in `proxy-providers`, then applies renaming rules and supported overrides.
+
+**Share** in a group card's menu can show a **Subscription QR code**, **Copy subscription link**, copy outbound links, or **Export links to file**. Batch copies and exports skip outbounds without a standard share link. The app shows how many links it generated and how many outbounds it skipped. Copying and exporting are unavailable while the group syncs.
 
 ### Outbounds {#outbounds}
 
@@ -71,7 +73,10 @@ SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS
 
 The outbound editor follows sing-box's structure: **Server**, **Protocol**, **TLS** (including uTLS and Reality), **V2Ray transport** (HTTP, WebSocket, QUIC, gRPC, HTTPUpgrade), **Multiplex**, **QUIC**, and **Dial** (bind interface, domain resolver, timeouts, and network strategy).
 
-The outbound list menu offers **PING this group**, layout and sort (manual order / remarks / protocol / PING latency), search, copy all server URLs, delete duplicates, and more. An outbound can be shared with **Copy URL**, **Generate QR code**, or **Copy JSON**. When importing or sharing VLESS links, `packetEncoding=none` disables packet encoding.
+The outbound list menu offers **PING this group**, layout and sort (manual order / remarks / protocol / PING latency), search, copy all server URLs, delete duplicates, and more. Share an individual outbound with **Copy URL**, **Generate QR code**, or **Copy JSON**.
+
+- Share Hysteria2 Realm outbounds as `hysteria2+realm://` links. You can also import the shorter `hy2+realm://` form. Realm does not support port hopping.
+- When importing or sharing VLESS links, `packetEncoding=none` disables packet encoding.
 
 If you edit groups or outbounds by hand while the service is running, the app shows **Changes not applied**; tap **Apply now**. A subscription update that changes the outbounds, or a successful resource update, is applied to the running service automatically: an in-place reload in VPN Service mode, a service restart in ROOT modes.
 
@@ -104,7 +109,7 @@ You can also choose whether existing connections are closed when the selected ou
 Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTest sends a request to the **Test URL** every **Test interval** and only switches when a faster server beats the current one by more than the **Tolerance**, to avoid flapping; after the **Idle timeout** without traffic it pauses testing to save battery. **Failover** and **Maximum acceptable delay** are extensions provided by the bundled core.
 :::
 
-### Endpoint management
+### Endpoint management {#endpoint-management}
 
 **Endpoints** are sing-box's VPN-tunnel style outbounds:
 
@@ -117,6 +122,8 @@ Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTe
 | **MASQUE Client** | IP proxying over HTTP (CONNECT-IP) |
 
 Import sing-box endpoint JSON directly, or WireGuard, OpenVPN, and OpenConnect configuration files. For safety, unsafe directives and directives that reference external files are rejected.
+
+Import WireGuard links (`wg://` or `wireguard://`) under **Endpoint management**. For single-peer configurations that support link sharing, choose **Copy URL** or **Generate QR code** from the endpoint menu. Both the link and the QR code contain your private key.
 
 ### DNS management {#dns-management}
 
@@ -184,7 +191,7 @@ Some protocols ship as separate plugin APKs that the sing-box core runs as child
 
 | Plugin | Purpose |
 | --- | --- |
-| Mieru | Mieru outbounds, with `mierus://` share links |
+| Mieru | Supports `mierus://` and `mieru://` links. Choose **Share → Copy full Mieru URL** on an outbound to get a `mieru://` link |
 | ShadowQUIC | ShadowQUIC outbounds, with `sq://` share links |
 | Juicity | Juicity outbounds, with `juicity://` share links |
 | Sudoku | Sudoku outbounds, with `sudoku://` share links |
@@ -192,11 +199,11 @@ Some protocols ship as separate plugin APKs that the sing-box core runs as child
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
-The app picks the VLESS implementation for each outbound. Standard VLESS outbounds use the built-in sing-box core, and outbounds that use Xray-specific features automatically use the VLESS (Xray) plugin.
+Standard VLESS outbounds use the built-in sing-box core. Outbounds with Xray-specific features automatically use the VLESS (Xray) plugin. When importing `xtls-rprx-vision-udp443`, the app switches the flow to `xtls-rprx-vision` and uses the built-in core unless another setting requires Xray.
 
 Under **Protocol implementations**, the **Use the Hysteria2 plugin** and **Use the NaiveProxy plugin** switches control which implementation those protocols use.
 
-To use XDRIVE, install a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically.
+To use XDRIVE, install a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.

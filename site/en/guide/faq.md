@@ -5,9 +5,9 @@ description: Common questions about the Asterisk apps — startup failures, no c
 
 # FAQ & troubleshooting
 
-## General troubleshooting steps
+## General troubleshooting steps {#general-troubleshooting-steps}
 
-1. Read the failure dialog: **Failed to start proxy** lists error details, suggested actions, and the startup log. Try the suggested actions first.
+1. Check the startup message. If a permission is missing or another app is using the ROOT service, follow the prompt and try again. If the **Failed to start proxy** dialog appears, check the run mode, time, and **Error details**. If the Quick Settings tile directs you to the app, open it to see the details.
 2. Read the logs: **Core logs** and **Logcat** under **Settings → Logs**. For more detail, raise the **Log level** and reproduce the problem.
 3. Narrow it down: try another server, switch back to VPN Service, and temporarily turn off per-app proxy or override scripts to find which part is at fault.
 4. Report it: in the [Telegram channel](https://t.me/Asterisk4Magisk) or the app's GitHub Issues, include the app version, Android version, run mode, and exported logs (remove subscription URLs and server details first).

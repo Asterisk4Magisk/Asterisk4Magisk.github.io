@@ -61,7 +61,9 @@ AsteriskBOX 是基于 **sing-box** 核心的客户端。它把 sing-box 配置�
 
 **更新全部分组订阅** 会依次下载、解密、解析、校验并保存每个订阅，完成后显示导入 / 跳过 / 重复数量与失败原因。分组卡片显示订阅的已用流量、总量与到期时间。
 
-分组卡片菜单中的 **分享** 可以显示 **订阅二维码**、**复制订阅链接**、复制组内全部出站的分享链接，或 **导出链接到文件**。没有标准分享链接的出站会被跳过；分组同步期间无法复制或导出。
+导入 Mihomo YAML 订阅时，应用会先按 `proxy-providers` 中的规则筛选节点，再根据 `override` 中的设置重命名节点、覆写支持的参数。
+
+分组卡片菜单中的 **分享** 可以显示 **订阅二维码**、**复制订阅链接**、复制组内出站的分享链接，或 **导出链接到文件**。批量复制或导出时，应用会跳过没有标准分享链接的出站，并显示生成的链接数和跳过的出站数。分组同步期间无法复制或导出。
 
 ### 出站 {#出站}
 
@@ -71,7 +73,10 @@ SOCKS、HTTP、NaiveProxy、Shadowsocks、VMess、Trojan、Hysteria、Hysteria 2
 
 出站编辑器按 sing-box 的结构分为若干区块：**服务器**、**协议**、**TLS**（含 uTLS 与 Reality）、**V2Ray 传输层**（HTTP、WebSocket、QUIC、gRPC、HTTPUpgrade）、**多路复用**、**QUIC** 和 **拨号**（绑定接口、域名解析器、超时与网络策略）。
 
-出站列表的菜单提供 **PING 当前分组**、布局与排序（手动顺序 / 别名 / 协议 / PING 延迟）、搜索、复制所有节点 URL、删除重复节点等操作。出站可 **复制 URL**、**生成二维码** 或 **复制 JSON**。导入和分享 VLESS 链接时，`packetEncoding=none` 表示禁用包编码。
+出站列表的菜单提供 **PING 当前分组**、布局与排序（手动顺序 / 别名 / 协议 / PING 延迟）、搜索、复制所有节点 URL、删除重复节点等操作。单个出站可 **复制 URL**、**生成二维码** 或 **复制 JSON**。
+
+- Hysteria2 Realm 出站可通过 `hysteria2+realm://` 链接分享，也能导入 `hy2+realm://` 短格式链接。Realm 不支持端口跳跃。
+- 导入和分享 VLESS 链接时，`packetEncoding=none` 表示禁用包编码。
 
 服务运行中手动修改分组或出站后，应用会提示 **修改尚未生效**，点击 **立即应用** 即可。订阅更新改变了出站、或资源文件更新成功时，会自动应用到运行中的服务：VPN Service 模式就地热重载，ROOT 模式重启服务。
 
@@ -104,7 +109,7 @@ URLTest 的选项：
 Selector 与 URLTest 分别对应 sing-box 的 `selector` 与 `urltest` 出站。URLTest 按 **测试间隔** 向 **测试地址** 发起请求，仅当更快节点的延迟优势超过 **容差** 时才切换，避免频繁跳动；超过 **空闲超时** 没有流量时暂停测试以节省电量。**故障转移** 与 **最大可接受延迟** 是内置核心提供的扩展选项。
 :::
 
-### 端点管理
+### 端点管理 {#端点管理}
 
 **端点** 是 sing-box 中的 VPN 隧道类出站：
 
@@ -117,6 +122,8 @@ Selector 与 URLTest 分别对应 sing-box 的 `selector` 与 `urltest` 出站�
 | **MASQUE Client** | 通过 HTTP 建立 IP 代理连接（CONNECT-IP） |
 
 可以直接导入 sing-box 端点 JSON，或 WireGuard、OpenVPN、OpenConnect 的配置文件。出于安全考虑，配置中不安全或引用外部文件的指令会被拒绝。
+
+在 **端点管理** 中可导入 `wg://` 或 `wireguard://` 链接。WireGuard 端点只有一个对等端且配置可转换为链接时，端点菜单会显示 **复制 URL** 和 **生成二维码**。链接和二维码都包含私钥，请妥善保管。
 
 ### DNS 管理 {#dns-管理}
 
@@ -184,7 +191,7 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 
 | 插件 | 用途 |
 | --- | --- |
-| Mieru | 提供 Mieru 出站，支持 `mierus://` 分享链接 |
+| Mieru | 支持 `mierus://` 和 `mieru://` 链接。在出站的 **分享** 菜单中选择 **复制 Mieru 完整链接** 可获取 `mieru://` 链接 |
 | ShadowQUIC | 提供 ShadowQUIC 出站，支持 `sq://` 分享链接 |
 | Juicity | 提供 Juicity 出站，支持 `juicity://` 分享链接 |
 | Sudoku | 提供 Sudoku 出站，支持 `sudoku://` 分享链接 |
@@ -192,11 +199,11 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 | Hysteria2（可选） | 替代内置实现，不支持端口跳跃 |
 | NaiveProxy（可选） | 替代内置实现，不支持 QUIC |
 
-应用会按节点选择 VLESS 的实现。普通 VLESS 节点使用内置 sing-box，使用 Xray 专属特性的节点会自动调用 VLESS (Xray) 插件。
+普通 VLESS 节点使用内置 sing-box，使用 Xray 专属特性的节点会自动调用 VLESS (Xray) 插件。导入 `xtls-rprx-vision-udp443` 节点时，如果没有其他设置需要 Xray，应用会将其转为 `xtls-rprx-vision`，使用内置核心。
 
 在 **协议实现** 中，可通过 **使用 Hysteria2 插件** 和 **使用 NaiveProxy 插件** 选择这两种协议的实现。
 
-使用 XDRIVE 时，需要安装支持该传输的 VLESS (Xray) 插件，并配置 VLESS Encryption。应用会自动启用 Mux.Cool。
+使用 XDRIVE 时，需要安装支持该传输的 VLESS (Xray) 插件，并配置 VLESS Encryption。应用会自动启用 Mux.Cool。分享链接不包含 XDRIVE 的存储设置和密钥，导入后需手动补全。
 
 ::: warning
 - 应用识别 AsteriskBOX 发布的 Sudoku 和 VLESS (Xray) 插件，也支持来自 husi、SagerNet、Exclave、Matsuri 和 klzgrad 的相应插件。

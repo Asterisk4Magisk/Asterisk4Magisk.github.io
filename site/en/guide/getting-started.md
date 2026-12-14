@@ -75,7 +75,7 @@ If your provider offers a one-tap import link, open it in a browser or another a
 - On AsteriskMETA / AsteriskBOX, Home shows uptime, traffic, and **Network status** (local and egress addresses).
 - On AsteriskNG, use **Real connection test** on the **Proxy** page to check whether a server works.
 
-If starting fails, the app shows a **Failed to start proxy** dialog with error details, suggested actions, and the startup log. Tap **Copy log** to share it when asking for help.
+If the proxy fails to start, follow the on-screen prompt. For configuration or core errors, check the **Failed to start proxy** dialog and tap **Copy log** to include the details in a bug report. See [FAQ & troubleshooting](./faq#general-troubleshooting-steps).
 
 ## Next steps
 

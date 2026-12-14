@@ -51,7 +51,7 @@ The first time you switch to a ROOT mode, grant permission in your root manager.
 The app gets root through libsu. The `asteriskd` daemon runs the core and updates iptables rules or BPF maps when local IPv4 or IPv6 addresses or tethering interfaces change. It removes the current mode's rules when the service stops.
 :::
 
-### Shared root settings
+### Shared root settings {#shared-root-settings}
 
 | Setting | What it does |
 | --- | --- |
@@ -63,7 +63,7 @@ The app gets root through libsu. The `asteriskd` daemon runs the core and update
 | **Disable system IPv6** | Shown when IPv6 is disabled in the app; prevents IPv6 leaks through WebRTC and similar |
 | **Application list enhancement** | TPROXY, TUN2SOCKS, and BPF2SOCKS only; see [Enhancement module](#enhance) below |
 | **Tethering sharing** | Lets traffic from Wi-Fi / USB / Bluetooth / Ethernet tethering clients enter the proxy |
-| **Ignored interfaces** | Interfaces that should not be captured; a trailing `+` matches a prefix, e.g. `wlan+` |
+| **Ignored interfaces** | Interfaces to exclude from proxying. A trailing `+` matches a prefix, e.g. `wlan+`. Each entry can be up to 15 UTF-8 bytes, including the `+` |
 | **Private addresses** | Private addresses skip the core by default; add ranges here that should be proxied |
 
 In TUN mode (AsteriskMETA / AsteriskBOX) and eBPF mode (AsteriskBOX), **Tethering sharing** takes the actual downstream interface names instead (e.g. `ap0`, `rndis0`, no wildcards), and **Ignored interfaces** and **Private addresses** are not shown.

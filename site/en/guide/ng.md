@@ -30,7 +30,9 @@ Subscriptions are managed in **Settings → General → Group management**. A gr
 
 With both set, traffic through a regular server in the group goes through the pre-proxy, the selected server, and then the exit proxy. If the service is running, restart it to apply changes to the group's proxy settings.
 
-The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy the share links of every server in the group, or **Export links to file**. The subscription link and QR code contain only the subscription URL.
+When importing a Mihomo YAML subscription, the app filters servers according to the rules in `proxy-providers`, then applies renaming rules and supported overrides.
+
+The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy server links, or **Export links to file**. The subscription link and QR code contain only the subscription URL. After a batch copy or export, the app shows how many links it generated and how many servers it skipped.
 
 Tap **Update subscriptions** in the overflow menu of the **Proxy** page to update all subscription groups. With multiple groups, enable **Enable "All" group** in settings to show a combined group at the top of the server list.
 
@@ -61,8 +63,8 @@ Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Imp
 | --- | --- |
 | VLESS / VMess / Trojan / Shadowsocks | Common proxy protocols with RAW, XHTTP, WebSocket, gRPC, HTTPUpgrade, mKCP transports and TLS / REALITY |
 | Socks / HTTP | Upstream SOCKS5 / HTTP proxies |
-| Hysteria2 | Bandwidth settings, port hopping, and salamander obfuscation |
-| WireGuard | Keys, local address, MTU, Reserved, and more |
+| Hysteria2 | Bandwidth settings, port hopping, and Salamander or Gecko obfuscation |
+| WireGuard | Enter keys, local addresses, MTU, and other settings, or import a `wg://` or `wireguard://` link or a configuration file with a single `[Peer]` section |
 | MASQUE | IP proxying over HTTP, with optional WARP settings |
 | Custom | Paste Xray JSON (a full config or outbounds only); optionally **Override inbound and DNS settings** to use AsteriskNG's inbound and DNS instead. See [Xray configuration · Custom servers](./core-xray#custom) for the rewrite rules |
 | Strategy group | See below |
@@ -70,7 +72,9 @@ Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Imp
 
 The editor validates each field. If some items fail full validation, you can **Return to edit** or **Continue saving** (the configuration may not work).
 
-VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption, and the app enables Mux.Cool automatically.
+For Hysteria2, choose `gecko` under **Obfuscation** to set the packet size range. After filling in **Hop ports**, set **Port hop interval** to `10s` to switch ports every 10 seconds, or `5s-24s` to pick a random interval between 5 and 24 seconds for each hop.
+
+VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption, and the app enables Mux.Cool automatically. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
 
 ### Strategy groups {#strategy-groups}
 
