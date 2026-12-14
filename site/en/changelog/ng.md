@@ -9,6 +9,17 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.6 · 2026-12-14 {#v1-5-6}
+
+- **New**: Hysteria2 supports Gecko obfuscation and fixed or randomized port hop intervals. See [Adding servers](../guide/ng#adding-servers).
+- **New**: Import `wg://` links and single-peer WireGuard configuration files. Mihomo YAML imports now support MASQUE servers.
+- **Improved**: Mihomo subscription imports apply server filters, renaming rules, and supported overrides. Filtered servers no longer count as failed imports. See [Subscription groups](../guide/ng#subscription-groups).
+- **Improved**: Better support for HTTPS, SOCKS5H, and v2rayN links. Batch sharing shows how many links were generated and how many servers were skipped.
+- **Improved**: VMess and Trojan servers can use XHTTP. The editor keeps settings and request headers separate for each transport.
+- **Improved**: Startup messages explain missing permissions and ROOT service conflicts. Error reports mask sensitive details such as passwords and private keys. See [General troubleshooting steps](../guide/faq#general-troubleshooting-steps).
+- **Fixed**: The **Add routing rule** button stays visible in the toolbar while you edit a rule. See [Routing rules](../guide/ng#routing-rules).
+- **Fixed**: ROOT modes now recognize interface names with special characters and address aliases such as `wlan0:1` when collecting local addresses. See [Shared root settings](../guide/run-modes#shared-root-settings).
+
 ## 1.5.5 · 2026-12-13 {#v1-5-5}
 
 - **Improved**: Reduced memory use when generating the Xray runtime configuration and writing service logs.

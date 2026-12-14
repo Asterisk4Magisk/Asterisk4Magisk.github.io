@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.5 · 2026-12-14 {#v1-3-5}
+
+- **Improved**: The Meow edition now defaults to the same `memconservative` geodata loader as Mihomo. Updates keep your existing selection. See [Settings](../guide/meta#settings).
+- **Improved**: Startup messages explain missing permissions and ROOT service conflicts. Error reports mask sensitive details such as passwords and private keys. See [General troubleshooting steps](../guide/faq#general-troubleshooting-steps).
+- **Fixed**: Charts and connection details stay visible until the monitoring page or details panel finishes closing. See [Home](../guide/meta#home).
+- **Fixed**: ROOT modes now recognize interface names with special characters and address aliases such as `wlan0:1` when collecting local addresses. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **Core**: Updated Meow to v0.31.2.
+
 ## 1.3.4 · 2026-12-13 {#v1-3-4}
 
 - **Improved**: The Mihomo edition defaults to the lower-memory `memconservative` geodata loader. App updates keep your existing selection. See [Settings](../guide/meta#settings).

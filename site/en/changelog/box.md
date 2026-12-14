@@ -9,6 +9,18 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.6 · 2026-12-14 {#v1-2-6}
+
+- **New**: Export share links for Hysteria2 Realm outbounds and import the shorter `hy2+realm://` form. See [Outbounds](../guide/box#outbounds).
+- **New**: Import and copy full `mieru://` links. See [Protocol plugins](../guide/box#plugins).
+- **New**: Share single-peer WireGuard endpoints by link or QR code. See [Endpoint management](../guide/box#endpoint-management).
+- **Improved**: Mihomo subscription imports apply server filters, renaming rules, and supported overrides. See [Adding a group](../guide/box#adding-a-group).
+- **Improved**: The outbound editor keeps settings and request headers separate for each transport.
+- **Improved**: You can view and copy error details when the proxy fails to start or changes to an outbound group fail to apply. Reports mask sensitive details such as passwords and private keys. See [General troubleshooting steps](../guide/faq#general-troubleshooting-steps).
+- **Fixed**: Imported VLESS Vision UDP443 outbounds use the built-in core unless another setting requires the VLESS (Xray) plugin. See [Protocol plugins](../guide/box#plugins).
+- **Fixed**: Charts and connection details stay visible until the monitoring page or details panel finishes closing. See [Home](../guide/box#home).
+- **Fixed**: ROOT modes now recognize interface names with special characters and address aliases such as `wlan0:1` when collecting local addresses. See [Shared root settings](../guide/run-modes#shared-root-settings).
+
 ## 1.2.5 · 2026-12-13 {#v1-2-5}
 
 - **Improved**: Reduced memory use for traffic notifications and service logs. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
