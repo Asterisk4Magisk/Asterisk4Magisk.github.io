@@ -8,11 +8,11 @@ description: Download and install an Asterisk app, import a subscription, and ma
 ## Requirements
 
 - Android 8.0 or later.
-- The default VPN Service mode **does not require root**. ROOT modes require a root solution such as Magisk, KernelSU, or APatch.
+- The default VPN Service mode works without root. ROOT modes require Magisk, KernelSU, APatch, or a similar root solution.
 
 ## Download {#download}
 
-Get the latest release from each app's GitHub Releases page:
+Download the official APK for your device’s architecture from the app’s GitHub Releases page.
 
 - [AsteriskNG Releases](https://github.com/Asterisk4Magisk/AsteriskNG/releases/latest)
 - [AsteriskMETA Releases](https://github.com/Asterisk4Magisk/AsteriskMETA/releases/latest)
@@ -23,43 +23,40 @@ Get the latest release from each app's GitHub Releases page:
 | `arm64-v8a` | Almost all recent phones and tablets (recommended) |
 | `armeabi-v7a` | Older 32-bit ARM devices |
 | `x86_64` / `x86` | Emulators and some x86 tablets |
-| `universal` | All architectures, largest download; pick this if unsure |
+| `universal` | Includes all architectures. Choose this if unsure |
 
 ::: info Two core editions of AsteriskMETA
-APKs with `-meow` in the file name contain **Meow**; the others contain **Mihomo**. See [AsteriskMETA · Core editions](./meta#core-editions) for the differences and how to switch.
+APKs with `-meow` in the file name use **Meow**. All others use **Mihomo**. See [AsteriskMETA · Core editions](./meta#core-editions).
 :::
-
-Official APKs are distributed only through GitHub Releases; check the safety of APKs from any other source.
 
 ## First connection
 
-The steps below use the default, non-root VPN Service mode.
+These steps use the default VPN Service mode.
 
 ::: tip Local network permission on Android 17
-On Android 17 and later, the app asks for the **local network** permission together with the notification permission when it first opens. Grant it if you use proxy servers on your LAN, **Listen on all network interfaces**, or hotspot sharing; otherwise Android blocks those LAN connections.
+On Android 17 and later, grant **local network** permission when you first open the app if you use LAN servers, **Listen on all network interfaces**, or tethering.
 :::
 
 ### AsteriskNG
 
-1. **With a subscription URL**: open **Settings → Group management**, tap **Add subscription**, enter the URL, and save. Then go back to the **Proxy** page and tap **Update subscriptions** in the overflow menu.
-2. **With a single share link**: on the **Proxy** page tap the add button and choose **Scan QR code**, **Import from clipboard**, **Import from file**, or **Manual input**.
-3. Tap a server to select it, then tap **Start proxy**.
-4. On first start, Android asks for permission to create a VPN connection. Tap **OK**.
+1. In **Settings → General → Group management**, tap **Add subscription**, enter the URL, and save. On the **Proxy** page, tap **Update subscriptions** in the overflow menu.
+2. Select a server and tap **Start proxy**. The first time Android asks for VPN permission, tap **OK**.
+
+To add a single server, tap the add button on the **Proxy** page and choose **Scan QR code**, **Import from clipboard**, **Import from file**, or **Manual input**.
 
 ### AsteriskMETA
 
-1. On the **Profiles** page tap **Add profile** and choose **URL** (remote subscription), **File** (local YAML), or **QR code**.
-2. Enter the subscription URL and save. The app downloads, decrypts (if needed), and verifies the profile immediately.
-3. Select the profile, tap the power button on the navigation bar, and grant the VPN permission.
-4. Switch servers per policy group on the **Proxies** page. On Home you can switch the proxy mode between **Rule**, **Global**, and **Direct**.
+1. On the **Profiles** page, tap **Add profile**. Choose **URL** and enter your subscription URL, or import a profile via **File** or **QR code**.
+2. Save and select the profile, tap the power button on the navigation bar, and grant VPN permission when prompted.
+3. Switch servers within a policy group on the **Proxies** page.
 
 ### AsteriskBOX
 
-1. On the **Groups** page tap **Add group** and choose **Enter manually** (subscription URL or a new local group), **File**, or **QR code**.
+1. On the **Groups** page, tap **Add group**. Choose **Enter manually** and enter your subscription URL, or import via **File** or **QR code**.
 2. After the group syncs, tap the power button on the navigation bar and grant the VPN permission.
 3. Switch servers in the selectors on the **Proxies** page.
 
-If your provider offers a one-tap import link, open it in a browser or another app to import the subscription.
+If your provider offers a one-tap import link, open it to import your subscription.
 
 ::: details Subscription import link formats
 `url` is the subscription URL. `name` is optional.
@@ -75,10 +72,10 @@ If your provider offers a one-tap import link, open it in a browser or another a
 - On AsteriskMETA / AsteriskBOX, Home shows uptime, traffic, and **Network status** (local and egress addresses).
 - On AsteriskNG, use **Real connection test** on the **Proxy** page to check whether a server works.
 
-If the proxy fails to start, follow the on-screen prompt. For configuration or core errors, check the **Failed to start proxy** dialog and tap **Copy log** to include the details in a bug report. See [FAQ & troubleshooting](./faq#general-troubleshooting-steps).
+If the **Failed to start proxy** dialog appears, check the details and tap **Copy log** to copy the error report. See [FAQ & troubleshooting](./faq#general-troubleshooting-steps).
 
 ## Next steps
 
-- Only want some apps to use the proxy? See [Common features · Per-app proxy](./common#per-app-proxy).
-- Rooted device, and want system-wide transparent proxying or to share the proxy with tethered devices? See [Run modes & root](./run-modes).
-- Want to connect automatically at boot? See [Common features · Start on boot](./common#start-on-boot).
+- [Set up per-app proxy](./common#per-app-proxy)
+- [Configure ROOT modes and tethering](./run-modes)
+- [Start the proxy on boot](./common#start-on-boot)

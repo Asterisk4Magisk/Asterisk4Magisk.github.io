@@ -5,9 +5,7 @@ description: AsteriskBOX (sing-box) guide — outbound groups and subscriptions,
 
 # AsteriskBOX
 
-AsteriskBOX is a client built on the **sing-box** core. It splits a sing-box configuration into visual modules — **outbound groups**, **selectors**, **endpoints**, **DNS**, and **routing** — that you manage separately, and the app generates the complete sing-box configuration from them. You can configure everything in the UI, edit JSON directly where it matters, or make final adjustments with an override script.
-
-The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Settings**.
+AsteriskBOX uses **sing-box**. Manage outbounds, selectors, endpoints, DNS, and routing separately, or adjust the configuration with JSON and override scripts.
 
 ## How the configuration fits together
 
@@ -22,31 +20,30 @@ The bottom navigation has four tabs: **Home**, **Proxies**, **Groups**, and **Se
 
 - Every outbound group comes with a managed selector whose members follow the group automatically; custom selectors can freely combine outbounds from several groups.
 - Routing and DNS rules can reference outbounds, selectors, or endpoints.
-- See the full generated configuration in **Settings → Tools → Configuration preview**.
 
 ## Home {#home}
 
-- Home shows service status and uptime, the current outbound and its latency, and today's traffic and live speed.
-- The service switch is on the navigation bar by default. Under **Settings → Personalization → Main switch location**, choose **Navigation bar** or **Home card**.
-- **Proxy mode**: Choose **Rule** to route by rules, **Global** to use the global selector, or **Direct** to connect directly.
-- Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, you can view connections by app and filter for proxied or direct traffic.
-- While the bundled core is running, open **Connections → DNS** to view and filter recent queries. In **Network → Measurement target**, select a proxy group to see its **Entry IP** and **Exit IP**.
-- Tap the floating window button at the top of **Connections** to view connection stats while using other apps. Grant the overlay permission on first use. To disconnect an active connection from the window, expand it and tap **Close this connection**.
+Home shows service status and uptime, the current outbound and its latency, today’s traffic, and live speeds.
+
+- The service switch is on the navigation bar by default. To move it, select **Home card** under **Settings → Personalization → Main switch location**.
+- Set **Proxy mode** to **Rule** for rule-based routing, **Global** to use the global selector, or **Direct**.
+- Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, view connections by app, search by protocol, or filter for proxied or direct traffic. Open a connection to see its **Detected protocol**.
+- With the built-in core, filter queries under **Connections → DNS** or select a proxy group under **Network → Measurement target** to see its **Entry IP** and **Exit IP**.
+- Tap the floating window button at the top of **Connections** to monitor connections outside the app. Grant overlay permission on first use. Expand an active connection and tap **Close this connection** to disconnect it.
 
 ## Groups and outbounds
 
 ### Adding a group {#adding-a-group}
 
-On the **Groups** page tap **Add group**:
+Tap **Add group** on the **Groups** page and choose how to add it.
 
-- **Enter manually**: enter a remote subscription URL, or leave the URL empty to create a **Local group**;
-- **File**: import a local sing-box JSON, Mihomo YAML, or share-link file;
-- **QR code**: scan a subscription link QR code and sync immediately.
+- Choose **Enter manually** to enter a subscription URL. Leave it blank to create a **Local group**.
+- Choose **File** to import sing-box JSON, Mihomo YAML, or a file of server links.
+- Choose **QR code** to scan and sync a subscription.
 
 | Field | Notes |
 | --- | --- |
 | **Name** | If left empty, named automatically after the first sync |
-| **Subscription URL (optional)** | Leave empty for a local group. You'll be advised to use HTTPS instead of HTTP |
 | **Update interval (hours, optional)** | Automatic update period |
 | **Update through the running proxy** | Download the subscription through the proxy |
 | **User-Agent** | sing-box, Clash Meta, v2rayNG, or custom |
@@ -54,35 +51,31 @@ On the **Groups** page tap **Add group**:
 | **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
 | **Strict import** | If any entry in the subscription is invalid, keep the existing servers instead of updating |
 | **Alias regex filter** | Skip outbounds with matching names when the subscription updates |
-| **Pre-proxy** | Set the default hop before the group's outbounds |
-| **Exit proxy** | Set a hop after the group's outbounds. The exit proxy connects to the destination |
+| **Pre-proxy** / **Exit proxy** | Add a hop before or after the selected outbound, or both |
 
-With both set, traffic goes through the pre-proxy, the selected outbound, and then the exit proxy.
-
-**Update all group subscriptions** downloads, decrypts, parses, validates, and saves each subscription in turn, then shows how many entries were imported / skipped / duplicated, and why any failed. Group cards show the subscription's used traffic, total, and expiry.
+Tap **Update all group subscriptions** to sync all subscriptions. Group cards show traffic usage and expiry.
 
 When importing a Mihomo YAML subscription, the app filters servers according to the rules in `proxy-providers`, then applies renaming rules and supported overrides.
 
-**Share** in a group card's menu can show a **Subscription QR code**, **Copy subscription link**, copy outbound links, or **Export links to file**. Batch copies and exports skip outbounds without a standard share link. The app shows how many links it generated and how many outbounds it skipped. Copying and exporting are unavailable while the group syncs.
+Open **Share** on a group card to share the subscription URL via **Subscription QR code** or **Copy subscription link**. You can also copy outbound links in bulk or choose **Export links to file**. Both skip outbounds without standard share links and are unavailable while syncing.
 
 ### Outbounds {#outbounds}
 
-Inside a group you can **Import outbound** (**Scan QR code**, **Import file**, clipboard) or **Add outbound** manually. Supported protocols:
+In a group, choose **Import outbound** to add servers from a QR code, file, or the clipboard. To enter the settings yourself, choose **Add outbound**.
 
-SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS, ShadowTLS, TUIC, AnyTLS, Snell, SSH, plus Mieru, ShadowQUIC, Juicity, Sudoku, and VLESS (Xray) through [protocol plugins](#plugins).
+Built-in protocols include SOCKS, HTTP, NaiveProxy, Shadowsocks, VMess, Trojan, Hysteria, Hysteria 2, VLESS, ShadowTLS, TUIC, AnyTLS, Snell, and SSH. For additional protocols, see [Protocol plugins](#plugins).
 
-The outbound editor follows sing-box's structure: **Server**, **Protocol**, **TLS** (including uTLS and Reality), **V2Ray transport** (HTTP, WebSocket, QUIC, gRPC, HTTPUpgrade), **Multiplex**, **QUIC**, and **Dial** (bind interface, domain resolver, timeouts, and network strategy).
+For TCP connections, **TLS fragmentation** offers **TCP segmentation**, **Out-of-order TCP segments**, and **TLS record fragmentation**. Out-of-order segments require a direct TCP connection to the server.
 
-The outbound list menu offers **PING this group**, layout and sort (manual order / remarks / protocol / PING latency), search, copy all server URLs, delete duplicates, and more. Share an individual outbound with **Copy URL**, **Generate QR code**, or **Copy JSON**.
+Tap the latency on an outbound card to test it, or choose **PING this group** in the list menu. To share an outbound, choose **Copy URL**, **Generate QR code**, or **Copy JSON**.
 
 - Share Hysteria2 Realm outbounds as `hysteria2+realm://` links. You can also import the shorter `hy2+realm://` form. Realm does not support port hopping.
-- When importing or sharing VLESS links, `packetEncoding=none` disables packet encoding.
 
-If you edit groups or outbounds by hand while the service is running, the app shows **Changes not applied**; tap **Apply now**. A subscription update that changes the outbounds, or a successful resource update, is applied to the running service automatically: an in-place reload in VPN Service mode, a service restart in ROOT modes.
+When editing groups or outbounds while the service is running, tap **Apply now**. If a subscription update changes outbounds or a resource file is updated, VPN Service reloads the configuration and ROOT modes restart the service.
 
-## Proxies
+## Proxies {#proxies}
 
-The **Proxies** page lists all selectors. Once the service is running, tap a server to switch. With the top-tab layout and many selectors, tap **Show all proxy groups** to list every selector in a sheet and jump to one.
+The **Proxies** page lists all selectors. Once the service is running, tap a server to switch. Long-press a nested selector to jump to its group. In the top-tab layout, tap **Show all proxy groups** to jump to any selector.
 
 ## Settings · General
 
@@ -91,13 +84,15 @@ The **Proxies** page lists all selectors. Once the service is running, tap a ser
 - **Outbound management**: import, add, and edit the outbounds of every group in one place.
 - **Selector management**: create and edit **Selector** (manual) and **URLTest** (automatic) groups.
 
-To include matching nodes in a custom selector automatically, enable **Dynamic members** and enter a **Node name regex**. Use **Matching groups** to choose which groups to search, or choose **All groups**. The member list updates when your subscriptions change.
+When adding members, choose **Application group** to add each outbound individually or **Group Selector** to add only the group's selector.
+
+To update membership automatically, enable **Dynamic members**, enter a **Node name regex**, and choose specific groups or **All groups** under **Matching groups**. Members refresh when subscriptions change.
 
 URLTest options:
 
 | Option | Notes |
 | --- | --- |
-| **Selection method** | **Lowest latency** (prefer low-latency servers) or **Failover** (pick the first working server in order) |
+| **Selection method** | **Lowest latency** or **Failover** (first available server in order) |
 | **Maximum acceptable delay** | With failover, prefer servers under this limit; empty or 0 means no limit |
 | **Test URL** / **Test interval** | Empty uses the defaults (interval 3m) |
 | **Tolerance (ms)** | Only switch when the latency difference exceeds this; default 50ms |
@@ -111,8 +106,6 @@ Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTe
 
 ### Endpoint management {#endpoint-management}
 
-**Endpoints** are sing-box's VPN-tunnel style outbounds:
-
 | Endpoint type | Use |
 | --- | --- |
 | **WireGuard** | Layer-3 WireGuard tunnel |
@@ -121,13 +114,11 @@ Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTe
 | **OpenConnect** | Connect to AnyConnect-compatible VPN servers |
 | **MASQUE Client** | IP proxying over HTTP (CONNECT-IP) |
 
-Import sing-box endpoint JSON directly, or WireGuard, OpenVPN, and OpenConnect configuration files. For safety, unsafe directives and directives that reference external files are rejected.
+Import sing-box endpoint JSON or WireGuard, OpenVPN, and OpenConnect configuration files. The app rejects unsafe directives and references to external files.
 
 Import WireGuard links (`wg://` or `wireguard://`) under **Endpoint management**. For single-peer configurations that support link sharing, choose **Copy URL** or **Generate QR code** from the endpoint menu. Both the link and the QR code contain your private key.
 
 ### DNS management {#dns-management}
-
-**DNS management** maps to sing-box's `dns` section:
 
 - **DNS servers**: UDP / TCP, TLS, HTTPS, HTTP/3, QUIC, local resolver, DHCP, Hosts, mDNS, Resolved, group, and DNS provided by Tailscale / OpenVPN / OpenConnect endpoints.
 - **Default DNS server**: handles ordinary DNS queries.
@@ -143,16 +134,15 @@ The proxy servers' own domains are resolved by the **Outbound domain resolver** 
 
 ### Routing management {#routing-management}
 
-**Routing management** maps to sing-box's `route` section:
-
-- **Routing rules**: actions are **Route to outbound** or **Reject connection**; the default outbound is used when no rule matches.
+- **Routing rules** support **Route to outbound**, **Reject connection**, and **Resolve domain**. If no rule routes or rejects a connection, the default outbound handles it.
+- To route a domain by its IP address, add a **Resolve domain** rule before your IP rules. You can specify a DNS server and **Address preference**. Turn on **Route only** to use the result solely for rule matching.
 - With the bundled core, routing rules can match traffic by **Android package names** or **Process name**.
 - **Route settings**: auto-detect the default interface, default network strategy and fallback network, find the process owning a connection, and more.
 - Rule sets come from the `.srs` / `.json` files in **Resource management**.
 
-### Protocol sniffing
+### Protocol sniffing {#protocol-sniffing}
 
-Inserts a sing-box sniff action before the routing rules. Available sniffers: HTTP, TLS, and QUIC (which extract target domains), plus DNS, BitTorrent, DTLS, NTP, RDP, SSH, and STUN (for protocol-based routing). **Sniff timeout** defaults to 300ms.
+HTTP, TLS, and QUIC sniffing can identify destination domains. Protocol-based routing also supports DNS, BitTorrent, DTLS, NTP, RDP, SSH, STUN, WireGuard, and Tailscale Disco. **Sniff timeout** defaults to 300 ms.
 
 ::: details Core implementation
 Recent sing-box versions no longer configure sniffing on inbounds; they use the `sniff` route rule action instead. The app places it at the very top of `route.rules`, and the sniffed domain and protocol are then available to later rules' `domain`, `protocol`, and similar conditions.
@@ -164,15 +154,14 @@ In addition to what's described in [Common features](./common#resources), Asteri
 
 - Search the sing-geoip and sing-geosite catalogs and add rule sets in bulk.
 - Add custom `.srs` or `.json` rule sets and `.hosts` files from a URL or a local file.
-- Custom resource cards show the file size and how many times the resource is referenced.
-- Drag custom resources to reorder them. Open **Preview** to view a downloaded `.srs` rule set.
-- Edit files with the built-in **JSON rule set** and **Hosts** editors. The app validates JSON rule sets on save.
+- Tap a downloaded `.srs` rule set to open **Preview**.
+- Edit **JSON rule set** and **Hosts** files with the built-in editors.
 
-Turn on **Core-managed rule-set updates** in the **Resource management** update settings. While the proxy service is running, sing-box refreshes downloaded remote `.srs` and `.json` rule sets at the configured interval, even when the app is closed. Reapply the configuration after changing this setting or the interval while the service is running.
+Enable **Core-managed rule-set updates** to refresh downloaded remote `.srs` and `.json` rule sets periodically while the proxy runs. Reapply the configuration after changing this setting or the interval during a session.
 
 ### Connection test
 
-Test URL, timeout, concurrency, and more; optionally start timing only after the TCP / TLS handshake completes, so handshake time is excluded.
+Set the test URL, timeout, and concurrency. You can start timing after the TCP / TLS handshake.
 
 ## Settings · Tools
 
@@ -187,28 +176,27 @@ Test URL, timeout, concurrency, and more; optionally start timing only after the
 
 ## Protocol plugins {#plugins}
 
-Some protocols ship as separate plugin APKs that the sing-box core runs as child processes. **Settings → Advanced settings → Plugins** shows whether each plugin is installed; tap a missing one to open its download page:
+Check installation status under **Settings → Advanced settings → Plugins**. Tap a missing plugin to open its download page.
 
 | Plugin | Purpose |
 | --- | --- |
 | Mieru | Supports `mierus://` and `mieru://` links. Choose **Share → Copy full Mieru URL** on an outbound to get a `mieru://` link |
-| ShadowQUIC | ShadowQUIC outbounds, with `sq://` share links |
-| Juicity | Juicity outbounds, with `juicity://` share links |
-| Sudoku | Sudoku outbounds, with `sudoku://` share links |
+| ShadowQUIC | Supports `sq://` links |
+| Juicity | Supports `juicity://` links |
+| Sudoku | Supports `sudoku://` links |
 | VLESS (Xray) (optional) | Adds XHTTP, XDRIVE, mKCP, and VLESS Encryption to VLESS outbounds |
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
-Standard VLESS outbounds use the built-in sing-box core. Outbounds with Xray-specific features automatically use the VLESS (Xray) plugin. When importing `xtls-rprx-vision-udp443`, the app switches the flow to `xtls-rprx-vision` and uses the built-in core unless another setting requires Xray.
+VLESS uses the built-in core by default and switches to the VLESS (Xray) plugin for Xray-specific features.
 
-Under **Protocol implementations**, the **Use the Hysteria2 plugin** and **Use the NaiveProxy plugin** switches control which implementation those protocols use.
+To use the Hysteria2 or NaiveProxy plugin, enable it under **Protocol implementations**.
 
-To use XDRIVE, install a version of the VLESS (Xray) plugin that supports it and configure VLESS Encryption. The app enables Mux.Cool automatically. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
+To use XDRIVE, install a compatible VLESS (Xray) plugin, configure VLESS Encryption, and turn off REALITY and sing-box's **Multiplex** option. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.
-- If the configuration uses an outbound whose plugin is not installed, the service does not start and names the plugin to install.
-- Options a plugin does not support (such as Hysteria2 port hopping or NaiveProxy QUIC) fail with an error instead of being silently dropped.
+- If a required plugin is missing, install it when prompted before starting the service.
 :::
 
 ::: details Implementation notes

@@ -54,12 +54,12 @@ After the override script runs, the app rewrites the fields below. **Disable all
 
 | Field | Actual behavior |
 | --- | --- |
-| `port`, `redir-port` | Always `0` |
+| `port`, `socks-port`, `redir-port` | Always `0` |
 | `tproxy-port` | Always `0`. TPROXY mode does not use this field; it generates the `asterisk-tproxy` inbound in `listeners` instead (see the next table) |
 | `tun` | Always `enable: false`. TUN (ROOT) mode does not use this field; it generates the `asterisk-tun` inbound in `listeners` instead (see the next table) |
 | `external-controller-unix` | The app's internal controller socket in VPN Service mode; removed in other modes |
 | `external-controller-pipe`, `external-controller-tls` | Always removed |
-| `profile` | `store-selected` and `store-fake-ip` are forced to `true`; other keys are kept |
+| `profile.store-selected` | Always `true` to save policy group selections |
 | `ntp` | `write-to-system` is forced to `false`; other keys are kept |
 | `path` of `proxy-providers` and `rule-providers` | ROOT modes only: placed under `providers-root/`. A written `path` is appended after dropping segments such as `.` and `..`; remote providers without a `path` get a file name derived from their URL |
 | `x-asteriskmeta-root-tun`, `x-asteriskmeta-root-bpf2socks` | Internal mode markers, written as `true` only in TUN (ROOT) and BPF2SOCKS mode respectively, and removed otherwise |
@@ -68,7 +68,7 @@ After the override script runs, the app rewrites the fields below. **Disable all
 
 | Field | Actual behavior |
 | --- | --- |
-| `socks-port` | **TUN2SOCKS SOCKS5 port** in TUN2SOCKS mode, **SOCKS5 port** in BPF2SOCKS mode, `0` in other modes |
+| `profile.store-fake-ip` | Follows **Persist FakeIP mappings** when **Enable DNS hijacking** and **Override DNS** are both on and the mode is `fake-ip`. Otherwise the profile value is preserved |
 | `listeners` | The app rebuilds the listener list. TPROXY uses `asterisk-tproxy` (type `tproxy`, port from **Transparent proxy port**, UDP enabled). TUN (ROOT) uses `asterisk-tun` (device `asterisk0`, `auto-route`, `auto-redirect`, and `auto-detect-interface` enabled, stack, MTU, and addresses from **TUN settings**, with the match scope built from the per-app list, tethering interfaces, and bypass rule sets). VPN Service with **Use Hev TUN** on, TUN2SOCKS, and BPF2SOCKS use `asterisk-bridge` to receive traffic with app ownership information. Its type is `socks` in Mihomo and `socks5` in Meow. The list is empty in other modes |
 | `skip-auth-prefixes` | `127.0.0.1/8` and `::1/128` when a **Local proxy username** is set and **Append HTTP proxy** is on in VPN Service mode; removed otherwise |
 | `proxies`, `rules` | In ROOT modes, or in VPN Service mode with **Use Hev TUN**, when **Enable DNS hijacking** is on: a `dns`-type proxy named `dns-out` is appended to `proxies` (unless one with that name exists), and two rules are inserted at the top of `rules` that send TCP / UDP to port 53 from the traffic inbound to `dns-out`; empty `rules` first get a `MATCH,DIRECT` |
@@ -126,7 +126,7 @@ A new group only carries traffic once a rule or another `select` group reference
 
 ## Raw profiles {#raw}
 
-With **Disable all overrides** on, the app keeps the inbounds, DNS, and routing from the YAML. In VPN Service with **Use Hev TUN** on, TUN2SOCKS, and BPF2SOCKS, it still adds `asterisk-bridge` to the runtime configuration.
+With **Disable all overrides** on, the app keeps the inbounds, DNS, and routing from the YAML. In VPN Service with **Use Hev TUN** on, TUN2SOCKS, and BPF2SOCKS, it still adds `asterisk-bridge` to the runtime configuration. The app manages this inbound separately. The bridge works without a SOCKS or Mixed inbound in the YAML.
 
 **Profile check** on the edit page still checks the original YAML against the requirements below.
 
@@ -134,9 +134,7 @@ With **Disable all overrides** on, the app keeps the inbounds, DNS, and routing 
 | --- | --- | --- |
 | TPROXY | `tproxy-port` | Cannot start |
 | TUN (ROOT) | One compatible TUN inbound | Cannot start |
-| TUN2SOCKS, BPF2SOCKS | A SOCKS or Mixed inbound | Cannot start |
-| VPN Service (with Hev TUN) | A SOCKS or Mixed inbound | Cannot start |
-| Other modes | A SOCKS or Mixed inbound is recommended | Local proxy features are unavailable |
+| Local proxy in any mode | A SOCKS or Mixed inbound | The service can start, but local proxy features are unavailable |
 
 Also:
 
@@ -161,9 +159,9 @@ asterisk-auto-switch:
   concurrency: 10               # check concurrency
 ```
 
-## About the Meow edition
+## About the Meow edition {#about-the-meow-edition}
 
-Meow is another core implementation that is compatible with the Mihomo configuration format, and AsteriskMETA uses the same pipeline for both. Support for individual fields or protocols may differ; refer to the Meow project documentation.
+Meow uses the Mihomo configuration format. The Meow edition supports DNS over QUIC and HTTP/3, as well as WireGuard, MASQUE, and TrustTunnel (HTTP/2 and HTTP/3) outbounds. See the [Meow documentation](https://github.com/meow-rs/meow-rs) for differences in supported options.
 
 ## Official documentation
 

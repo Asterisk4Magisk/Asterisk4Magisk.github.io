@@ -7,43 +7,33 @@ description: Features shared by all three apps — per-app proxy, resource manag
 
 ## Per-app proxy {#per-app-proxy}
 
-Decides which apps send their traffic through the proxy.
-
 - AsteriskNG: the **Apps** tab at the bottom.
 - AsteriskMETA / AsteriskBOX: **Settings → General → Proxy app list**.
-
-Three **proxy modes**:
 
 | Mode | Effect |
 | --- | --- |
 | **All-app mode** | Every app uses the proxy |
-| **Whitelist mode** | Only apps in the list use the proxy; everything else connects directly |
-| **Blacklist mode** | Apps in the list bypass the proxy; everything else uses it |
+| **Whitelist mode** | Only listed apps use the proxy |
+| **Blacklist mode** | Only listed apps bypass the proxy |
 
-Common actions (in the page's overflow menu):
+The overflow menu offers **Show system apps**, **Invert selection**, and **Clear selection**. Pull down to refresh the list of installed apps.
 
-- **Show system apps**: include system apps in the list.
-- **Scan Chinese apps**: detect and check Chinese apps automatically — typically used with blacklist mode so those apps connect directly. Skipped in all-app mode.
-- **Invert selection** / **Clear selection**: quickly adjust the list.
-- **Import from clipboard** / **Export to clipboard**: move lists between devices or apps; when importing, choose **Merge import** or **Replace existing**.
-- Pull down to refresh the installed app list.
+- **Scan Chinese apps** selects the Chinese apps it detects. Use it in blacklist mode to let those apps connect directly. Scanning is skipped in all-app mode.
+- Use **Export to clipboard** and **Import from clipboard** to transfer a list. When importing, choose **Merge import** or **Replace existing**.
 
 For the limit with FakeDNS / FakeIP in ROOT modes, see the [FAQ](./faq#fakedns-app-list).
 
 ## Resource management {#resources}
 
-**Settings → General → Resource management** manages the proxy core and rule resources (GeoIP, GeoSite, rule sets, and so on).
+Manage the proxy core, GeoIP, GeoSite, and rule sets under **Settings → General → Resource management**.
 
-- Each file shows a **Ready** / **Missing** status, its size, and when it was updated.
-- **Update resource files** downloads the latest versions from the **Update source**; enable **Automatic resource updates** to refresh them periodically (in hours) while online.
+- Tap **Update resource files** to download files from the selected **Update source**, or enable **Automatic resource updates** and set an interval.
 - Tap a file to **Replace** it with a local file, **Restore** the built-in version, or delete a custom file.
 - **Add custom resource file**: give it a file name and a download URL.
-- Files marked **Only used in ROOT modes** are used only in ROOT modes.
-- While the service is running, a successful resource update is applied to the running service automatically.
 
-Available update sources:
+Resource updates take effect automatically while the service is running.
 
-| App | Built-in sources |
+| App | Update sources |
 | --- | --- |
 | AsteriskNG | Loyalsoldier, V2Fly, Chocolate4U, RunetFreedom (GitHub), or a custom geodata URL |
 | AsteriskMETA | MetaCubeX (GitHub), or a custom URL |
@@ -51,38 +41,35 @@ Available update sources:
 
 ### Custom core
 
-The **Core files** in resource management can be replaced with a core executable you upload; VPN and ROOT modes share the same core. Restore the built-in file to go back to the bundled core.
+Tap **Core files** to replace the built-in core with a local executable. VPN Service and ROOT modes share the same core.
 
 ::: warning
-Some features depend on the built-in core, such as AsteriskMETA's [automatic switching](./meta#auto-switch). An uploaded core may not be compatible with the current app version; if anything breaks, restore the built-in core first.
+Some features require the built-in core, including [automatic switching](./meta#auto-switch) in AsteriskMETA. If you run into compatibility issues, restore the built-in core.
 :::
 
-When AsteriskMETA or AsteriskBOX runs a custom core in ROOT mode, configurations are no longer checked with the built-in core on import, save, or start, so protocols or fields that only the custom core understands are not rejected; the custom core reports any errors when it starts. VPN Service mode keeps every check.
+In ROOT modes, AsteriskMETA and AsteriskBOX leave configuration checks to the custom core at startup. VPN Service still performs full validation.
 
 ## Start on boot {#start-on-boot}
 
-Enable **Start on boot** under **Settings → Proxy settings (current mode)**:
-
-- **VPN Service**: starts the VPN service after boot, and restores the previous service state after an app update. The VPN permission must have been granted before.
-- **ROOT modes**: generates a `service.d` script so the root solution starts the service at boot.
-
-Some vendor ROMs also require you to allow **auto-start / background activity** for the app, or start on boot may not work.
+Turn on **Start on boot** under **Settings → Proxy settings (current mode)**. For VPN Service, grant VPN permission first. Some devices also require **auto-start / background activity** permission.
 
 ## Notifications and the Quick Settings tile {#notifications-and-the-quick-settings-tile}
 
-- **Show traffic statistics** (AsteriskNG) or **Show statistics** (AsteriskMETA / AsteriskBOX): enable this in the proxy settings for your current run mode to see the current speed and total traffic in the notification and status bar. To stop the proxy, expand the notification and tap **Stop proxy** (AsteriskNG) or **Stop service** (AsteriskMETA / AsteriskBOX).
-- **Quick Settings tile**: add the app's tile from the Quick Settings editor; tap it to start or stop the proxy, long-press to open the app. If the VPN permission has not been granted yet, grant it when prompted and tap the tile again. The tile follows the run mode, running state, and language in real time, including starts and stops triggered by service control in ROOT mode.
+In the current mode’s proxy settings, turn on **Show traffic statistics** (AsteriskNG) or **Show statistics** (AsteriskMETA / AsteriskBOX) to see live speeds and total traffic in the notification and status bar. To stop the proxy, expand the traffic notification and tap **Stop proxy** (AsteriskNG) or **Stop service** (AsteriskMETA / AsteriskBOX).
+
+Tap the traffic or VPN service notification to open the proxy selection panel. From there, you can test latency, switch servers, or tap **Open main screen**.
+
+Add the app’s tile to Android Quick Settings. Tap it to start or stop the proxy. If prompted for VPN permission, grant it and tap again.
+
+- In **AsteriskNG**, long-press the tile to open the proxy selection panel while the proxy is running or the main screen when it’s stopped.
+- In **AsteriskMETA / AsteriskBOX**, the default long-press action is **Open app**. To open the selection panel while the proxy is running, choose **Switch proxy** under **Settings → Personalization → Quick settings tile long press**.
 
 ## Appearance and language
 
-In AsteriskMETA and AsteriskBOX, **Settings → Personalization** contains the theme, accent color, navigation bar, and network activity chart options.
+- Set **Theme** to follow the system, light, or dark. For **Accent color**, choose the system default or a preset.
+- **Language** options include Simplified Chinese and English. AsteriskNG also supports Русский and Tiếng Việt.
 
-- **Theme**: follow system, light, or dark. **Accent color** can follow the system default (dynamic color) or use a preset.
-- **Language**: AsteriskNG supports Simplified Chinese, English, Русский, and Tiếng Việt; AsteriskMETA and AsteriskBOX support Simplified Chinese and English.
-- **Navigation bar style** (AsteriskMETA / AsteriskBOX): choose **Classic** or **Compact**.
-- **Auto-hide navigation bar** (AsteriskMETA / AsteriskBOX): hides the bottom navigation bar while you scroll up.
-- **Network activity chart** (AsteriskMETA / AsteriskBOX): the style of the network activity card on Home, either **Dots** (default) or **Two lines**.
-- AsteriskMETA / AsteriskBOX can search settings from the top of the settings page.
+In AsteriskMETA and AsteriskBOX, open **Settings → Personalization** to choose a **Navigation bar style** (**Classic** or **Compact**), enable **Auto-hide navigation bar**, or set the **Network activity chart** to **Dots** or **Two lines**.
 
 ## Privacy {#privacy}
 
@@ -90,9 +77,7 @@ In AsteriskMETA and AsteriskBOX, **Settings → Personalization** contains the t
 | --- | --- |
 | **Hide from recent tasks** | The app does not appear in the recent tasks list |
 | **Allow screenshots** | Enabled by default. Turn it off to block screenshots and screen recording of the app |
-| **Hide launcher icon** | Removes the home-screen icon; open the app with a dialer code or by long-pressing the Quick Settings tile |
-
-With the launcher icon hidden, dial the following code in the phone app to open the app:
+| **Hide launcher icon** | Open the app with a dialer code or by long-pressing the Quick Settings tile |
 
 | App | Dialer code |
 | --- | --- |
@@ -100,7 +85,7 @@ With the launcher icon hidden, dial the following code in the phone app to open 
 | AsteriskMETA | `*#*#260608#*#*` |
 | AsteriskBOX | `*#*#260728#*#*` |
 
-Some vendor ROMs require the app to be allowed **auto-start / background activity** before it can respond to dialer codes. Make sure one of the methods above works for you before hiding the icon.
+Before hiding the icon, check that the tile or dialer code opens the app. Some devices require **auto-start / background activity** permission for dialer codes.
 
 AsteriskNG also has **Deletion confirmation**, which asks before deleting servers, routes, groups, or resources.
 
@@ -119,10 +104,10 @@ Use **Export logs** to save a file to attach when reporting a problem. Before sh
 **Settings → Backup and restore**:
 
 - **Back up user data**: exports settings, servers / profiles, subscription groups, routing rules, the per-app list, and so on to a backup file.
-- **Restore user data** restores data from a backup file. You can review the backup before confirming.
+- Tap **Restore user data**, select a backup file, and review the details before confirming.
 
 ::: warning Restoring overwrites current data
-Restoring overwrites all current user data. In addition, the running proxy is stopped, the ROOT boot script is disabled, and the run mode is switched back to VPN Service. Re-check the run mode and start-on-boot settings after restoring.
+Restoring stops the proxy, disables the ROOT boot script, and resets the run mode to VPN Service. Check the run mode and start-on-boot settings afterward.
 :::
 
 Backup files contain subscription URLs and server credentials. Keep them safe and do not share them publicly.

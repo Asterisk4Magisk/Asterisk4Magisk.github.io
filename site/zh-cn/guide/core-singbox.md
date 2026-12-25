@@ -44,7 +44,7 @@ AsteriskBOX 把界面中的分组、出站、选择器、端点、DNS 与路由*
 | 标签 | 含义 |
 | --- | --- |
 | `inbound_tun` | VPN Service（未启用 Hev TUN）与 TUN（ROOT）模式的 TUN 入站 |
-| `inbound_root` | TPROXY 与 eBPF 的流量入站。在 TUN2SOCKS 与 BPF2SOCKS 中也会生成这个 SOCKS 入站 |
+| `inbound_root` | TPROXY 与 eBPF 的流量入站 |
 | `inbound_local` | 本地代理入站 |
 | `asterisk-bridge` | VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，接收带有应用归属信息的流量 |
 | `outbound_direct` | 直连出站 |
@@ -64,13 +64,13 @@ AsteriskBOX 把界面中的分组、出站、选择器、端点、DNS 与路由*
 
 ## 路由规则的顺序 {#route-order}
 
-`route.rules` 按顺序匹配，首条命中即生效。应用生成的顺序为：
+`route.rules` 按顺序匹配。`sniff` 和 `resolve` 执行后会继续匹配，直到某条规则决定如何处理连接。应用按以下顺序生成规则。
 
 1. 嗅探：`action: sniff`（开启 **协议嗅探** 时）
 2. DNS 劫持：目标端口 53 的连接 `action: hijack-dns`（启用 DNS 时）
 3. 代理模式：`clash_mode: Global` 时全部交给 `selector_global`，`clash_mode: Direct` 时全部交给 `outbound_direct`
 4. **路由管理** 中启用的规则
-5. 未命中任何规则时，使用 `route.final`（默认出站）
+5. 若以上规则都未决定连接去向，使用 `route.final`（默认出站）
 
 首页的 **规则 / 全局 / 直连** 就是通过第 3 步的 `clash_mode` 实现的。
 

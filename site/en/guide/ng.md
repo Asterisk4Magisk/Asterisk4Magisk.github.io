@@ -1,59 +1,51 @@
 ---
 title: AsteriskNG
-description: AsteriskNG (Xray) guide — servers and subscriptions, strategy groups and proxy chains, routing rules, DNS, Mux, and Fragment.
+description: AsteriskNG (Xray) guide — servers and subscriptions, strategy groups and proxy chains, routing rules, DNS, multiplexing, and Fragment.
 ---
 
 # AsteriskNG
 
-AsteriskNG is a client built on the **Xray** core and centered on a server list: every server can be edited and shared individually, then combined through subscription groups, strategy groups, proxy chains, and routing rules.
-
-The bottom navigation has four tabs: **Proxy**, **Routing**, **Apps** (per-app proxy, see [Common features](./common#per-app-proxy)), and **Settings**.
+AsteriskNG uses **Xray**. Manage servers on the **Proxy** page, set rules under **Routing**, and configure [per-app proxy](./common#per-app-proxy) under **Apps**.
 
 ## Subscription groups {#subscription-groups}
 
-Subscriptions are managed in **Settings → General → Group management**. A group can be:
-
-- a **subscription group**: has a subscription URL, and the app fetches servers from it periodically;
-- a **manual proxy server group**: no URL, used to hold servers you add yourself.
+Create or edit groups under **Settings → General → Group management**. Enter a subscription URL to sync servers periodically, or leave it blank for a manual group.
 
 | Field | Notes |
 | --- | --- |
 | **Group name** | If left empty, named automatically after the first sync |
-| **Subscription URL** | May be empty for manual groups. A warning is shown for plain-HTTP URLs |
 | **Auto update interval (hours)** | At least 0.25 hours |
 | **User-Agent** | v2rayNG, Clash Meta, or custom; some providers return different formats depending on it |
 | **Custom request headers (JSON)** | Set the HTTP headers your subscription provider requires. The app sends a device ID (`x-hwid`) by default |
 | **Mihomo Age secret key** | Decrypts subscriptions encrypted with Age |
-| **Update via proxy** | Requests the subscription URL through the local proxy — useful when the URL itself is blocked |
+| **Update via proxy** | Use the local proxy if the subscription URL is unreachable directly |
 | **Alias regex filter** | Skip servers with matching names when the subscription updates |
-| **Pre-proxy** / **Exit proxy** | Set an optional hop before or after the group's servers |
-
-With both set, traffic through a regular server in the group goes through the pre-proxy, the selected server, and then the exit proxy. If the service is running, restart it to apply changes to the group's proxy settings.
+| **Pre-proxy** / **Exit proxy** | Add a hop before or after the selected server, or both. Restart the service to apply changes |
 
 When importing a Mihomo YAML subscription, the app filters servers according to the rules in `proxy-providers`, then applies renaming rules and supported overrides.
 
-The **Share subscription group** menu on a group card can show a **Subscription QR code**, **Copy subscription link**, copy server links, or **Export links to file**. The subscription link and QR code contain only the subscription URL. After a batch copy or export, the app shows how many links it generated and how many servers it skipped.
+Open **Share subscription group** on a group card to share the subscription URL via **Subscription QR code** or **Copy subscription link**. To share server links in bulk, copy them or choose **Export links to file**.
 
-Tap **Update subscriptions** in the overflow menu of the **Proxy** page to update all subscription groups. With multiple groups, enable **Enable "All" group** in settings to show a combined group at the top of the server list.
+Tap **Update subscriptions** in the **Proxy** page’s overflow menu to refresh all subscriptions. Turn on **Enable "All" group** to see servers from all groups together.
 
-## Server list
+## Server list {#server-list}
 
-The **Proxy** page lists the servers of the current group. Tap a server to select it, then tap **Start proxy**; tap again while running to **Stop proxy**.
+Select a server on the **Proxy** page and tap **Start proxy**. Tap the protocol label or latency on a server card to run a **Real connection test** for that server.
 
 The page's overflow menu offers:
 
 - **Handshake latency test**: measures handshake latency to the server without going through the full proxy path.
-- **Real connection test**: sends a real request through the server — a better indicator of whether it actually works.
+- **Real connection test** sends a request through the server to check whether the proxy works.
 - **Layout** (single / double / multiple columns) and **Sort** (default / latency / name).
 - **Search servers**, **Copy all server URLs**.
 - **Delete duplicate proxy servers**, **Delete invalid proxy servers**, **Delete all proxy servers**.
-- **Restart service**: apply manual server edits to the running service right away. When a subscription update changes the server in use (including any server a selected chain or strategy group resolves to), or a resource update succeeds, the running service restarts automatically to apply it.
+- After editing a server, tap **Restart service** to apply changes. The service restarts automatically when a subscription update affects the active server or a resource update succeeds.
 
 Use the buttons / menu on a server card to edit, share, or delete it. Sharing options are **Share URL**, **QR code**, and **Full JSON**.
 
 ## Home screen widget {#launcher-widget}
 
-Add the AsteriskNG widget from your Android home screen’s widget picker. Tap it to start or stop the proxy. On startup, it uses the server and run mode selected in the app. If an operation fails, tap the exclamation mark on the widget to see the error.
+Add the AsteriskNG widget to your home screen. Tap it to start or stop the proxy. If an action fails, tap the exclamation mark to see the error.
 
 ## Adding servers {#adding-servers}
 
@@ -67,14 +59,13 @@ Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Imp
 | WireGuard | Enter keys, local addresses, MTU, and other settings, or import a `wg://` or `wireguard://` link or a configuration file with a single `[Peer]` section |
 | MASQUE | IP proxying over HTTP, with optional WARP settings |
 | Custom | Paste Xray JSON (a full config or outbounds only); optionally **Override inbound and DNS settings** to use AsteriskNG's inbound and DNS instead. See [Xray configuration · Custom servers](./core-xray#custom) for the rewrite rules |
-| Strategy group | See below |
-| Chain proxy | See below |
+| Strategy group / Chain proxy | Select a server automatically or route traffic through multiple servers in sequence |
 
-The editor validates each field. If some items fail full validation, you can **Return to edit** or **Continue saving** (the configuration may not work).
+If validation fails, choose **Return to edit**. The configuration may not work if you choose **Continue saving**.
 
-For Hysteria2, choose `gecko` under **Obfuscation** to set the packet size range. After filling in **Hop ports**, set **Port hop interval** to `10s` to switch ports every 10 seconds, or `5s-24s` to pick a random interval between 5 and 24 seconds for each hop.
+For Hysteria2, choose `gecko` under **Obfuscation** to set the packet size range. After entering **Hop ports**, set **Port hop interval** to a fixed duration such as `10s` or a random range such as `5s-24s`.
 
-VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption, and the app enables Mux.Cool automatically. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
+VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption and always uses [multiplexing](#transport). Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
 
 ### Strategy groups {#strategy-groups}
 
@@ -84,7 +75,7 @@ A strategy group picks an outbound automatically from a set of servers:
 - **Subscription group**: where the servers come from — one group or **All groups**.
 - **Remarks regex filter**: filter servers by name with a regular expression, e.g. `Hong Kong|HK`.
 
-With **Failover (node order)**, the group prefers servers earlier in the list. When a health check marks a server unavailable, the group moves to the next available server in order. If every server fails its check, the group tries the first server again.
+**Failover (node order)** uses the first available server in the list. If all checks fail, it retries the first server.
 
 ::: details Core implementation
 Strategy groups use Xray balancers to select outbounds. For details on how probing and failover are configured, see [Xray configuration · How servers become outbounds](./core-xray#outbounds).
@@ -92,7 +83,7 @@ Strategy groups use Xray balancers to select outbounds. For details on how probi
 
 ### Proxy chains
 
-A proxy chain sends traffic through several servers in order (**Proxy chain members**, at least two), for example *relay server → exit server*. The list shows the number of hops.
+Add at least two **Proxy chain members** in the order traffic should follow, for example *relay server → exit server*.
 
 ::: details Core implementation
 Each member becomes an outbound, and each later hop's `streamSettings.sockopt.dialerProxy` points to the previous hop, so the later hop's connection is made through the previous one.
@@ -100,9 +91,7 @@ Each member becomes an outbound, and each later hop's `streamSettings.sockopt.di
 
 ## Routing rules {#routing-rules}
 
-The **Routing** page manages Xray routing rules, deciding whether each connection goes to **Proxy**, **Direct**, or **Block**.
-
-The **Domain rules** field starts empty when you create a rule. Each rule can combine these conditions:
+When adding a rule on the **Routing** page, you can combine the following conditions.
 
 | Condition | Examples |
 | --- | --- |
@@ -115,17 +104,13 @@ The **Domain rules** field starts empty when you create a rule. Each rule can co
 
 When editing a rule, use the menu next to **Outbound proxy tag** to choose **Proxy**, **Direct**, **Block**, a server, or a strategy group. If you know the tag, you can enter it directly, for example `direct`.
 
-- The menu in the top-right of the title bar sets the **Default outbound proxy tag** (used when no rule matches); the current value is shown under the title.
+- Set the **Default outbound proxy tag** in the top-right menu for connections that match no rule.
 - **Domain policy** at the top of the list selects the **Domain strategy**.
 - Rules are matched top to bottom in list order. Drag to reorder, and toggle individual rules on or off.
 
 Use **Import from clipboard** / **Export to clipboard** to move rules in bulk; when importing, choose to merge or replace.
 
-::: tip geosite / geoip
-`geosite:` and `geoip:` rules rely on resource files. Switch between Loyalsoldier, V2Fly, Chocolate4U, RunetFreedom, and other sources in **Settings → General → Resource management**.
-:::
-
-To see how rules are written into the Xray config and which domain forms are supported, read [Xray configuration · Writing routing rules](./core-xray#routing-rules).
+`geosite:` and `geoip:` rules require [resource files](./common#resources). For syntax, see [Xray configuration · Writing routing rules](./core-xray#routing-rules).
 
 ## Core settings
 
@@ -156,19 +141,23 @@ Use **Core settings → Connection probing** to set the URL and concurrency for 
 If the running configuration uses **Least Load**, all groups that need probes share its settings. Otherwise, when **Failover (node order)** has multiple servers, groups are probed every 10 seconds. When only **Least ping** needs probes, it uses its own configured interval.
 :::
 
-### Sniffing, Mux, and Fragment
+### Sniffing, multiplexing, and Fragment {#transport}
 
-Find **Mux** and **Fragment** under **Core settings → Transport settings**.
+Find **Multiplexing** and **Fragment** under **Core settings → Transport settings**.
 
-- **Sniffing**: detects HTTP / TLS target domains to assist routing; with **routeOnly** on, sniffed domains are used for routing only and do not rewrite the destination.
-- **Mux**: connection multiplexing. Can lower latency but may cause stalls — use with care. Set **TCP concurrency**, **XUDP concurrency**, and **QUIC handling** (multiplex / native / reject) separately.
-- **Fragment**: splits early TCP traffic; enable only when needed. Set **Fragment mode**, **Fragment length**, and **Fragment interval**.
+- **Sniffing** detects destination domains in traffic such as HTTP and TLS. Enable **routeOnly** to use the results solely for routing.
+- **Multiplexing** applies to VLESS and VMess. Turn on **Enable multiplexing** to adjust the following options.
+  - **TCP concurrency** limits the number of streams per connection to 1–32767. Set it to 0 to disable TCP multiplexing.
+  - Set **XUDP concurrency** to 0 to share the TCP connection pool or to 1–32767 for a separate UDP pool.
+  - For **QUIC handling**, choose **Multiplex**, **Native**, or **Reject**.
+- **Fragment** splits packets at the start of a TCP connection. Set **Fragment mode**, **Fragment length**, and **Fragment interval**.
 
 ::: details Core implementation
 - **FakeDNS** maps to Xray's `fakeDns` pool: DNS queries get a virtual IP from the pool, which the core maps back to the domain when connecting, so routing can match by domain.
 - **Sniffing** maps to the inbound's `sniffing`; with `routeOnly` set to `true`, sniffed results are used for routing only and do not replace the destination.
-- **Mux** is written to the server outbound's `mux` field: `concurrency`, `xudpConcurrency`, `xudpProxyUDP443`.
-- **Fragment** adds a `freedom` outbound tagged `fragment`, and servers dial through it via `sockopt.dialerProxy`.
+- **Multiplexing** uses `settings.multiplex` on VLESS and VMess outbounds. **TCP concurrency**, **XUDP concurrency**, and **QUIC handling** map to `maxInnerConns`, `xudpMaxInnerConns`, and `xudpProxyUDP443` respectively.
+- XDRIVE raises concurrency limits below 128 to 128 and rejects UDP traffic to port 443 when **Native** is selected.
+- **Fragment** splits packets via `streamSettings.finalmask.tcp` on the `fragment` outbound.
 :::
 
 ### Logs
@@ -177,5 +166,5 @@ Find **Mux** and **Fragment** under **Core settings → Transport settings**.
 
 ## Advanced settings
 
-- **IPv6**: enable IPv6 support; **IPv6 preferred** makes connections prefer IPv6 addresses.
+- Enable **IPv6** and select **IPv6 preferred** to prioritize IPv6 addresses.
 - **Broadcast control**: lets other apps control the service via broadcasts; see [Automation & control](./automation#broadcast).

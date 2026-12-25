@@ -31,7 +31,7 @@ These tags are reserved by the app and can be referenced from routing rules or C
 | --- | --- | --- |
 | `proxy` | Outbound | The currently selected server |
 | `direct` | Outbound | `freedom` direct connection |
-| `block` | Outbound | `blackhole` |
+| `block` | Outbound | Blocks connections with a `firewall` rule on a `freedom` outbound |
 | `dns-out` | Outbound | DNS outbound used for DNS hijacking |
 | `fragment` | Outbound | `freedom` fragment outbound when **Fragment** is on |
 | `dns-proxy` / `dns-direct` | Internal | Tags used for proxy DNS / direct DNS queries |
@@ -45,10 +45,8 @@ These tags are reserved by the app and can be referenced from routing rules or C
 | `socks-in` | The local proxy from **Local proxy settings** |
 | `vpn-http-in` | VPN Service with **Append HTTP proxy** |
 | `tproxy-in` | TPROXY mode |
-| `tun2socks-in` | Additional SOCKS inbound generated in TUN2SOCKS mode |
-| `bpf2socks-in` | Additional SOCKS inbound generated in BPF2SOCKS mode |
 
-With DNS hijacking on, the app inserts a rule before the rules from the **Routing** page to send TCP and UDP traffic to port 53 from the relevant inbounds to `dns-out`. In VPN Service with **Use Hev TUN** on, this rule matches both `asterisk-bridge` and `socks-in`.
+With DNS hijacking on, the app inserts a rule before the rules from the **Routing** page to send TCP and UDP traffic to port 53 from the relevant inbounds to `dns-out`. In VPN Service with **Use Hev TUN** on, this rule matches both `asterisk-bridge` and `socks-in`. In TUN2SOCKS and BPF2SOCKS modes, it matches only `asterisk-bridge`.
 
 ## How servers become outbounds {#outbounds}
 
@@ -58,8 +56,8 @@ With DNS hijacking on, the app inserts a rule before the rules from the **Routin
 | **Strategy group** | A balancer in `routing.balancers`. `strategy.type` maps **Least ping** → `leastPing`, **Least Load** → `leastLoad`, **Random** → `random`, **Round robin** → `roundRobin`. `leastPing` uses `observatory`. When the configuration uses `leastLoad`, all groups that need probes share `burstObservatory` |
 | **Failover (node order)** | A single member needs no balancer. With multiple members, the app chains single-server balancers in order and checks availability as described in [Connection probing](./ng#connection-probing) |
 | **Proxy chain** | One outbound per member; each later hop dials through the previous one via `streamSettings.sockopt.dialerProxy` |
-| **Fragment** | The server's `sockopt.dialerProxy` points to the `fragment` outbound, whose `freedom` `fragment` option splits early TCP data by **Fragment mode**, length, and interval |
-| **Mux** | The outbound's `mux` field (`concurrency`, `xudpConcurrency`, `xudpProxyUDP443`) |
+| **Fragment** | The server's `sockopt.dialerProxy` points to the `fragment` outbound. Its `streamSettings.finalmask.tcp` array contains a `fragment` mask with `packets`, `length`, and `delay` for the fragment mode, length, and interval |
+| **Multiplexing** | VLESS and VMess use `settings.multiplex`. See [Transport settings](./ng#transport) for the field names |
 
 ## Writing routing rules {#routing-rules}
 
@@ -100,8 +98,9 @@ Use this when you want your own outbounds and routing but let the app handle the
 
 The app keeps your custom inbounds, DNS, and routing. It adds `asterisk-bridge` in run modes that use that inbound. When **Show traffic statistics** is on, it also adds `stats`, `api`, and `policy`.
 
-- Your config must provide the other inbounds, DNS, and routing required by the current run mode. For example, TPROXY needs a `dokodemo-door` inbound listening on the **Transparent proxy port**.
-- the app's DNS settings and the rules on the **Routing** page do not apply to this server; per-app proxy is enforced by the VPN / ROOT layer and still applies.
+- TPROXY requires a `tunnel` or `dokodemo-door` inbound that accepts both TCP and UDP, with `followRedirect: true` and `streamSettings.sockopt.tproxy: "tproxy"`. The app reads the port from the inbound. If multiple ports qualify, set **Transparent proxy port** to the one you want.
+- To use the local proxy, include a SOCKS inbound accessible from the device.
+- The app's DNS settings and the rules on the **Routing** page do not apply to this server. The VPN or ROOT layer still enforces per-app proxy settings.
 
 ::: warning
 Turning the override off is an advanced option. If the config does not match the run mode, the proxy may start but nothing will load. Keep it on in most cases.

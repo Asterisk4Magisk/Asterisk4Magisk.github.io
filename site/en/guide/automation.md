@@ -7,24 +7,19 @@ description: Service control (start and stop by Wi-Fi, lock screen, or schedule)
 
 ## Service control {#service-control}
 
-In ROOT modes, **Settings → Proxy settings (current mode) → Service control** starts or stops the proxy service automatically based on conditions. With **Enable service control** on, the asteriskd daemon stays resident even when the proxy service is stopped, so it can react to the conditions. This feature is not available in VPN Service mode; use [broadcast control](#broadcast) with an automation app instead.
+In ROOT modes, go to **Settings → Proxy settings (current mode) → Service control** and turn on **Enable service control** to start or stop the proxy based on Wi-Fi, screen lock, or a schedule. In VPN Service mode, use [broadcast control](#broadcast) with an automation app.
 
 ::: info Before you start
-AsteriskNG needs a selected proxy server first, and AsteriskMETA a selected profile with content. Saving restarts the service to apply the new rules; if applying fails, your edits are kept.
+In AsteriskNG, select a server first. In AsteriskMETA, select a non-empty profile. Saving the rules restarts the service.
 :::
 
 ### Wi-Fi control
 
-With **Enable Wi-Fi control** on, you can set each of:
+With **Enable Wi-Fi control** on, choose what happens when Wi-Fi connects or disconnects. For example, add your home network to the **SSID list** and select **Stop when Wi-Fi connects** and **Start when Wi-Fi disconnects**. The proxy stops when you get home and starts when you leave.
 
-- **Start when Wi-Fi connects** / **Stop when Wi-Fi connects**
-- **Start when Wi-Fi disconnects** / **Stop when Wi-Fi disconnects**
+A match in either the **SSID list** or the **BSSID list** triggers the action. Leave both lists empty to match any Wi-Fi network. A BSSID looks like `00:11:22:33:44:55`.
 
-Limit which networks count with the **SSID list** and **BSSID list**. The two lists are combined with OR; when both are empty, any Wi-Fi matches. BSSIDs look like `00:11:22:33:44:55`.
-
-**Typical use**: stop the proxy automatically on your home Wi-Fi, and start it when you leave (Wi-Fi disconnects and you switch to mobile data).
-
-If the device is already connected at boot to a network that matches **Stop when Wi-Fi connects**, start on boot keeps the proxy service stopped. A manual start ignores the Wi-Fi state at that moment.
+If the device boots on a network matching **Stop when Wi-Fi connects**, the proxy stays off until you start it manually or another rule starts it.
 
 ### Lock screen control
 
@@ -32,7 +27,7 @@ With **Enable lock screen control** on, set **Start on lock / Stop on lock** and
 
 ### Scheduled control
 
-With **Enable scheduled control** on, fill in **Service start time** and **Service stop time** as five-field numeric Linux cron expressions — `minute hour day month weekday` — with support for `*`, commas, ranges, and steps.
+With **Enable scheduled control** on, enter **Service start time** and **Service stop time** as five-field cron expressions (`minute hour day month weekday`). You can use `*`, commas, ranges, and steps.
 
 | Expression | Meaning |
 | --- | --- |
@@ -41,7 +36,7 @@ With **Enable scheduled control** on, fill in **Service start time** and **Servi
 | `0 */2 * * *` | Every two hours, on the hour |
 
 ::: warning Timers do not wake the device
-If Android suspends the process, the most recent missed action is applied once the device resumes; when a start and a stop are due at the same time, stop wins.
+When the device wakes up, the most recent missed action runs. If start and stop are due at the same time, the proxy stops.
 :::
 
 ## Broadcast control {#broadcast}
@@ -80,11 +75,10 @@ In Tasker: add a **Send Intent** action, set **Action** to the full action (pref
 
 ### Behavior
 
-- Subscription updates skip local items; cancelling keeps already completed results and the scheduled update configuration.
-- Resource updates use the current configuration in resource management; cancelling a resource update also clears its shared queue.
-- While an update of the same kind is running, repeated commands are merged.
-- Updates run in the background and **do not start the proxy**; if the service is running, the result is applied to it automatically. Delivery of the broadcast does not mean the update finished — check the `BroadcastControl` tag in the app logs for the result.
-- In VPN Service mode, starting the proxy requires that the VPN permission was granted before.
+- In VPN Service mode, grant VPN permission before starting the proxy by broadcast.
+- Updates run in the background and **do not start the proxy**. If the proxy is running, updates take effect automatically. Search the app logs for `BroadcastControl` to check the result.
+- Subscription updates skip local entries. Cancelling preserves completed updates and existing schedules.
+- Cancelling a resource update also clears the queue of pending resource updates.
 
 ::: warning Security
 With broadcast control on, any app on the device can send these broadcasts to the receiver. Only enable it when you need automation.

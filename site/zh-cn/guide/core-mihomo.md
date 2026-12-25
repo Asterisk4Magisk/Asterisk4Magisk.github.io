@@ -54,12 +54,12 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 
 | 字段 | 实际行为 |
 | --- | --- |
-| `port`、`redir-port` | 始终为 `0` |
+| `port`、`socks-port`、`redir-port` | 始终为 `0` |
 | `tproxy-port` | 始终为 `0`。TPROXY 模式不使用该字段，而是在 `listeners` 中生成 `asterisk-tproxy` 入站（见下表） |
 | `tun` | 始终为 `enable: false`。TUN（ROOT）模式不使用该字段，而是在 `listeners` 中生成 `asterisk-tun` 入站（见下表） |
 | `external-controller-unix` | VPN Service 模式为应用内部的控制套接字，其他模式移除 |
 | `external-controller-pipe`、`external-controller-tls` | 始终移除 |
-| `profile` | `store-selected` 与 `store-fake-ip` 强制为 `true`，其他子项保留 |
+| `profile.store-selected` | 始终为 `true`，用于保存策略组的选择 |
 | `ntp` | `write-to-system` 强制为 `false`，其他子项保留 |
 | `proxy-providers`、`rule-providers` 的 `path` | 仅 ROOT 模式：统一放到 `providers-root/` 目录下。已写 `path` 的去掉 `.`、`..` 等路径段后拼在其后；未写 `path` 的远程 Provider 按 URL 生成文件名 |
 | `x-asteriskmeta-root-tun`、`x-asteriskmeta-root-bpf2socks` | 应用内部的模式标记，分别只在 TUN（ROOT）与 BPF2SOCKS 模式下写入为 `true`，其他情况移除 |
@@ -68,7 +68,7 @@ AsteriskMETA 以你导入的 Mihomo（Clash Meta）YAML 为基础，在启动前
 
 | 字段 | 实际行为 |
 | --- | --- |
-| `socks-port` | TUN2SOCKS 模式为 **TUN2SOCKS SOCKS5 端口**，BPF2SOCKS 模式为 **SOCKS5 端口**，其他模式为 `0` |
+| `profile.store-fake-ip` | 仅在同时开启 **启用 DNS 劫持** 和 **覆写 DNS** 且使用 `fake-ip` 时，按 **持久化 FakeIP 映射** 写入。其他情况下保留 YAML 中的原值 |
 | `listeners` | 应用重建监听器列表。TPROXY 使用 `asterisk-tproxy`（`tproxy` 类型，端口为 **透明代理端口**，开启 UDP）。TUN（ROOT）使用 `asterisk-tun`（设备 `asterisk0`，开启 `auto-route`、`auto-redirect`、`auto-detect-interface`，栈、MTU 与地址取自 **TUN 设置**，并按分应用名单、网络共享接口与绕过规则集生成匹配范围）。VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，使用 `asterisk-bridge` 接收带有应用归属信息的流量。该监听器在 Mihomo 中为 `socks` 类型，在 Meow 中为 `socks5`。其他模式下列表为空 |
 | `skip-auth-prefixes` | 设置了 **本地代理用户名** 且 VPN Service 开启 **追加 HTTP 代理** 时为 `127.0.0.1/8`、`::1/128`，否则移除 |
 | `proxies`、`rules` | ROOT 模式或 VPN Service 开启 **使用 Hev TUN** 时，若 **启用 DNS 劫持**：`proxies` 末尾追加名为 `dns-out` 的 `dns` 类型代理（已有同名代理时不追加），`rules` 最前面插入两条规则，把流量入口入站目标端口 53 的 TCP / UDP 交给 `dns-out`；`rules` 为空时先补一条 `MATCH,DIRECT` |
@@ -126,7 +126,7 @@ function main(config) {
 
 ## 原始配置 {#raw}
 
-开启 **完全关闭覆写** 后，应用保留 YAML 中的入站、DNS 和路由设置。VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，应用仍会在运行配置中加入 `asterisk-bridge`。
+开启 **完全关闭覆写** 后，应用保留 YAML 中的入站、DNS 和路由设置。VPN Service 开启 **使用 Hev TUN** 时，以及 TUN2SOCKS 和 BPF2SOCKS 模式下，应用仍会在运行配置中加入 `asterisk-bridge`。该入站由应用单独管理，无需在 YAML 中另设 SOCKS 或 Mixed 入站来接收桥接流量。
 
 编辑页中的 **配置检查** 仍按下表检查原始 YAML。
 
@@ -134,9 +134,7 @@ function main(config) {
 | --- | --- | --- |
 | TPROXY | `tproxy-port` | 无法启动 |
 | TUN（ROOT） | 一个兼容的 TUN 入站 | 无法启动 |
-| TUN2SOCKS、BPF2SOCKS | SOCKS 或 Mixed 入站 | 无法启动 |
-| VPN Service（启用 Hev TUN） | SOCKS 或 Mixed 入站 | 无法启动 |
-| 其他模式 | 建议提供 SOCKS 或 Mixed 入站 | 本地代理相关功能不可用 |
+| 需要使用本地代理时（所有模式） | SOCKS 或 Mixed 入站 | 仅本地代理相关功能不可用，仍可启动服务 |
 
 此外：
 
@@ -161,9 +159,9 @@ asterisk-auto-switch:
   concurrency: 10            # 检测并发
 ```
 
-## 关于 Meow 版
+## 关于 Meow 版 {#关于-meow-版}
 
-Meow 是兼容 Mihomo 配置格式的另一种核心实现，AsteriskMETA 对两者使用相同的处理流程。个别字段或协议的支持情况可能不同，请以 Meow 项目文档为准。
+Meow 兼容 Mihomo 配置格式。Meow 版支持通过 QUIC 和 HTTP/3 查询 DNS，也支持 WireGuard、MASQUE 和 TrustTunnel（HTTP/2、HTTP/3）出站。两种核心对个别配置项的支持有所不同，详见 [Meow 项目文档](https://github.com/meow-rs/meow-rs)。
 
 ## 官方文档
 
