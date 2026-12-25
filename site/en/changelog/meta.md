@@ -9,6 +9,24 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.6 · 2026-12-25 {#v1-3-6}
+
+- **New**: Tap the traffic or VPN service notification to test latency and switch servers. You can also set **Quick settings tile long press** to **Switch proxy**. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **New**: Long-press a nested policy group to jump to it. See [Proxies](../guide/meta#proxies).
+- **New**: Turn off **Persist FakeIP mappings** in **DNS settings** to let the core assign fresh virtual addresses after a restart. See [Settings](../guide/meta#settings).
+- **New**: The Meow edition supports DNS over QUIC and HTTP/3, plus WireGuard, MASQUE, and TrustTunnel outbounds. See [About the Meow edition](../guide/core-mihomo#about-the-meow-edition).
+- **New**: ROOT modes support ICMP interception to answer `ping` requests locally. On Android 13 and later, the experimental deep sleep option pauses the idle core during deep sleep. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **New**: On IPv4-only networks, TPROXY, TUN2SOCKS, and BPF2SOCKS can now reach IPv6 addresses through the proxy.
+- **Improved**: **Scan Chinese apps** produces fewer false positives, skips ChatGPT, and preserves whitelist selections for apps outside the scan. See [Per-app proxy](../guide/common#per-app-proxy).
+- **Improved**: Reduced resource use when forwarding UDP traffic and viewing DNS query history.
+- **Fixed**: Home refreshes its statistics as soon as the app reconnects to a running core. Rapid server selections now take effect in the order you tapped them. See [Home](../guide/meta#home).
+- **Fixed**: Home now shows the default rule target in Rule mode and the direct connection status in Direct mode.
+- **Fixed**: App package names appear again in Meow connection details.
+- **Fixed**: ROOT modes now recover from network changes that could leave the proxy offline. Traffic notifications return after a reboot or app update.
+- **Fixed**: Syncing the ROOT boot script no longer changes the local proxy port unexpectedly. Resource downloads recheck the proxy port before retrying.
+- **Fixed**: In ROOT modes, per-app DNS handling resumes after a failed or canceled configuration reload. See [Enhancement module](../guide/run-modes#enhance).
+- **Core**: Updated AndroidLibClashLite to v1.19.35-android.10 and Meow to v0.33.3.
+
 ## 1.3.5 · 2026-12-14 {#v1-3-5}
 
 - **Improved**: The Meow edition now defaults to the same `memconservative` geodata loader as Mihomo. Updates keep your existing selection. See [Settings](../guide/meta#settings).

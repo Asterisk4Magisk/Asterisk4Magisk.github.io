@@ -9,6 +9,25 @@ description: AsteriskBOX 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.2.7 · 2026-12-25 {#v1-2-7}
+
+- **新增**：点击流量通知或 VPN 服务通知即可测速和切换节点。还可将 **长按控制中心磁贴** 设为 **切换代理**。见 [通知与快捷设置磁贴](../guide/common#通知与快捷设置磁贴)。
+- **新增**：可将 **分组 Selector** 作为单个成员加入选择器。长按嵌套的选择器即可跳转到对应代理组。见 [选择器管理](../guide/box#outbound-management-selector-management)。
+- **新增**：路由规则支持 **解析域名**，可先查询 IP 地址，再继续匹配后续规则。见 [路由管理](../guide/box#routing-management)。
+- **新增**：可识别 WireGuard 和 Tailscale Disco 流量，并在 **连接** 页面按协议搜索。见 [协议嗅探](../guide/box#协议嗅探)。
+- **新增**：编辑出站时，可在 **TLS 分片方式** 中选择 **TCP 分段**、**TCP 乱序分段** 或 **TLS 记录分片**。见 [出站](../guide/box#出站)。
+- **新增**：ROOT 模式支持 ICMP 劫持，可在本机回应 `ping` 请求。Android 13 及以上设备还可启用深度休眠（实验性），在系统休眠时暂停空闲的代理核心。见 [ROOT 通用设置](../guide/run-modes#root-通用设置)。
+- **新增**：在只有 IPv4 的网络上，TPROXY、TUN2SOCKS 和 BPF2SOCKS 也可通过代理访问 IPv6 地址。
+- **改进**：可直接点击出站卡片上的延迟区域进行测速。
+- **改进**：编辑 XDRIVE 出站时，应用会检查 VLESS Encryption、REALITY 和多路复用设置是否兼容。见 [协议插件](../guide/box#plugins)。
+- **改进**：**扫描中国应用** 会跳过 ChatGPT，减少误选，并保留白名单中未参与扫描的应用。见 [分应用代理](../guide/common#per-app-proxy)。
+- **修复**：导入 VLESS 链接时，残留的 REALITY 公钥不再覆盖明确指定的 TLS 设置。分享链接时会保留 WebSocket Early Data 设置。
+- **修复**：规则模式下，首页会显示默认出站及其延迟。重新打开应用后，首页会及时刷新流量和连接数。见 [首页](../guide/box#home)。
+- **修复**：解决了切换网络后 ROOT 代理有时无法联网，以及设备重启或应用更新后流量通知未恢复的问题。
+- **修复**：同步 ROOT 开机脚本时不再误改本地代理端口。通过代理下载资源时，应用会在重试前重新检查当前端口。
+- **修复**：在 ROOT 模式下，重载配置失败或取消后，应用会恢复按分应用名单处理系统 DNS 请求。见 [增强模块](../guide/run-modes#enhance)。
+- **核心**：AndroidLibBoxLite 更新至 v1.15.0-beta.6-reF1nd。
+
 ## 1.2.6 · 2026-12-14 {#v1-2-6}
 
 - **新增**：Hysteria2 Realm 出站可导出分享链接，也支持导入 `hy2+realm://` 短格式链接。见 [出站](../guide/box#出站)。

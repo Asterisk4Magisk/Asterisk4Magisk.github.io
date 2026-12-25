@@ -9,6 +9,25 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.7 · 2026-12-25 {#v1-2-7}
+
+- **New**: Tap the traffic or VPN service notification to test latency and switch servers. You can also set **Quick settings tile long press** to **Switch proxy**. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **New**: Add a **Group Selector** as a single member of another selector. Long-press a nested selector to jump to its group. See [Selector management](../guide/box#outbound-management-selector-management).
+- **New**: The **Resolve domain** action looks up IP addresses before routing continues with the next rule. See [Routing management](../guide/box#routing-management).
+- **New**: Detect WireGuard and Tailscale Disco traffic and search by protocol in **Connections**. See [Protocol sniffing](../guide/box#protocol-sniffing).
+- **New**: The outbound editor offers **TCP segmentation**, **Out-of-order TCP segments**, and **TLS record fragmentation** under **TLS fragmentation**. See [Outbounds](../guide/box#outbounds).
+- **New**: ROOT modes support ICMP interception to answer `ping` requests locally. On Android 13 and later, the experimental deep sleep option pauses the idle core during deep sleep. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **New**: On IPv4-only networks, TPROXY, TUN2SOCKS, and BPF2SOCKS can now reach IPv6 addresses through the proxy.
+- **Improved**: Tap the latency on an outbound card to test it.
+- **Improved**: The editor checks VLESS Encryption, REALITY, and multiplexing settings for compatibility with XDRIVE. See [Protocol plugins](../guide/box#plugins).
+- **Improved**: **Scan Chinese apps** produces fewer false positives, skips ChatGPT, and preserves whitelist selections for apps outside the scan. See [Per-app proxy](../guide/common#per-app-proxy).
+- **Fixed**: VLESS imports respect explicit TLS settings even when the link contains a leftover REALITY public key. Shared links preserve WebSocket early data settings.
+- **Fixed**: In Rule mode, Home shows the default outbound and its latency. Traffic and connection counts refresh as soon as the app reconnects to the running core. See [Home](../guide/box#home).
+- **Fixed**: ROOT modes now recover from network changes that could leave the proxy offline. Traffic notifications return after a reboot or app update.
+- **Fixed**: Syncing the ROOT boot script no longer changes the local proxy port unexpectedly. Resource downloads recheck the proxy port before retrying.
+- **Fixed**: In ROOT modes, per-app DNS handling resumes after a failed or canceled configuration reload. See [Enhancement module](../guide/run-modes#enhance).
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-beta.6-reF1nd.
+
 ## 1.2.6 · 2026-12-14 {#v1-2-6}
 
 - **New**: Export share links for Hysteria2 Realm outbounds and import the shorter `hy2+realm://` form. See [Outbounds](../guide/box#outbounds).

@@ -9,6 +9,21 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.7 · 2026-12-25 {#v1-5-7}
+
+- **New**: Tap the traffic or VPN service notification, or long-press the Quick Settings tile while the proxy is running, to test latency and switch servers. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
+- **New**: ROOT modes support ICMP interception to answer `ping` requests locally. On Android 13 and later, the experimental deep sleep option pauses the idle core during deep sleep. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **New**: On IPv4-only networks, TPROXY, TUN2SOCKS, and BPF2SOCKS can now reach IPv6 addresses through the proxy.
+- **Improved**: VLESS and VMess use native Xray multiplexing with separate TCP and XUDP limits. Fragment now uses FinalMask and keeps your existing settings. See [Transport settings](../guide/ng#transport).
+- **Improved**: Tap the protocol label or latency on a server card to run a **Real connection test**. See [Server list](../guide/ng#server-list).
+- **Improved**: Reduced memory use when UDP packets queue up and sped up app identification for concurrent TCP connections.
+- **Improved**: **Scan Chinese apps** produces fewer false positives, skips ChatGPT, and preserves whitelist selections for apps outside the scan. See [Per-app proxy](../guide/common#per-app-proxy).
+- **Fixed**: VLESS imports preserve literal `+` signs in parameters and treat an empty `headerType` as `none`.
+- **Fixed**: Dismissing the server menu no longer causes an occasional crash.
+- **Fixed**: ROOT modes now recover from network changes that could leave the proxy offline. Traffic notifications return after a reboot or app update.
+- **Fixed**: Syncing the ROOT boot script no longer changes the local proxy port unexpectedly. Resource downloads recheck the proxy port before retrying.
+- **Core**: Updated AndroidLibXrayLite to v26.12.25.
+
 ## 1.5.6 · 2026-12-14 {#v1-5-6}
 
 - **New**: Hysteria2 supports Gecko obfuscation and fixed or randomized port hop intervals. See [Adding servers](../guide/ng#adding-servers).
