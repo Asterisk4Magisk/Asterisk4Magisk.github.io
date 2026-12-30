@@ -15,7 +15,7 @@ AsteriskNG does not ask you to edit a full Xray config file. Instead, it **gener
 | `inbounds` | The current run mode and **Local proxy settings** (see below) |
 | `outbounds` | The selected server / strategy group / proxy chain, plus the fixed `direct`, `block`, and similar outbounds |
 | `routing` | Rules on the **Routing** page, the **Default outbound proxy tag**, and the **Domain strategy** |
-| `dns`, `fakeDns` | **Core settings → DNS settings** |
+| `dns`, `fakeDns` | **General → DNS settings** |
 | `observatory`, `burstObservatory` | Probe configuration for **Least ping** and **Least Load** groups, and for **Failover (node order)** groups with multiple servers |
 | `stats`, `api`, `policy` | Added when **Show traffic statistics** is on, for traffic statistics |
 

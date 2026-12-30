@@ -45,7 +45,7 @@ Grant **local network** access under App info → Permissions, then restart the 
 
 ### "No ROOT access detected!"
 
-Grant superuser access to the app in your root manager (Magisk / KernelSU / APatch). If you denied it before, remove the denial and try again.
+Grant superuser access in your root manager (Magisk, KernelSU, or APatch). If you previously denied access, remove the denial and try again. If root access is no longer available, switch back to **VPN Service** under **Settings → Advanced settings → Run mode**.
 
 ### "The ROOT proxy service is being used by X"
 

@@ -23,7 +23,7 @@ Modules in the UI
    └─ ④ Run by the core
 ```
 
-The override script runs **after** compilation and can change any part of the configuration. If validation fails, the service does not start.
+The override script runs after compilation. The app then processes plugin outbounds and applies network settings for VPN Service before validating the final configuration. If validation fails, the service does not start.
 
 ## Modules and config sections
 
@@ -130,6 +130,7 @@ Changing the `inbound_*` inbounds or the app's internal settings in `services` a
 ## Validation and preview
 
 - The app validates the configuration with the core before saving rule sets and before starting the service; invalid configurations are reported instead of being started.
+- In VPN Service mode, the app sets `route.auto_detect_interface` to `true` and removes `route.override_android_vpn`. In `outbounds`, `endpoints`, and `dns.servers`, leave `bind_interface`, `inet4_bind_address`, `inet6_bind_address`, and `netns` empty or omit them.
 - **Configuration preview**: while the service runs, it shows the config file in use; otherwise it shows the config generated from the current settings (including the override script).
 - The sing-box core bundled with AsteriskBOX includes some extensions not found upstream, such as the eBPF inbound; for those fields, what the app generates is authoritative.
 

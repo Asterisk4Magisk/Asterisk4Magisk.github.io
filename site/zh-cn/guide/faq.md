@@ -45,7 +45,7 @@ description: Asterisk 应用的常见问题：启动失败、无法联网、订�
 
 ### 提示「获取 ROOT 权限失败」
 
-在 ROOT 管理器（Magisk / KernelSU / APatch）中为本应用授予超级用户权限；若之前拒绝过，请删除拒绝记录后重试。
+请在 ROOT 管理器（Magisk / KernelSU / APatch）中为应用授权。若之前拒绝过，请删除拒绝记录后重试。设备已无 ROOT 权限时，可在 **设置 → 高级设置 → 运行模式** 中切回 **VPN Service**。
 
 ### 提示「ROOT 代理服务正被 X 占用」
 

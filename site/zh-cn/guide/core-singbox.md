@@ -23,7 +23,7 @@ AsteriskBOX 把界面中的分组、出站、选择器、端点、DNS 与路由*
    └─ ④ 交给核心运行
 ```
 
-覆写脚本在编译**之后**执行，能修改配置中的任何部分；校验不通过时服务不会启动。
+覆写脚本在编译后执行。应用处理完插件出站及 VPN Service 模式的网络设置后，校验最终配置。校验失败时服务不会启动。
 
 ## 模块与配置段
 
@@ -130,6 +130,7 @@ function main(config) {
 ## 校验与预览
 
 - 保存规则集、启动服务前，应用都会用核心校验配置，不合法时直接报错，不会用错误的配置启动。
+- VPN Service 模式下，应用会将 `route.auto_detect_interface` 设为 `true` 并移除 `route.override_android_vpn`。`outbounds`、`endpoints` 和 `dns.servers` 中的 `bind_interface`、`inet4_bind_address`、`inet6_bind_address` 和 `netns` 需留空或省略。
 - **配置预览**：服务运行时显示正在使用的配置文件；服务未运行时显示按当前设置（包括覆写脚本）生成的配置。
 - AsteriskBOX 内置的 sing-box 核心包含部分上游没有的扩展，例如 eBPF 入站；这些字段以应用生成的结果为准。
 

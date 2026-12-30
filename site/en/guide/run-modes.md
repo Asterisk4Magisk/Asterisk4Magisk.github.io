@@ -31,9 +31,10 @@ Grant VPN permission when prompted on first start. Common options are under **Pr
 - **Append HTTP proxy** (Android 10 and later) sets an HTTP proxy for apps that use the system proxy settings.
 - **Use Hev TUN**: handle the TUN device with `hev-socks5-tunnel`.
 - **Bypass private addresses**: lets Android handle traffic to private addresses, such as devices on your local network, outside the VPN. Off by default.
+- **Allow apps to bypass VPN** lets apps connect directly over a network they choose, such as Wi-Fi or mobile data. Off by default.
 - **TUN settings**: MTU, VPN DNS, and IPv4 / IPv6 ranges.
 
-To let the core handle DNS requests, turn on **Enable DNS hijacking** under **Core settings → DNS settings** in AsteriskNG, **General → DNS settings** in AsteriskMETA, or **General → DNS management** in AsteriskBOX.
+To let the core handle DNS requests, turn on **Enable DNS hijacking** under **General → DNS settings** in AsteriskNG and AsteriskMETA, or **General → DNS management** in AsteriskBOX.
 
 In any mode, use **Local proxy settings** to set the port, username, and password. **Dynamic local proxy port** picks a free port on each start. To allow LAN connections, enable **Listen on all network interfaces** and set a username and password.
 
@@ -55,7 +56,7 @@ The app gets root through libsu. The `asteriskd` daemon runs the core and update
 | --- | --- |
 | **Start on boot** | Requires a root solution that supports `service.d` scripts. See [Start on boot](./common#start-on-boot) |
 | **Service control** | Starts or stops automatically by Wi-Fi, lock screen, or schedule; see [Automation & control](./automation#service-control) |
-| **Enable deep sleep** | On Android 13 and later, the app can pause the idle proxy core during deep sleep. Traffic or a wake-up resumes it. Experimental and off by default |
+| **Enable sleep support** | On Android 13 and later, the core reduces background activity during light Doze and pauses when idle during deep Doze. It resumes when traffic arrives or the device wakes up. Experimental and off by default |
 | **Enable ICMP interception** | Answers `ping` requests from all apps and selected tethering interfaces locally. Replies cannot tell you whether the destination is reachable or how long the round trip takes. Off by default |
 | **Enable eBPF matcher** | TPROXY and TUN2SOCKS only. Speeds up matching for large per-app lists and supports address filtering |
 | **Bypass direct addresses** | With the eBPF matcher or BPF2SOCKS, the default bypass list covers Chinese IP addresses. Change it in **Resource management**. TUN and eBPF modes use IP CIDR rule sets and ignore domain rules |

@@ -19,7 +19,7 @@ description: Features shared by all three apps — per-app proxy, resource manag
 The overflow menu offers **Show system apps**, **Invert selection**, and **Clear selection**. Pull down to refresh the list of installed apps.
 
 - **Scan Chinese apps** selects the Chinese apps it detects. Use it in blacklist mode to let those apps connect directly. Scanning is skipped in all-app mode.
-- Use **Export to clipboard** and **Import from clipboard** to transfer a list. When importing, choose **Merge import** or **Replace existing**.
+- Use **Export to clipboard** and **Import from clipboard** to transfer a list. You can merge the imported list with the current one or replace it.
 
 For the limit with FakeDNS / FakeIP in ROOT modes, see the [FAQ](./faq#fakedns-app-list).
 
@@ -57,7 +57,7 @@ Turn on **Start on boot** under **Settings → Proxy settings (current mode)**. 
 
 In the current mode’s proxy settings, turn on **Show traffic statistics** (AsteriskNG) or **Show statistics** (AsteriskMETA / AsteriskBOX) to see live speeds and total traffic in the notification and status bar. To stop the proxy, expand the traffic notification and tap **Stop proxy** (AsteriskNG) or **Stop service** (AsteriskMETA / AsteriskBOX).
 
-Tap the traffic or VPN service notification to open the proxy selection panel. From there, you can test latency, switch servers, or tap **Open main screen**.
+Tap the traffic or VPN service notification to open the proxy selection panel. From there, you can test latency, switch servers, or tap **Open main screen**. In AsteriskMETA, you can also [locate a group by app](./meta#app-proxy-groups).
 
 Add the app’s tile to Android Quick Settings. Tap it to start or stop the proxy. If prompted for VPN permission, grant it and tap again.
 
@@ -68,6 +68,8 @@ Add the app’s tile to Android Quick Settings. Tap it to start or stop the prox
 
 - Set **Theme** to follow the system, light, or dark. For **Accent color**, choose the system default or a preset.
 - **Language** options include Simplified Chinese and English. AsteriskNG also supports Русский and Tiếng Việt.
+
+In AsteriskNG, find theme and language options under **Settings → Appearance**.
 
 In AsteriskMETA and AsteriskBOX, open **Settings → Personalization** to choose a **Navigation bar style** (**Classic** or **Compact**), enable **Auto-hide navigation bar**, or set the **Network activity chart** to **Dots** or **Two lines**.
 

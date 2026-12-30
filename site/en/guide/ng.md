@@ -61,6 +61,8 @@ Tap the add button and choose **Scan QR code**, **Import from clipboard**, **Imp
 | Custom | Paste Xray JSON (a full config or outbounds only); optionally **Override inbound and DNS settings** to use AsteriskNG's inbound and DNS instead. See [Xray configuration · Custom servers](./core-xray#custom) for the rewrite rules |
 | Strategy group / Chain proxy | Select a server automatically or route traffic through multiple servers in sequence |
 
+If a share link requests that TLS verification be skipped, AsteriskNG pins the certificate fingerprint during import or subscription updates. It uses the fingerprint in the link or retrieves one from the server if omitted. If the fingerprint is invalid or unavailable, AsteriskNG skips that server.
+
 If validation fails, choose **Return to edit**. The configuration may not work if you choose **Continue saving**.
 
 For Hysteria2, choose `gecko` under **Obfuscation** to set the packet size range. After entering **Hop ports**, set **Port hop interval** to a fixed duration such as `10s` or a random range such as `5s-24s`.
@@ -112,7 +114,7 @@ Use **Import from clipboard** / **Export to clipboard** to move rules in bulk; w
 
 `geosite:` and `geoip:` rules require [resource files](./common#resources). For syntax, see [Xray configuration · Writing routing rules](./core-xray#routing-rules).
 
-## Core settings
+## General {#core-settings}
 
 ### DNS settings {#dns-settings}
 
@@ -135,7 +137,7 @@ Configure both direct and proxy DNS. For example, add `geosite:cn` to **Direct D
 
 ### Connection probing {#connection-probing}
 
-Use **Core settings → Connection probing** to set the URL and concurrency for manual **Real connection test** runs. Automatic strategy group probes use the same URL. In **Connection observatory**, set the probe interval for **Least ping** and the interval, HTTP method, sample count, and timeout for **Least Load**.
+Use **Settings → General → Connection probing** to set the URL and concurrency for manual **Real connection test** runs. Automatic strategy group probes use the same URL. In **Connection observatory**, set the probe interval for **Least ping** and the interval, HTTP method, sample count, and timeout for **Least Load**.
 
 ::: details Probe intervals
 If the running configuration uses **Least Load**, all groups that need probes share its settings. Otherwise, when **Failover (node order)** has multiple servers, groups are probed every 10 seconds. When only **Least ping** needs probes, it uses its own configured interval.
@@ -143,7 +145,7 @@ If the running configuration uses **Least Load**, all groups that need probes sh
 
 ### Sniffing, multiplexing, and Fragment {#transport}
 
-Find **Multiplexing** and **Fragment** under **Core settings → Transport settings**.
+Find **Multiplexing** and **Fragment** under **Settings → General → Transport settings**.
 
 - **Sniffing** detects destination domains in traffic such as HTTP and TLS. Enable **routeOnly** to use the results solely for routing.
 - **Multiplexing** applies to VLESS and VMess. Turn on **Enable multiplexing** to adjust the following options.

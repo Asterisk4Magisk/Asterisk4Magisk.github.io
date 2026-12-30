@@ -47,13 +47,13 @@ To add a single server, tap the add button on the **Proxy** page and choose **Sc
 ### AsteriskMETA
 
 1. On the **Profiles** page, tap **Add profile**. Choose **URL** and enter your subscription URL, or import a profile via **File** or **QR code**.
-2. Save and select the profile, tap the power button on the navigation bar, and grant VPN permission when prompted.
+2. Save and select the profile. On **Home**, tap the service status at the top of the card and grant VPN permission when prompted.
 3. Switch servers within a policy group on the **Proxies** page.
 
 ### AsteriskBOX
 
 1. On the **Groups** page, tap **Add group**. Choose **Enter manually** and enter your subscription URL, or import via **File** or **QR code**.
-2. After the group syncs, tap the power button on the navigation bar and grant the VPN permission.
+2. Once the group syncs, go to **Home**, tap the service status at the top of the card, and grant VPN permission when prompted.
 3. Switch servers in the selectors on the **Proxies** page.
 
 If your provider offers a one-tap import link, open it to import your subscription.

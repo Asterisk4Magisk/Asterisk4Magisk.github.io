@@ -25,10 +25,11 @@ AsteriskBOX uses **sing-box**. Manage outbounds, selectors, endpoints, DNS, and 
 
 Home shows service status and uptime, the current outbound and its latency, today’s traffic, and live speeds.
 
-- The service switch is on the navigation bar by default. To move it, select **Home card** under **Settings → Personalization → Main switch location**.
+- Tap the service status at the top of the Home card to start or stop the service. To move the switch, select **Navigation bar** under **Settings → Personalization → Main switch location**.
 - Set **Proxy mode** to **Rule** for rule-based routing, **Global** to use the global selector, or **Direct**.
 - Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, view connections by app, search by protocol, or filter for proxied or direct traffic. Open a connection to see its **Detected protocol**.
 - With the built-in core, filter queries under **Connections → DNS** or select a proxy group under **Network → Measurement target** to see its **Entry IP** and **Exit IP**.
+- With the built-in core and a Tailscale endpoint configured, start the service and open **Connections → Tailscale** to check device status, test latency, or change the **Exit node**.
 - Tap the floating window button at the top of **Connections** to monitor connections outside the app. Grant overlay permission on first use. Expand an active connection and tap **Close this connection** to disconnect it.
 
 ## Groups and outbounds
@@ -137,7 +138,7 @@ The proxy servers' own domains are resolved by the **Outbound domain resolver** 
 - **Routing rules** support **Route to outbound**, **Reject connection**, and **Resolve domain**. If no rule routes or rejects a connection, the default outbound handles it.
 - To route a domain by its IP address, add a **Resolve domain** rule before your IP rules. You can specify a DNS server and **Address preference**. Turn on **Route only** to use the result solely for rule matching.
 - With the bundled core, routing rules can match traffic by **Android package names** or **Process name**.
-- **Route settings**: auto-detect the default interface, default network strategy and fallback network, find the process owning a connection, and more.
+- In **Route settings**, choose the **Default network strategy** and **Fallback network types**. VPN Service detects the outbound interface automatically.
 - Rule sets come from the `.srs` / `.json` files in **Resource management**.
 
 ### Protocol sniffing {#protocol-sniffing}
@@ -183,10 +184,12 @@ Check installation status under **Settings → Advanced settings → Plugins**. 
 | Mieru | Supports `mierus://` and `mieru://` links. Choose **Share → Copy full Mieru URL** on an outbound to get a `mieru://` link |
 | ShadowQUIC | Supports `sq://` links |
 | Juicity | Supports `juicity://` links |
-| Sudoku | Supports `sudoku://` links |
+| Sudoku | Supports Mihomo Sudoku v1 and v2 and imports `sudoku://` links |
 | VLESS (Xray) (optional) | Adds XHTTP, XDRIVE, mKCP, and VLESS Encryption to VLESS outbounds |
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
+
+For Sudoku v2, enter the **Server public key (v2)**. Leave it blank for v1. If **Padding rate (0–1)** is nonzero in v1, use **Copy JSON** to share the outbound.
 
 VLESS uses the built-in core by default and switches to the VLESS (Xray) plugin for Xray-specific features.
 
@@ -196,7 +199,7 @@ To use XDRIVE, install a compatible VLESS (Xray) plugin, configure VLESS Encrypt
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.
-- If a required plugin is missing, install it when prompted before starting the service.
+- If a required plugin is missing or outdated, install or update it before starting the service.
 :::
 
 ::: details Implementation notes

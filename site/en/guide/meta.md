@@ -20,10 +20,11 @@ Install one edition over the other to switch without losing your data. Switching
 
 Home shows uptime, the active profile, the current proxy, and its latency. If your provider reports usage, **Subscription** shows traffic and expiry.
 
-- The service switch is on the navigation bar by default. To move it, select **Home card** under **Settings → Personalization → Main switch location**.
+- Tap the service status at the top of the Home card to start or stop the service. To move the switch, select **Navigation bar** under **Settings → Personalization → Main switch location**.
 - Set **Proxy mode** to **Rule** for profile-based routing, **Global** for the proxy selected in the `GLOBAL` group, or **Direct**.
 - Tap **Traffic**, **Connections**, **Resource**, or **Network** for details. In **Connections**, view connections by app, matched rules, and proxy chains. Open **Connections → Rules** for routing rules and available match counts.
 - With the built-in core, filter queries under **Connections → DNS** or select a policy group under **Network → Measurement target** to see its **Entry IP** and **Exit IP**.
+- If you use the built-in Mihomo core and define a Tailscale proxy under `proxies`, start the service and open **Connections → Tailscale** to check device status, test latency, or change the **Exit node**.
 - Tap the floating window button at the top of **Connections** to monitor connections outside the app. Grant overlay permission on first use. Expand an active connection and tap **Close this connection** to disconnect it.
 
 ::: info Privacy of the network status page
@@ -48,6 +49,8 @@ The following options are available for **URL** profiles.
 | **Age secret key** | Decrypts Age-encrypted subscriptions |
 
 If the download, decryption, or validation fails, choose **Retry**, **Save anyway**, or return to the editor.
+
+AsteriskMETA loads **Proxy Providers** and **Rule Providers** during import. If some resources fail to load, tap **Retry** or choose **Import anyway** and tap the message on the profile card to retry later.
 
 ### Managing profiles
 
@@ -106,6 +109,12 @@ Policy groups come from the profile's `proxy-groups`. Common types: `select` (ma
 
 With **Unified delay** (`unified-delay`) on, the core measures a second request on the established connection to exclude handshake time, which makes latencies across protocols more comparable.
 :::
+
+### Locate a group by app {#app-proxy-groups}
+
+Go to **Settings → Proxy settings (current mode) → App proxy groups**. Turn on **Locate group by app**, grant **Usage access** when prompted, and link an app to a proxy group. If you use a **Raw profile**, start the service first to load the groups.
+
+When you tap the notification, the selection panel jumps to the group linked to the app you just used. Your proxy selection stays the same. Links apply only to the current profile and Android user.
 
 ## Settings
 
