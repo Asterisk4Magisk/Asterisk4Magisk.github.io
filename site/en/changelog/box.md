@@ -9,6 +9,20 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.8 · 2026-12-30 {#v1-2-8}
+
+- **New**: With the built-in core and a Tailscale endpoint configured, open **Connections → Tailscale** to check device status, test latency, and switch exit nodes. See [Home](../guide/box#home).
+- **New**: You can now import, edit, and share Mihomo Sudoku v1 and v2 outbounds. See [Protocol plugins](../guide/box#plugins).
+- **New**: In VPN Service mode, turn on **Allow apps to bypass VPN** to let apps explicitly use another network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
+- **New**: You can expand or collapse the navigation sidebar on wide screens.
+- **Improved**: The Home card now shows service status and live speeds together. Its header is the default service switch unless you’ve already chosen a location. See [Home](../guide/box#home).
+- **Improved**: When you start the service, AsteriskBOX prompts you to install or update any missing or outdated plugins.
+- **Improved**: In ROOT modes, **Enable deep sleep** is now **Enable sleep support**. This experimental option also reduces background activity during light Doze. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **Improved**: Reduced duplicate Logcat messages and redacted sensitive details in diagnostics.
+- **Fixed**: The app’s own traffic now goes through the VPN in VPN Service mode.
+- **Fixed**: You can switch back to VPN Service after losing root access.
+- **Core**: Updated AndroidLibBoxLite to v1.15.0-beta.7-reF1nd.
+
 ## 1.2.7 · 2026-12-25 {#v1-2-7}
 
 - **New**: Tap the traffic or VPN service notification to test latency and switch servers. You can also set **Quick settings tile long press** to **Switch proxy**. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).

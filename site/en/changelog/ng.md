@@ -9,6 +9,17 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.8 · 2026-12-30 {#v1-5-8}
+
+- **New**: In VPN Service mode, turn on **Allow apps to bypass VPN** to let apps explicitly use another network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
+- **Improved**: AsteriskNG now uses certificate pinning for share links that request skipping TLS verification. Imports and subscription updates report the number of servers skipped. See [Adding servers](../guide/ng#adding-servers).
+- **Improved**: In ROOT modes, **Enable deep sleep** is now **Enable sleep support**. This experimental option also reduces background activity during light Doze. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **Improved**: DNS, transport, and connection probing settings are now under **General**. Theme and language settings moved to **Appearance**. See [General](../guide/ng#core-settings).
+- **Improved**: Editors, the app list, and settings now make better use of wide screens.
+- **Improved**: Reduced duplicate Logcat messages and redacted sensitive details in diagnostics.
+- **Fixed**: You can switch back to VPN Service after losing root access.
+- **Core**: Updated AndroidLibXrayLite to v26.12.28.
+
 ## 1.5.7 · 2026-12-25 {#v1-5-7}
 
 - **New**: Tap the traffic or VPN service notification, or long-press the Quick Settings tile while the proxy is running, to test latency and switch servers. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).

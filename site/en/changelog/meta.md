@@ -9,6 +9,20 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.7 · 2026-12-30 {#v1-3-7}
+
+- **New**: Link apps to proxy groups. When you tap the notification, the selection panel jumps to the group linked to the app you just used. See [Locate a group by app](../guide/meta#app-proxy-groups).
+- **New**: With the built-in Mihomo core, open **Connections → Tailscale** to check device status, test latency, and switch exit nodes. See [Home](../guide/meta#home).
+- **New**: In VPN Service mode, turn on **Allow apps to bypass VPN** to let apps explicitly use another network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
+- **New**: You can expand or collapse the navigation sidebar on wide screens.
+- **Improved**: Profile imports now load **Proxy Providers** and **Rule Providers**. Retries skip previously downloaded resources. See [Adding a profile](../guide/meta#adding-a-profile).
+- **Improved**: The Home card now shows service status and live speeds together. Its header is the default service switch unless you’ve already chosen a location. See [Home](../guide/meta#home).
+- **Improved**: In ROOT modes, **Enable deep sleep** is now **Enable sleep support**. This experimental option also reduces background activity during light Doze. See [Shared root settings](../guide/run-modes#shared-root-settings).
+- **Improved**: Reduced duplicate Logcat messages and redacted sensitive details in diagnostics.
+- **Fixed**: The app’s own traffic now goes through the VPN in VPN Service mode.
+- **Fixed**: You can switch back to VPN Service after losing root access.
+- **Core**: Updated AndroidLibClashLite to v1.19.36-android.3, Mihomo to v1.19.36, and Meow to v0.34.1.
+
 ## 1.3.6 · 2026-12-25 {#v1-3-6}
 
 - **New**: Tap the traffic or VPN service notification to test latency and switch servers. You can also set **Quick settings tile long press** to **Switch proxy**. See [Notifications and the Quick Settings tile](../guide/common#notifications-and-the-quick-settings-tile).
