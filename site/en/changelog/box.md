@@ -9,6 +9,14 @@ This page summarizes the user-facing changes in every stable AsteriskBOX release
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.2.9 · 2026-12-31 {#v1-2-9}
+
+- **New**: XDRIVE now supports MySQL, PostgreSQL, and Redis. **Storage endpoint** replaces **Remote folder**. Reconfigure existing XDRIVE outbounds after upgrading. See [Protocol plugins](../guide/box#plugins).
+- **New**: AsteriskBOX preserves route suffixes when importing VLESS links. Outbounds with a route suffix automatically use the VLESS (Xray) plugin. Install v26.12.31 or later.
+- **New**: Long-press and drag to reorder endpoints, DNS servers, and entries in **Predefined hosts**. See [Endpoint management](../guide/box#endpoint-management) and [DNS management](../guide/box#dns-management).
+- **New**: You can reorder conditions within the same **Logical group** in routing and DNS rules. See [Routing management](../guide/box#routing-management).
+- **Improved**: The **Global selector** now lists custom Selector and URLTest groups in the order you set in [Selector management](../guide/box#outbound-management-selector-management).
+
 ## 1.2.8 · 2026-12-30 {#v1-2-8}
 
 - **New**: With the built-in core and a Tailscale endpoint configured, open **Connections → Tailscale** to check device status, test latency, and switch exit nodes. See [Home](../guide/box#home).

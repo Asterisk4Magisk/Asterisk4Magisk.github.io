@@ -9,6 +9,15 @@ This page summarizes the user-facing changes in every stable AsteriskMETA releas
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.3.9 · 2026-12-31 {#v1-3-9}
+
+- **New**: Long-press and drag entries to reorder lists such as **Nameserver** and **Fake IP filter**. See [General](../guide/meta#general).
+- **Fixed**: Dragging a rule in the override editor no longer moves it into another section. See [Rule overrides](../guide/meta#rule-override).
+- **Fixed**: The Meow edition now finds shared GeoData files during profile validation.
+- **Fixed**: The app now counts direct and proxied connections correctly.
+- **Fixed**: Repeated updates to the same resource no longer pick up the result of an earlier update. See [Resource management](../guide/common#resources).
+- **Core**: Updated AndroidLibClashLite to v1.19.36-android.4.
+
 ## 1.3.7 · 2026-12-30 {#v1-3-7}
 
 - **New**: Link apps to proxy groups. When you tap the notification, the selection panel jumps to the group linked to the app you just used. See [Locate a group by app](../guide/meta#app-proxy-groups).

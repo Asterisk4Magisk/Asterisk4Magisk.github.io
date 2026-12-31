@@ -9,6 +9,14 @@ description: AsteriskBOX 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.2.9 · 2026-12-31 {#v1-2-9}
+
+- **新增**：XDRIVE 支持 MySQL、PostgreSQL 和 Redis。原来的 **远程目录** 已改为 **存储端点**，升级后请重新配置已有的 XDRIVE 出站。见 [协议插件](../guide/box#plugins)。
+- **新增**：导入 VLESS 链接时会保留路由后缀。带有路由后缀的出站自动使用 VLESS (Xray) 插件，需安装 v26.12.31 或更高版本。
+- **新增**：可长按并拖动端点、DNS 服务器和 **预定义 Hosts** 条目来调整顺序。见 [端点管理](../guide/box#端点管理) 和 [DNS 管理](../guide/box#dns-管理)。
+- **新增**：编辑路由规则或 DNS 规则时，可在同一 **逻辑组** 内拖动匹配条件调整顺序。见 [路由管理](../guide/box#routing-management)。
+- **改进**：自定义 Selector 和 URLTest 在 **全局选择器** 中的排列顺序与 [选择器管理](../guide/box#outbound-management-selector-management) 一致。
+
 ## 1.2.8 · 2026-12-30 {#v1-2-8}
 
 - **新增**：使用内置核心并配置 Tailscale 端点后，可在 **连接 → Tailscale** 中查看设备状态、测试延迟和切换出口节点。见 [首页](../guide/box#home)。

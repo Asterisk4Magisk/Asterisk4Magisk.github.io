@@ -9,6 +9,16 @@ description: AsteriskNG 各正式版本的主要变化。
 
 日期为 GitHub Releases 的发布日期（UTC）。
 
+## 1.5.9 · 2026-12-31 {#v1-5-9}
+
+- **新增**：VLESS 和 VMess 的 **用户 ID** 支持路由后缀，也可使用不带连字符的 UUID。见 [添加节点](../guide/ng#adding-servers)。
+- **新增**：XDRIVE 支持 MySQL、PostgreSQL 和 Redis。若原来设置了 **远程目录**，升级后请改填 **存储端点**。见 [Xray 配置](../guide/core-xray#outbounds)。
+- **新增**：在 **直连 DNS**、**代理 DNS** 等列表中，可长按并拖动条目调整顺序。见 [DNS 设置](../guide/ng#dns-设置)。
+- **修复**：在双列或多列布局下，选择默认排序后也可拖动节点。长按卡片不再误选节点或触发测速。见 [节点列表](../guide/ng#节点列表)。
+- **修复**：拖动订阅分组或路由规则后，松手时不再触发卡片上的其他操作。
+- **修复**：连续更新同一资源时，不再误用上一次的更新结果。见 [资源管理](../guide/common#resources)。
+- **核心**：AndroidLibXrayLite 更新至 v26.12.31。
+
 ## 1.5.8 · 2026-12-30 {#v1-5-8}
 
 - **新增**：VPN Service 模式下，可开启 **允许应用绕过 VPN**，让应用主动选择其他网络。见 [VPN Service](../guide/run-modes#vpn-service-无需-root)。

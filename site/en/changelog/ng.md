@@ -9,6 +9,16 @@ This page summarizes the user-facing changes in every stable AsteriskNG release.
 
 Dates are GitHub Releases publication dates (UTC).
 
+## 1.5.9 · 2026-12-31 {#v1-5-9}
+
+- **New**: VLESS and VMess now accept route suffixes in the **User ID** and UUIDs without hyphens. See [Adding servers](../guide/ng#adding-servers).
+- **New**: XDRIVE now supports MySQL, PostgreSQL, and Redis. If you used **Remote folder**, fill in **Storage endpoint** after upgrading. See [Xray configuration](../guide/core-xray#outbounds).
+- **New**: Long-press and drag entries to reorder lists such as **Direct DNS** and **Proxy DNS**. See [DNS settings](../guide/ng#dns-settings).
+- **Fixed**: With the default sort order, you can drag server cards in two- and three-column layouts. Long-pressing a card no longer selects a server or starts a latency test by mistake. See [Server list](../guide/ng#server-list).
+- **Fixed**: Dropping a subscription group or routing rule no longer triggers other actions on the card.
+- **Fixed**: Repeated updates to the same resource no longer pick up the result of an earlier update. See [Resource management](../guide/common#resources).
+- **Core**: Updated AndroidLibXrayLite to v26.12.31.
+
 ## 1.5.8 · 2026-12-30 {#v1-5-8}
 
 - **New**: In VPN Service mode, turn on **Allow apps to bypass VPN** to let apps explicitly use another network. See [VPN Service](../guide/run-modes#vpn-service-no-root).
