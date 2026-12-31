@@ -53,6 +53,7 @@ VPN Service 模式通过应用私有的 Unix 套接字读取数据。ROOT 模式
 | 界面中的类型 | 生成的 Xray 配置 |
 | --- | --- |
 | 普通节点（VLESS、VMess、Trojan 等） | 一个对应协议的 `outbound`，`streamSettings` 由传输与安全设置生成 |
+| XDRIVE | **存储服务**、**存储端点** 和密钥分别写入 `streamSettings.xdriveSettings` 的 `service`、`endpoint` 和 `secrets`。这些字段非空时优先于 `XDRIVE Extra` 中的同名字段。使用 S3 时，可在 `XDRIVE Extra` 中用 `s3.prefix` 指定对象前缀 |
 | **策略组** | `routing.balancers` 中的一个负载均衡器。`strategy.type` 对应 **最低延迟** `leastPing`、**最低负载** `leastLoad`、**随机选择** `random`、**轮询** `roundRobin`。`leastPing` 使用 `observatory`。同一运行配置含 `leastLoad` 时，需要探测的策略组共用 `burstObservatory` |
 | **故障转移（按节点顺序）** | 只有一个成员时省略负载均衡器。多个成员时，应用按顺序串联单成员负载均衡器，按 [连接探测](./ng#connection-probing) 中的规则检测可用性 |
 | **链式代理** | 每个成员一个出站，后一跳通过 `streamSettings.sockopt.dialerProxy` 经由前一跳拨号 |

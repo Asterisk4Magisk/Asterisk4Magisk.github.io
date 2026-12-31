@@ -83,7 +83,7 @@ The **Proxies** page lists all selectors. Once the service is running, tap a ser
 ### Outbound management / Selector management {#outbound-management-selector-management}
 
 - **Outbound management**: import, add, and edit the outbounds of every group in one place.
-- **Selector management**: create and edit **Selector** (manual) and **URLTest** (automatic) groups.
+- **Selector management**: create and edit **Selector** (manual) and **URLTest** (automatic) groups. Long-press and drag a card to change the order of these groups in the **Global selector**.
 
 When adding members, choose **Application group** to add each outbound individually or **Group Selector** to add only the group's selector.
 
@@ -115,6 +115,8 @@ Selector and URLTest map to sing-box's `selector` and `urltest` outbounds. URLTe
 | **OpenConnect** | Connect to AnyConnect-compatible VPN servers |
 | **MASQUE Client** | IP proxying over HTTP (CONNECT-IP) |
 
+Long-press and drag an endpoint card to move it. You can’t reorder endpoints while searching or importing.
+
 Import sing-box endpoint JSON or WireGuard, OpenVPN, and OpenConnect configuration files. The app rejects unsafe directives and references to external files.
 
 Import WireGuard links (`wg://` or `wireguard://`) under **Endpoint management**. For single-peer configurations that support link sharing, choose **Copy URL** or **Generate QR code** from the endpoint menu. Both the link and the QR code contain your private key.
@@ -127,6 +129,8 @@ Import WireGuard links (`wg://` or `wireguard://`) under **Endpoint management**
 - **DNS rules**: match by domain, query type, response content, and more, with actions **Route**, **Reject**, **Predefined response**, **Evaluate**, and **Respond**.
 - **FakeIP** and **Persist FakeIP mappings**; cache options include LRU cache capacity, **Optimistic DNS cache**, **Persist DNS cache**, and more.
 
+To reorder **DNS servers** or **Predefined hosts**, long-press and drag an entry, then tap **Save**.
+
 ::: details Core implementation
 DNS rules are matched in order, and the first match decides what happens, via the `action` field of sing-box DNS rules: **Route** sends the query to a given server, **Reject** refuses it, and **Predefined response** answers with the records you entered. Queries that match no rule go to the **Default DNS server**.
 
@@ -136,6 +140,7 @@ The proxy servers' own domains are resolved by the **Outbound domain resolver** 
 ### Routing management {#routing-management}
 
 - **Routing rules** support **Route to outbound**, **Reject connection**, and **Resolve domain**. If no rule routes or rejects a connection, the default outbound handles it.
+- When editing a routing or DNS rule, long-press and drag a condition to move it within the same **Logical group**.
 - To route a domain by its IP address, add a **Resolve domain** rule before your IP rules. You can specify a DNS server and **Address preference**. Turn on **Route only** to use the result solely for rule matching.
 - With the bundled core, routing rules can match traffic by **Android package names** or **Process name**.
 - In **Route settings**, choose the **Default network strategy** and **Fallback network types**. VPN Service detects the outbound interface automatically.
@@ -185,17 +190,20 @@ Check installation status under **Settings → Advanced settings → Plugins**. 
 | ShadowQUIC | Supports `sq://` links |
 | Juicity | Supports `juicity://` links |
 | Sudoku | Supports Mihomo Sudoku v1 and v2 and imports `sudoku://` links |
-| VLESS (Xray) (optional) | Adds XHTTP, XDRIVE, mKCP, and VLESS Encryption to VLESS outbounds |
+| VLESS (Xray) (optional) | Adds XHTTP, XDRIVE, mKCP, VLESS Encryption, and route suffixes to VLESS outbounds |
 | Hysteria2 (optional) | Replaces the built-in implementation; port hopping is not supported |
 | NaiveProxy (optional) | Replaces the built-in implementation; QUIC is not supported |
 
 For Sudoku v2, enter the **Server public key (v2)**. Leave it blank for v1. If **Padding rate (0–1)** is nonzero in v1, use **Copy JSON** to share the outbound.
 
-VLESS uses the built-in core by default and switches to the VLESS (Xray) plugin for Xray-specific features.
+VLESS uses the built-in core by default. For Xray-specific features, the app automatically switches to the VLESS (Xray) plugin (v26.12.31 or later). To specify a route, append a colon and four hexadecimal digits to the **UUID**, for example `:1a2b`.
+
+To use XDRIVE, configure VLESS Encryption and turn off REALITY and sing-box's **Multiplex** option. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
+
+- For S3, enter the full bucket URL in **Storage endpoint**.
+- For MySQL, PostgreSQL, or Redis, set **Storage service** to `db` and enter the database address in **Storage endpoint**.
 
 To use the Hysteria2 or NaiveProxy plugin, enable it under **Protocol implementations**.
-
-To use XDRIVE, install a compatible VLESS (Xray) plugin, configure VLESS Encryption, and turn off REALITY and sing-box's **Multiplex** option. Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
 
 ::: warning
 - The app recognizes the Sudoku and VLESS (Xray) plugins published by AsteriskBOX, plus supported plugins from husi, SagerNet, Exclave, Matsuri, and klzgrad.
@@ -204,4 +212,6 @@ To use XDRIVE, install a compatible VLESS (Xray) plugin, configure VLESS Encrypt
 
 ::: details Implementation notes
 Plugin outbounds are compiled **after** the override script and before the core check into a loopback SOCKS outbound, and the plugin process makes the real connection. The configuration preview, script debugging, and validation therefore all see what actually runs. Supported plugins can handle multiple outbounds in one process. In VPN mode the plugins protect their own sockets so traffic does not loop back; in ROOT mode they dial through a direct mapping inbound.
+
+For XDRIVE, the plugin maps `transport.service`, `transport.endpoint`, and `transport.secrets` to Xray’s `xdriveSettings`. These values take precedence over the corresponding fields in `transport.extra`. Use `transport.extra.s3.prefix` to set the S3 object key prefix.
 :::

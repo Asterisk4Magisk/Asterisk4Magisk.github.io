@@ -83,7 +83,7 @@ AsteriskBOX 基于 **sing-box**，可分别管理出站、选择器、端点、D
 ### 出站管理 / 选择器管理 {#outbound-management-selector-management}
 
 - **出站管理**：集中导入、添加、编辑各分组中的出站。
-- **选择器管理**：创建与编辑 **Selector**（手动选择）和 **URLTest**（自动选择）。
+- **选择器管理**：创建与编辑 **Selector**（手动选择）和 **URLTest**（自动选择）。长按并拖动卡片，可调整这些选择器在 **全局选择器** 中的显示顺序。
 
 添加选择器成员时，选择 **应用分组** 会将组内的每个出站作为独立成员加入，选择 **分组 Selector** 则只加入该分组的选择器。
 
@@ -115,6 +115,8 @@ Selector 与 URLTest 分别对应 sing-box 的 `selector` 与 `urltest` 出站�
 | **OpenConnect** | 连接兼容 AnyConnect 的 VPN 服务器 |
 | **MASQUE Client** | 通过 HTTP 建立 IP 代理连接（CONNECT-IP） |
 
+长按端点卡片即可拖动排序。搜索或导入端点时无法调整顺序。
+
 支持导入 sing-box 端点 JSON 和 WireGuard、OpenVPN、OpenConnect 配置文件。导入时会拒绝不安全或引用外部文件的指令。
 
 WireGuard 还支持导入 `wg://` 和 `wireguard://` 链接。仅含一个对等端且支持链接分享时，可在端点菜单中选择 **复制 URL** 或 **生成二维码**。链接和二维码均包含私钥，请妥善保管。
@@ -127,6 +129,8 @@ WireGuard 还支持导入 `wg://` 和 `wireguard://` 链接。仅含一个对等
 - **DNS 规则**：按域名、查询类型、响应内容等条件匹配，动作包括 **路由**、**拒绝**、**预定义响应**、**评估** 与 **响应**。
 - **FakeIP** 及 **持久化 FakeIP 映射**；缓存选项包括 LRU 缓存容量、**乐观 DNS 缓存**、**持久化 DNS 缓存** 等。
 
+在 **DNS 服务器** 和 **预定义 Hosts** 列表中，可长按并拖动条目，调整顺序后点击 **保存**。
+
 ::: details 核心实现
 DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sing-box DNS 规则的 `action` 字段：**路由** 把查询交给指定服务器，**拒绝** 直接拒绝查询，**预定义响应** 返回你填写的记录。未命中任何规则的查询交给 **默认 DNS 服务器**。
 
@@ -136,6 +140,7 @@ DNS 规则按顺序匹配，首条命中的规则决定处理方式，对应 sin
 ### 路由管理 {#routing-management}
 
 - **路由规则** 可选择 **路由到出站**、**拒绝连接** 或 **解析域名**。如果没有规则决定连接去向，则使用默认出站。
+- 编辑路由规则或 DNS 规则时，可长按并拖动匹配条件，调整同一 **逻辑组** 内的条件顺序。
 - 若要按域名解析出的 IP 地址分流，可在 IP 规则之前添加一条 **解析域名** 规则。可指定 DNS 服务器和 **地址偏好**，也可开启 **仅路由**，让解析结果只用于规则匹配。
 - 使用内置核心时，可在路由规则中按 **Android 应用包名** 或 **进程名称** 匹配流量。
 - 在 **路由设置** 中可选择 **默认网络策略** 和 **回退网络类型**。VPN Service 模式会自动检测出站接口。
@@ -185,17 +190,20 @@ HTTP、TLS 和 QUIC 嗅探可提取目标域名。按协议分流时，还可识
 | ShadowQUIC | 支持 `sq://` 分享链接 |
 | Juicity | 支持 `juicity://` 分享链接 |
 | Sudoku | 支持 Mihomo Sudoku v1 和 v2，可导入 `sudoku://` 链接 |
-| VLESS (Xray)（可选） | 为 VLESS 出站提供 XHTTP、XDRIVE、mKCP 和 VLESS Encryption |
+| VLESS (Xray)（可选） | 为 VLESS 出站提供 XHTTP、XDRIVE、mKCP、VLESS Encryption 和路由后缀支持 |
 | Hysteria2（可选） | 替代内置实现，不支持端口跳跃 |
 | NaiveProxy（可选） | 替代内置实现，不支持 QUIC |
 
 编辑 Sudoku 出站时，使用 v2 需填写 **服务端公钥（v2）**，使用 v1 则留空。若 v1 的 **填充率（0–1）** 不为 0，请使用 **复制 JSON** 分享。
 
-VLESS 默认使用内置核心，使用 Xray 专属功能时会自动调用 VLESS (Xray) 插件。
+VLESS 默认使用内置核心。使用 Xray 专属功能时，应用会自动调用 VLESS (Xray) 插件（v26.12.31 或更高版本）。如需指定路由，可在 **UUID** 末尾加上冒号和 4 位十六进制数，例如 `:1a2b`。
+
+使用 XDRIVE 时，需配置 VLESS Encryption，并关闭 REALITY 和 sing-box 的 **多路复用**。分享链接不包含 XDRIVE 的存储设置和密钥，导入后需手动补全。
+
+- 使用 S3 时，在 **存储端点** 中填写存储桶的完整 URL。
+- 使用 MySQL、PostgreSQL 或 Redis 时，将 **存储服务** 设为 `db`，在 **存储端点** 中填写数据库地址。
 
 如需使用 Hysteria2 或 NaiveProxy 插件，请在 **协议实现** 中开启对应选项。
-
-使用 XDRIVE 时，需安装支持该传输的 VLESS (Xray) 插件，配置 VLESS Encryption，并关闭 REALITY 和 sing-box 的 **多路复用**。分享链接不包含 XDRIVE 的存储设置和密钥，导入后需手动补全。
 
 ::: warning
 - 应用识别 AsteriskBOX 发布的 Sudoku 和 VLESS (Xray) 插件，也支持来自 husi、SagerNet、Exclave、Matsuri 和 klzgrad 的相应插件。
@@ -204,4 +212,6 @@ VLESS 默认使用内置核心，使用 Xray 专属功能时会自动调用 VLES
 
 ::: details 核心实现
 插件出站在覆写脚本**之后**、核心校验之前被编译成一个本地回环的 SOCKS 出站，由插件进程负责实际连接，因此配置预览、脚本调试与校验看到的都是实际运行的配置。支持共享进程的插件可以用同一个进程处理多个出站。VPN 模式下插件自行保护其套接字以免流量回环；ROOT 模式下插件经由一个直连映射入站发起连接。
+
+使用 XDRIVE 时，插件将 `transport.service`、`transport.endpoint` 和 `transport.secrets` 写入 Xray 的 `xdriveSettings`，优先于 `transport.extra` 中的同名字段。S3 的对象前缀由 `transport.extra.s3.prefix` 指定。
 :::

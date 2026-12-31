@@ -53,6 +53,7 @@ With DNS hijacking on, the app inserts a rule before the rules from the **Routin
 | In the UI | Generated Xray config |
 | --- | --- |
 | Regular server (VLESS, VMess, Trojan, …) | One `outbound` of that protocol; `streamSettings` comes from the transport and security settings |
+| XDRIVE | **Storage service**, **Storage endpoint**, and secrets map to `service`, `endpoint`, and `secrets` in `streamSettings.xdriveSettings`. Nonempty values override the corresponding fields in `XDRIVE Extra`. For S3, set the object key prefix with `s3.prefix` in `XDRIVE Extra` |
 | **Strategy group** | A balancer in `routing.balancers`. `strategy.type` maps **Least ping** → `leastPing`, **Least Load** → `leastLoad`, **Random** → `random`, **Round robin** → `roundRobin`. `leastPing` uses `observatory`. When the configuration uses `leastLoad`, all groups that need probes share `burstObservatory` |
 | **Failover (node order)** | A single member needs no balancer. With multiple members, the app chains single-server balancers in order and checks availability as described in [Connection probing](./ng#connection-probing) |
 | **Proxy chain** | One outbound per member; each later hop dials through the previous one via `streamSettings.sockopt.dialerProxy` |

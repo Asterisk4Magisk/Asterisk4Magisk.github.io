@@ -36,7 +36,7 @@ The page's overflow menu offers:
 
 - **Handshake latency test**: measures handshake latency to the server without going through the full proxy path.
 - **Real connection test** sends a request through the server to check whether the proxy works.
-- **Layout** (single / double / multiple columns) and **Sort** (default / latency / name).
+- **Layout** (single / double / multiple columns) and **Sort** (default / latency / name). With the default sort order, long-press and drag a server card to move it.
 - **Search servers**, **Copy all server URLs**.
 - **Delete duplicate proxy servers**, **Delete invalid proxy servers**, **Delete all proxy servers**.
 - After editing a server, tap **Restart service** to apply changes. The service restarts automatically when a subscription update affects the active server or a resource update succeeds.
@@ -67,7 +67,12 @@ If validation fails, choose **Return to edit**. The configuration may not work i
 
 For Hysteria2, choose `gecko` under **Obfuscation** to set the packet size range. After entering **Hop ports**, set **Port hop interval** to a fixed duration such as `10s` or a random range such as `5s-24s`.
 
+For VLESS and VMess, set **User ID** to a UUID with or without hyphens, or a string of up to 30 bytes. To specify a route, append a colon and four hexadecimal digits to the ID, for example `:1a2b`.
+
 VLESS servers can use XDRIVE transport. XDRIVE requires VLESS Encryption and always uses [multiplexing](#transport). Share links omit XDRIVE storage settings and secrets, so enter them manually after import.
+
+- For S3, enter the full bucket URL in **Storage endpoint**.
+- For MySQL, PostgreSQL, or Redis, set **Storage service** to `db` and enter the database address in **Storage endpoint**.
 
 ### Strategy groups {#strategy-groups}
 
@@ -130,6 +135,8 @@ Use **Import from clipboard** / **Export to clipboard** to move rules in bulk; w
 | **Validate region** | Check the region of direct DNS answers against the direct routing rules. Use proxy DNS if the answer falls outside the expected region |
 | **DNS hosts** | Static entries, format: `domain:address1,address2` |
 | **Resolve proxy server domains** | Write proxy server IPs into DNS hosts |
+
+In the **Direct DNS** and **Proxy DNS** lists, long-press and drag a server address to reorder the list.
 
 ::: details Region validation
 Configure both direct and proxy DNS. For example, add `geosite:cn` to **Direct DNS domains** and enable a direct routing rule that matches `geoip:cn`. If the direct DNS answer falls outside that region, the app queries proxy DNS.

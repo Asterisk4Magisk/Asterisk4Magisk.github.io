@@ -82,6 +82,7 @@ On the profile editing page, tap **Rule override** and turn on **Enable rule ove
 | **Profile rule edits** | Search the subscription's own rules in **Profile rules** and **Modify** or **Block** them one by one, or **Restore** them |
 
 - New rules can be edited as a **Form** or as **Raw text**; **Import rules** takes one rule per line and ignores blank lines and lines starting with `#`.
+- In **Prepended rules** and **Rules before the fallback**, long-press and drag a rule to change the matching order within its section.
 - With bundled Mihomo or Meow, use rules such as `PROCESS-NAME` to route traffic based on which app opened the connection.
 - Tap **Preview** to check for missing policies or rule providers and rules that cannot match because they follow the fallback.
 - Rule overrides run before the override script.
@@ -129,6 +130,8 @@ When you tap the notification, the selection panel jumps to the group linked to 
 | **Connection test** | **Test URL** for manual tests, test timeout, test concurrency, **Unified delay** |
 | **Automatic switching** | Switch to a working proxy when a check fails. See [Automatic switching](#auto-switch) |
 | **Log level** | Verbosity of the core log |
+
+Long-press and drag entries in the **Nameserver** and **Fake IP filter** lists to change their order.
 
 In **DNS settings**, turn on **Enable DNS hijacking** and **Override DNS**, then set **Enhanced mode** to `fake-ip`. **Persist FakeIP mappings** is on by default, so each domain keeps its virtual IP address when the service restarts.
 

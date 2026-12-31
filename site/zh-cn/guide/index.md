@@ -9,9 +9,9 @@ Asterisk App Family 包含三款面向 Android 的开源代理客户端，主要
 
 | 应用 | 版本 | 代理核心 | 配置方式 |
 | --- | --- | --- | --- |
-| [AsteriskNG](./ng) | 1.5.8 | Xray | 节点（分享链接 / 订阅分组） |
-| [AsteriskMETA](./meta) | 1.3.7 | Mihomo 或 Meow | 配置文件（Clash/Mihomo YAML） |
-| [AsteriskBOX](./box) | 1.2.8 | sing-box | 出站分组 + 选择器 + 路由 |
+| [AsteriskNG](./ng) | 1.5.9 | Xray | 节点（分享链接 / 订阅分组） |
+| [AsteriskMETA](./meta) | 1.3.9 | Mihomo 或 Meow | 配置文件（Clash/Mihomo YAML） |
+| [AsteriskBOX](./box) | 1.2.9 | sing-box | 出站分组 + 选择器 + 路由 |
 
 ## 如何选择应用
 
